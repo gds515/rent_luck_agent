@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/listings/sample_listings.schema.json",
+  "title": "Sample Listings",
+  "description": "標準化房源資料",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "description": "標準化房源",
+    "properties": {
+      "listing_id": {
+        "type": "string",
+        "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+        "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+      },
+      "source_type": {
+        "type": "string",
+        "enum": [
+          "synthetic",
+          "manual_copy",
+          "user_url",
+          "open_data",
+          "authorized_api"
+        ],
+        "description": "資料來源類型"
+      },
+      "source_id": {
+        "type": "string",
+        "description": "對應 source_metadata.json 的 source_id"
+      },
+      "source_url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "原始頁面網址；合成資料為 null"
+      },
+      "source_date": {
+        "type": "string",
+        "format": "date",
+        "description": "資料擷取或產生日期"
+      },
+      "fetch_status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "partial",
+          "failed"
+        ],
+        "description": "頁面讀取狀態"
+      },
+      "title": {
+        "type": "string",
+        "description": "刊登標題"
+      },
+      "raw_description": {
+        "type": "string",
+        "description": "刊登內文原文，供 Risk Agent 做語意比對"
+      },
+      "address": {
+        "type": "object",
+        "description": "地點",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "street": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "路段；未提供為 null"
+          },
+          "full_address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "完整地址；通常刊登不提供"
+          },
+          "approximate": {
+            "type": "boolean",
+            "description": "true 表示地址不完整，通勤時間為近似值"
+          }
+        },
+        "required": [
+          "city",
+          "district",
+          "street",
+          "full_address",
+          "approximate"
+        ],
+        "additionalProperties": false
+      },
+      "rent": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "月租金（新台幣）"
+      },
+      "management_fee": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "每月管理費（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "deposit": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "押金總額（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "deposit_months": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "押金月數；與 deposit 擇一必有，另一個可為 null"
+      },
+      "size_ping": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "坪數"
+      },
+      "room_type": {
+        "type": "string",
+        "enum": [
+          "independent_studio",
+          "shared_studio",
+          "shared_room",
+          "whole_unit",
+          "unknown"
+        ],
+        "description": "房型"
+      },
+      "floor": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "所在樓層"
+      },
+      "total_floors": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "總樓層"
+      },
+      "elevator": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "有無電梯；null = 未知"
+      },
+      "pet_policy": {
+        "type": "string",
+        "enum": [
+          "allowed",
+          "not_allowed",
+          "negotiable",
+          "unknown"
+        ],
+        "description": "寵物規定；negotiable（須議）不等於 allowed"
+      },
+      "pet_policy_raw": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "刊登原文中關於寵物的句子，作為證據"
+      },
+      "equipment": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "washing_machine",
+            "air_conditioner",
+            "refrigerator",
+            "water_heater",
+            "internet",
+            "bed",
+            "desk",
+            "wardrobe",
+            "elevator",
+            "dryer",
+            "tv",
+            "cable_tv",
+            "balcony",
+            "kitchen"
+          ],
+          "description": "設備"
+        },
+        "description": "刊登提供的設備",
+        "uniqueItems": true
+      },
+      "electricity_fee": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "每月電費（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "electricity_billing": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "per_degree",
+              "included",
+              "fixed",
+              "unknown"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "電費計算方式"
+      },
+      "electricity_rate_per_degree": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "每度電價；per_degree 時填寫"
+      },
+      "water_fee": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "每月水費（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "internet_fee": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "每月網路費（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "min_lease_months": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "最短租期（月）"
+      },
+      "available_from": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "可入住日期"
+      },
+      "missing_fields": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "刊登未提供的欄位名稱清單，與值為 null 的欄位一致",
+        "uniqueItems": true
+      },
+      "notes": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "擷取備註"
+      }
+    },
+    "required": [
+      "listing_id",
+      "source_type",
+      "source_id",
+      "source_url",
+      "source_date",
+      "fetch_status",
+      "title",
+      "raw_description",
+      "address",
+      "rent",
+      "management_fee",
+      "deposit",
+      "deposit_months",
+      "size_ping",
+      "room_type",
+      "floor",
+      "total_floors",
+      "elevator",
+      "pet_policy",
+      "pet_policy_raw",
+      "equipment",
+      "electricity_fee",
+      "electricity_billing",
+      "electricity_rate_per_degree",
+      "water_fee",
+      "internet_fee",
+      "min_lease_months",
+      "available_from",
+      "missing_fields"
+    ],
+    "additionalProperties": false
+  }
+}

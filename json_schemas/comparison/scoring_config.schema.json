@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/comparison/scoring_config.schema.json",
+  "title": "Scoring Config",
+  "description": "MCDA 評分設定",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "provisional",
+        "final"
+      ],
+      "description": ""
+    },
+    "note": {
+      "type": "string"
+    },
+    "weights": {
+      "type": "object",
+      "description": "權重，總和 1.0",
+      "properties": {
+        "cost": {
+          "type": "number"
+        },
+        "commute": {
+          "type": "number"
+        },
+        "preference": {
+          "type": "number"
+        },
+        "completeness": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "cost",
+        "commute",
+        "preference",
+        "completeness"
+      ],
+      "additionalProperties": false
+    },
+    "normalization": {
+      "type": "object"
+    },
+    "gating": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "updated_at",
+    "status",
+    "weights",
+    "normalization",
+    "gating"
+  ],
+  "additionalProperties": false
+}

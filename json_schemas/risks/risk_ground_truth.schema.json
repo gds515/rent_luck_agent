@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/risks/risk_ground_truth.schema.json",
+  "title": "Risk Ground Truth",
+  "description": "風險標準答案",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "description": "風險標準答案",
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9-]+$"
+      },
+      "listing_id": {
+        "type": "string",
+        "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+        "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+      },
+      "missing_fields": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "",
+        "uniqueItems": true
+      },
+      "triggered_rules": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^RL[0-9]{3}$"
+        },
+        "description": "觸發的規則 ID",
+        "uniqueItems": true
+      },
+      "inconsistencies": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "description": "",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "evidence_title": {
+              "type": "string"
+            },
+            "evidence_body": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "evidence_title",
+            "evidence_body",
+            "description"
+          ],
+          "additionalProperties": false
+        },
+        "description": "矛盾清單"
+      },
+      "price_anomaly": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "flag": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "flag",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "risk_level": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "description": ""
+      },
+      "verification_questions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "需向房東確認的問題",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "case_id",
+      "listing_id",
+      "missing_fields",
+      "triggered_rules",
+      "inconsistencies",
+      "price_anomaly",
+      "risk_level",
+      "verification_questions"
+    ],
+    "additionalProperties": false
+  }
+}

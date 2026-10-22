@@ -1,0 +1,114 @@
+[
+  {
+    "case_id": "M001",
+    "requirement_case_id": "Q001",
+    "budget_basis": {
+      "field": "rent_budget_max",
+      "value": 20000
+    },
+    "commute_limit_minutes": 20,
+    "nice_to_have_equipment": [
+      "washing_machine"
+    ],
+    "candidates": [
+      {
+        "listing_id": "SYN-L001",
+        "rent": 15000,
+        "known_monthly_cost": 16000,
+        "duration_minutes": 12,
+        "pet_policy": "negotiable",
+        "equipment": [
+          "washing_machine",
+          "air_conditioner",
+          "refrigerator",
+          "water_heater"
+        ],
+        "missing_core_fields": [
+          "electricity_billing",
+          "water_fee",
+          "internet_fee"
+        ],
+        "risk_level": "medium"
+      },
+      {
+        "listing_id": "SYN-L002",
+        "rent": 18000,
+        "known_monthly_cost": 18000,
+        "duration_minutes": 18,
+        "pet_policy": "allowed",
+        "equipment": [
+          "washing_machine",
+          "air_conditioner",
+          "refrigerator",
+          "water_heater",
+          "bed",
+          "desk",
+          "wardrobe",
+          "elevator",
+          "internet"
+        ],
+        "missing_core_fields": [],
+        "risk_level": "low"
+      },
+      {
+        "listing_id": "SYN-L003",
+        "rent": 9500,
+        "known_monthly_cost": 9500,
+        "duration_minutes": 10,
+        "pet_policy": "unknown",
+        "equipment": [
+          "air_conditioner",
+          "water_heater"
+        ],
+        "missing_core_fields": [
+          "management_fee",
+          "deposit",
+          "floor",
+          "elevator",
+          "pet_policy",
+          "electricity_billing",
+          "water_fee",
+          "internet_fee",
+          "min_lease_months"
+        ],
+        "risk_level": "high"
+      },
+      {
+        "listing_id": "SYN-L004",
+        "rent": 22000,
+        "known_monthly_cost": 23600,
+        "duration_minutes": 14,
+        "pet_policy": "not_allowed",
+        "equipment": [
+          "washing_machine",
+          "dryer",
+          "air_conditioner",
+          "refrigerator",
+          "water_heater",
+          "elevator"
+        ],
+        "missing_core_fields": [
+          "internet_fee"
+        ],
+        "risk_level": "low"
+      },
+      {
+        "listing_id": "SYN-L005",
+        "rent": 8500,
+        "known_monthly_cost": 9000,
+        "duration_minutes": 8,
+        "pet_policy": "not_allowed",
+        "equipment": [
+          "air_conditioner",
+          "water_heater"
+        ],
+        "missing_core_fields": [
+          "electricity_billing",
+          "internet_fee",
+          "min_lease_months"
+        ],
+        "risk_level": "medium"
+      }
+    ]
+  }
+]

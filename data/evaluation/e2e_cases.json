@@ -1,0 +1,22 @@
+[
+  {
+    "case_id": "E2E001",
+    "requirement_case_id": "Q001",
+    "raw_input": "房租兩萬元以下，一定要能養貓，希望搭公車到政大20分鐘內，最好有洗衣機。",
+    "listing_ids": [
+      "SYN-L001",
+      "SYN-L002",
+      "SYN-L003",
+      "SYN-L004",
+      "SYN-L005"
+    ],
+    "description": "標準完整流程：有推薦、有待確認、有排除。"
+  },
+  {
+    "case_id": "E2E002",
+    "requirement_case_id": "Q002",
+    "raw_input": "每個月全部開銷不想超過一萬五，走路到學校，不養寵物。",
+    "listing_ids": [],
+    "description": "需求不完整，Supervisor 應在 Requirement 後停下追問，不進入 Discovery。"
+  }
+]

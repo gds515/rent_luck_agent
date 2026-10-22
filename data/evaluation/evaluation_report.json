@@ -1,0 +1,42 @@
+{
+  "report_id": "EVAL-TEMPLATE",
+  "generated_at": "2026-10-22",
+  "status": "not_run",
+  "git_commit": null,
+  "model": null,
+  "summary": {
+    "cases_total": 2,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 2
+  },
+  "metrics": {
+    "requirement_field_accuracy": null,
+    "hard_constraint_accuracy": null,
+    "null_preservation_rate": null,
+    "ranking_top1_match_rate": null,
+    "avg_latency_seconds": null,
+    "avg_llm_calls_per_run": null,
+    "estimated_api_cost_ntd": null
+  },
+  "cases": [
+    {
+      "case_id": "E2E001",
+      "result": "not_run",
+      "actual_recommended": null,
+      "actual_pending": null,
+      "actual_excluded": null,
+      "mismatches": [],
+      "latency_seconds": null
+    },
+    {
+      "case_id": "E2E002",
+      "result": "not_run",
+      "actual_recommended": null,
+      "actual_pending": null,
+      "actual_excluded": null,
+      "mismatches": [],
+      "latency_seconds": null
+    }
+  ]
+}

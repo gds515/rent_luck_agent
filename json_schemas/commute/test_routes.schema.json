@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/commute/test_routes.schema.json",
+  "title": "Test Routes",
+  "description": "通勤測試紀錄",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "description": "通勤查詢紀錄",
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9-]+$"
+      },
+      "listing_id": {
+        "type": "string",
+        "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+        "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "transit",
+          "walking",
+          "bicycling",
+          "driving"
+        ],
+        "description": ""
+      },
+      "duration_minutes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "通勤分鐘；查詢失敗為 null"
+      },
+      "distance_km": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "距離公里"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "failed",
+          "no_route"
+        ],
+        "description": "查詢狀態"
+      },
+      "approximate": {
+        "type": "boolean",
+        "description": "起點地址不完整時為 true"
+      },
+      "api": {
+        "type": "string"
+      },
+      "verified_by_api": {
+        "type": "boolean",
+        "description": "false 表示為示範值"
+      },
+      "queried_at": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "notes": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      }
+    },
+    "required": [
+      "case_id",
+      "listing_id",
+      "mode",
+      "duration_minutes",
+      "distance_km",
+      "status",
+      "approximate",
+      "api",
+      "verified_by_api",
+      "queried_at"
+    ],
+    "additionalProperties": false
+  }
+}

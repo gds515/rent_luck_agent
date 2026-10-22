@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/commute/commute_cases.schema.json",
+  "title": "Commute Cases",
+  "description": "通勤測試題目",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "description": "通勤查詢題目",
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9-]+$"
+      },
+      "listing_id": {
+        "type": "string",
+        "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+        "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+      },
+      "origin_address": {
+        "type": "string"
+      },
+      "origin_approximate": {
+        "type": "boolean"
+      },
+      "destination": {
+        "type": "string"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "transit",
+          "walking",
+          "bicycling",
+          "driving"
+        ],
+        "description": "交通方式"
+      },
+      "departure_time": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "case_id",
+      "listing_id",
+      "origin_address",
+      "origin_approximate",
+      "destination",
+      "mode",
+      "departure_time"
+    ],
+    "additionalProperties": false
+  }
+}

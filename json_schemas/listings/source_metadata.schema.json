@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/listings/source_metadata.schema.json",
+  "title": "Source Metadata",
+  "description": "房源來源與資料日期",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "description": "",
+    "properties": {
+      "source_id": {
+        "type": "string"
+      },
+      "source_type": {
+        "type": "string",
+        "enum": [
+          "synthetic",
+          "manual_copy",
+          "user_url",
+          "open_data",
+          "authorized_api"
+        ],
+        "description": ""
+      },
+      "name": {
+        "type": "string"
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      },
+      "retrieved_at": {
+        "type": "string",
+        "format": "date"
+      },
+      "retrieved_by": {
+        "type": "string"
+      },
+      "terms_note": {
+        "type": "string"
+      },
+      "listing_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+          "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+        },
+        "description": "",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "source_id",
+      "source_type",
+      "name",
+      "url",
+      "retrieved_at",
+      "retrieved_by",
+      "terms_note",
+      "listing_ids"
+    ],
+    "additionalProperties": false
+  }
+}

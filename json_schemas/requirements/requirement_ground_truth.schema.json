@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/requirements/requirement_ground_truth.schema.json",
+  "title": "Requirement Ground Truth",
+  "description": "需求解析標準答案",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "description": "需求解析結果",
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9-]+$"
+      },
+      "hard_constraints": {
+        "type": "object",
+        "description": "Hard Constraints",
+        "properties": {
+          "rent_budget_max": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "租金上限（新台幣整數；0 = 確定免費，null = 未知）"
+          },
+          "total_monthly_budget_max": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "每月總支出上限（租金+管理費+已知固定費用）（新台幣整數；0 = 確定免費，null = 未知）"
+          },
+          "pet_required": {
+            "type": "boolean"
+          },
+          "pet_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "寵物種類"
+          },
+          "commute_max_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "通勤上限（分鐘）"
+          },
+          "commute_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "transit",
+                  "walking",
+                  "bicycling",
+                  "driving"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "交通方式"
+          },
+          "room_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "independent_studio",
+                "shared_studio",
+                "shared_room",
+                "whole_unit",
+                "unknown"
+              ],
+              "description": ""
+            },
+            "description": "可接受房型；空陣列 = 不限",
+            "uniqueItems": true
+          },
+          "must_have_equipment": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "washing_machine",
+                "air_conditioner",
+                "refrigerator",
+                "water_heater",
+                "internet",
+                "bed",
+                "desk",
+                "wardrobe",
+                "elevator",
+                "dryer",
+                "tv",
+                "cable_tv",
+                "balcony",
+                "kitchen"
+              ],
+              "description": ""
+            },
+            "description": "必要設備",
+            "uniqueItems": true
+          },
+          "location_districts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "目標行政區",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "rent_budget_max",
+          "total_monthly_budget_max",
+          "pet_required",
+          "pet_type",
+          "commute_max_minutes",
+          "commute_mode",
+          "room_types",
+          "must_have_equipment",
+          "location_districts"
+        ],
+        "additionalProperties": false
+      },
+      "soft_preferences": {
+        "type": "object",
+        "description": "Soft Preferences",
+        "properties": {
+          "nice_to_have_equipment": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "washing_machine",
+                "air_conditioner",
+                "refrigerator",
+                "water_heater",
+                "internet",
+                "bed",
+                "desk",
+                "wardrobe",
+                "elevator",
+                "dryer",
+                "tv",
+                "cable_tv",
+                "balcony",
+                "kitchen"
+              ],
+              "description": ""
+            },
+            "description": "加分設備",
+            "uniqueItems": true
+          },
+          "preferred_room_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "independent_studio",
+                "shared_studio",
+                "shared_room",
+                "whole_unit",
+                "unknown"
+              ],
+              "description": ""
+            },
+            "description": "偏好房型",
+            "uniqueItems": true
+          },
+          "other": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "其他自由描述偏好",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "nice_to_have_equipment",
+          "preferred_room_types",
+          "other"
+        ],
+        "additionalProperties": false
+      },
+      "needs_clarification": {
+        "type": "boolean"
+      },
+      "clarification_questions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "需追問的問題",
+        "uniqueItems": true
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "解析時採用的假設",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "case_id",
+      "hard_constraints",
+      "soft_preferences",
+      "needs_clarification",
+      "clarification_questions",
+      "assumptions"
+    ],
+    "additionalProperties": false
+  }
+}

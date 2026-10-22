@@ -1,7 +1,7 @@
 [project]
-name = "finalproject"
+name = "rent-luck-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "租事大吉：基於 Multi-Agent 的智慧租屋整合決策系統"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -11,7 +11,7 @@ dependencies = [
 ]
 
 [project.scripts]
-finalproject = "finalproject:main"
+rent-luck-agent = "rent_luck_agent:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]
@@ -19,5 +19,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "jsonschema>=4.26.0",
     "pytest>=9.1.1",
 ]

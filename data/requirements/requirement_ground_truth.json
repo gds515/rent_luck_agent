@@ -1,0 +1,87 @@
+[
+  {
+    "case_id": "Q001",
+    "hard_constraints": {
+      "rent_budget_max": 20000,
+      "total_monthly_budget_max": null,
+      "pet_required": true,
+      "pet_type": "cat",
+      "commute_max_minutes": 20,
+      "commute_mode": "transit",
+      "room_types": [],
+      "must_have_equipment": [],
+      "location_districts": [
+        "文山區"
+      ]
+    },
+    "soft_preferences": {
+      "nice_to_have_equipment": [
+        "washing_machine"
+      ],
+      "preferred_room_types": [],
+      "other": []
+    },
+    "needs_clarification": false,
+    "clarification_questions": [],
+    "assumptions": []
+  },
+  {
+    "case_id": "Q002",
+    "hard_constraints": {
+      "rent_budget_max": null,
+      "total_monthly_budget_max": 15000,
+      "pet_required": false,
+      "pet_type": null,
+      "commute_max_minutes": null,
+      "commute_mode": "walking",
+      "room_types": [],
+      "must_have_equipment": [],
+      "location_districts": [
+        "文山區"
+      ]
+    },
+    "soft_preferences": {
+      "nice_to_have_equipment": [],
+      "preferred_room_types": [],
+      "other": []
+    },
+    "needs_clarification": true,
+    "clarification_questions": [
+      "走路到學校大約可以接受幾分鐘？",
+      "想找套房、雅房還是不限？"
+    ],
+    "assumptions": []
+  },
+  {
+    "case_id": "Q003",
+    "hard_constraints": {
+      "rent_budget_max": null,
+      "total_monthly_budget_max": 18000,
+      "pet_required": false,
+      "pet_type": null,
+      "commute_max_minutes": 30,
+      "commute_mode": "transit",
+      "room_types": [
+        "independent_studio"
+      ],
+      "must_have_equipment": [
+        "elevator",
+        "air_conditioner"
+      ],
+      "location_districts": [
+        "文山區"
+      ]
+    },
+    "soft_preferences": {
+      "nice_to_have_equipment": [],
+      "preferred_room_types": [],
+      "other": []
+    },
+    "needs_clarification": false,
+    "clarification_questions": [],
+    "assumptions": [
+      "使用者未指定交通方式，預設為大眾運輸（transit）。",
+      "「預算一萬八含管理費」解讀為租金加管理費上限 18000，記為 total_monthly_budget_max。"
+    ]
+  }
+]

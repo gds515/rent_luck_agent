@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/comparison/comparison_ground_truth.schema.json",
+  "title": "Comparison Ground Truth",
+  "description": "分類與排名標準答案",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "description": "比較標準答案",
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9-]+$"
+      },
+      "results": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "description": "",
+          "properties": {
+            "listing_id": {
+              "type": "string",
+              "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+              "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+            },
+            "hard_constraints": {
+              "type": "object",
+              "description": "各硬條件判定",
+              "properties": {
+                "rent_budget": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "pending"
+                  ],
+                  "description": ""
+                },
+                "pet": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "pending"
+                  ],
+                  "description": ""
+                },
+                "commute": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "pending"
+                  ],
+                  "description": ""
+                }
+              },
+              "required": [
+                "rent_budget",
+                "pet",
+                "commute"
+              ],
+              "additionalProperties": true
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "recommended",
+                "pending",
+                "excluded"
+              ],
+              "description": ""
+            },
+            "rank": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "description": "僅 recommended 有名次"
+            },
+            "scores": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "description": "各項分數 0–100",
+                  "properties": {
+                    "cost": {
+                      "type": "number"
+                    },
+                    "commute": {
+                      "type": "number"
+                    },
+                    "preference": {
+                      "type": "number"
+                    },
+                    "completeness": {
+                      "type": "number"
+                    },
+                    "total": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "cost",
+                    "commute",
+                    "preference",
+                    "completeness",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "listing_id",
+            "hard_constraints",
+            "category",
+            "rank",
+            "scores",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        "description": ""
+      },
+      "recommended": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+          "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+        },
+        "description": "",
+        "uniqueItems": true
+      },
+      "pending": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+          "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+        },
+        "description": "",
+        "uniqueItems": true
+      },
+      "excluded": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+          "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+        },
+        "description": "",
+        "uniqueItems": true
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": ""
+      }
+    },
+    "required": [
+      "case_id",
+      "results",
+      "recommended",
+      "pending",
+      "excluded"
+    ],
+    "additionalProperties": false
+  }
+}

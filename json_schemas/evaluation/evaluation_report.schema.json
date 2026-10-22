@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/evaluation/evaluation_report.schema.json",
+  "title": "Evaluation Report",
+  "description": "系統評估結果",
+  "type": "object",
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_run",
+        "completed"
+      ],
+      "description": ""
+    },
+    "git_commit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": ""
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": ""
+    },
+    "summary": {
+      "type": "object",
+      "description": "",
+      "properties": {
+        "cases_total": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        },
+        "not_run": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cases_total",
+        "passed",
+        "failed",
+        "not_run"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "description": "",
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "not_run"
+            ],
+            "description": ""
+          },
+          "actual_recommended": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+                  "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+                },
+                "description": "",
+                "uniqueItems": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actual_pending": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+                  "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+                },
+                "description": "",
+                "uniqueItems": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actual_excluded": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "mismatches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "",
+            "uniqueItems": true
+          },
+          "latency_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": ""
+          }
+        },
+        "required": [
+          "case_id",
+          "result",
+          "actual_recommended",
+          "actual_pending",
+          "actual_excluded",
+          "mismatches",
+          "latency_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "description": ""
+    }
+  },
+  "required": [
+    "report_id",
+    "generated_at",
+    "status",
+    "git_commit",
+    "model",
+    "summary",
+    "metrics",
+    "cases"
+  ],
+  "additionalProperties": false
+}

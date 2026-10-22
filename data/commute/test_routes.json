@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "T001",
+    "listing_id": "SYN-L001",
+    "mode": "transit",
+    "duration_minutes": 12,
+    "distance_km": 1.6,
+    "status": "ok",
+    "approximate": true,
+    "api": "google_routes",
+    "verified_by_api": false,
+    "queried_at": null,
+    "notes": "示範值，尚未實際呼叫 API；E4 串接後以真實結果覆蓋。"
+  },
+  {
+    "case_id": "T002",
+    "listing_id": "SYN-L002",
+    "mode": "transit",
+    "duration_minutes": 18,
+    "distance_km": 3.2,
+    "status": "ok",
+    "approximate": true,
+    "api": "google_routes",
+    "verified_by_api": false,
+    "queried_at": null,
+    "notes": "示範值，尚未實際呼叫 API。"
+  }
+]

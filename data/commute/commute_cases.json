@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "T001",
+    "listing_id": "SYN-L001",
+    "origin_address": "臺北市文山區指南路二段",
+    "origin_approximate": true,
+    "destination": "國立政治大學（臺北市文山區指南路二段64號）",
+    "mode": "transit",
+    "departure_time": "2026-10-27T08:00:00+08:00"
+  },
+  {
+    "case_id": "T002",
+    "listing_id": "SYN-L002",
+    "origin_address": "臺北市文山區木柵路三段",
+    "origin_approximate": true,
+    "destination": "國立政治大學（臺北市文山區指南路二段64號）",
+    "mode": "transit",
+    "departure_time": "2026-10-27T08:00:00+08:00"
+  }
+]

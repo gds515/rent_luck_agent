@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rent-luck.local/schemas/costs/cost_cases.schema.json",
+  "title": "Cost Cases",
+  "description": "成本計算題目",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "description": "成本計算題目",
+    "properties": {
+      "case_id": {
+        "type": "string",
+        "pattern": "^[A-Z0-9-]+$"
+      },
+      "listing_id": {
+        "type": "string",
+        "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
+        "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
+      },
+      "rent": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "management_fee": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "管理費（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "deposit": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "押金（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "electricity_fee": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "電費（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "electricity_billing": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "per_degree",
+              "included",
+              "fixed",
+              "unknown"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": ""
+      },
+      "electricity_rate_per_degree": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "每度電價"
+      },
+      "water_fee": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "水費（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "internet_fee": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "網路費（新台幣整數；0 = 確定免費，null = 未知）"
+      },
+      "transportation_cost": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "description": "每月交通費（新台幣整數；0 = 確定免費，null = 未知）"
+      }
+    },
+    "required": [
+      "case_id",
+      "listing_id",
+      "rent",
+      "management_fee",
+      "deposit",
+      "electricity_fee",
+      "electricity_billing",
+      "electricity_rate_per_degree",
+      "water_fee",
+      "internet_fee",
+      "transportation_cost"
+    ],
+    "additionalProperties": false
+  }
+}

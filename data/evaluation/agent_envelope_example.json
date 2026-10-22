@@ -1,0 +1,139 @@
+[
+  {
+    "agent": "cost_commute",
+    "run_id": "RUN-20261022-0001",
+    "requirement_version": 1,
+    "listing_id": "SYN-L001",
+    "status": "completed",
+    "result": {
+      "cost": {
+        "case_id": "C001",
+        "known_monthly_cost": 16000,
+        "move_in_funds_known": 46000,
+        "unknown_cost_items": [
+          "electricity_fee",
+          "water_fee",
+          "internet_fee",
+          "transportation_cost"
+        ],
+        "estimated_total_monthly_cost": 17510,
+        "assumptions": [
+          {
+            "item": "electricity_fee",
+            "assumed_value": 750,
+            "basis": "150 度 × 5 元/度（文山區套房常見電價）"
+          },
+          {
+            "item": "water_fee",
+            "assumed_value": 100,
+            "basis": "套房常見固定水費"
+          },
+          {
+            "item": "internet_fee",
+            "assumed_value": 0,
+            "basis": "未提及，暫不計入，待確認"
+          },
+          {
+            "item": "transportation_cost",
+            "assumed_value": 660,
+            "basis": "公車 15 元 × 2 趟 × 22 天"
+          }
+        ]
+      },
+      "commute": {
+        "case_id": "T001",
+        "listing_id": "SYN-L001",
+        "mode": "transit",
+        "duration_minutes": 12,
+        "distance_km": 1.6,
+        "status": "ok",
+        "approximate": true,
+        "api": "google_routes",
+        "verified_by_api": false,
+        "queried_at": null,
+        "notes": "示範值，尚未實際呼叫 API；E4 串接後以真實結果覆蓋。"
+      }
+    },
+    "missing_fields": [
+      "electricity_fee",
+      "water_fee",
+      "internet_fee",
+      "transportation_cost"
+    ],
+    "errors": [],
+    "clarification_questions": [],
+    "started_at": "2026-10-22T10:00:00+08:00",
+    "finished_at": "2026-10-22T10:00:05+08:00"
+  },
+  {
+    "agent": "discovery",
+    "run_id": "RUN-20261022-0001",
+    "requirement_version": 1,
+    "listing_id": null,
+    "status": "partial",
+    "result": {
+      "listing_ids": [
+        "SYN-L001",
+        "SYN-L002",
+        "SYN-L003",
+        "SYN-L004",
+        "SYN-L005"
+      ],
+      "failed_urls": [
+        "https://example.com/listing/999"
+      ]
+    },
+    "missing_fields": [],
+    "errors": [
+      {
+        "code": "FETCH_FAILED",
+        "message": "https://example.com/listing/999 回傳 403，已略過"
+      }
+    ],
+    "clarification_questions": [],
+    "started_at": "2026-10-22T10:00:00+08:00",
+    "finished_at": "2026-10-22T10:00:05+08:00"
+  },
+  {
+    "agent": "requirement",
+    "run_id": "RUN-20261022-0001",
+    "requirement_version": 1,
+    "listing_id": null,
+    "status": "needs_clarification",
+    "result": {
+      "case_id": "Q002",
+      "hard_constraints": {
+        "rent_budget_max": null,
+        "total_monthly_budget_max": 15000,
+        "pet_required": false,
+        "pet_type": null,
+        "commute_max_minutes": null,
+        "commute_mode": "walking",
+        "room_types": [],
+        "must_have_equipment": [],
+        "location_districts": [
+          "文山區"
+        ]
+      },
+      "soft_preferences": {
+        "nice_to_have_equipment": [],
+        "preferred_room_types": [],
+        "other": []
+      },
+      "needs_clarification": true,
+      "clarification_questions": [
+        "走路到學校大約可以接受幾分鐘？",
+        "想找套房、雅房還是不限？"
+      ],
+      "assumptions": []
+    },
+    "missing_fields": [],
+    "errors": [],
+    "clarification_questions": [
+      "走路到學校大約可以接受幾分鐘？",
+      "想找套房、雅房還是不限？"
+    ],
+    "started_at": "2026-10-22T10:00:00+08:00",
+    "finished_at": "2026-10-22T10:00:05+08:00"
+  }
+]
