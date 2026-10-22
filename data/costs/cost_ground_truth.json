@@ -6,53 +6,15 @@
     "unknown_cost_items": [
       "electricity_fee",
       "water_fee",
-      "internet_fee",
       "transportation_cost"
-    ],
-    "estimated_total_monthly_cost": 17510,
-    "assumptions": [
-      {
-        "item": "electricity_fee",
-        "assumed_value": 750,
-        "basis": "150 度 × 5 元/度（文山區套房常見電價）"
-      },
-      {
-        "item": "water_fee",
-        "assumed_value": 100,
-        "basis": "套房常見固定水費"
-      },
-      {
-        "item": "internet_fee",
-        "assumed_value": 0,
-        "basis": "未提及，暫不計入，待確認"
-      },
-      {
-        "item": "transportation_cost",
-        "assumed_value": 660,
-        "basis": "公車 15 元 × 2 趟 × 22 天"
-      }
     ]
   },
   {
     "case_id": "C002",
-    "known_monthly_cost": 18000,
-    "move_in_funds_known": 54000,
+    "known_monthly_cost": 13000,
+    "move_in_funds_known": 37000,
     "unknown_cost_items": [
-      "electricity_fee",
       "transportation_cost"
-    ],
-    "estimated_total_monthly_cost": 19410,
-    "assumptions": [
-      {
-        "item": "electricity_fee",
-        "assumed_value": 750,
-        "basis": "150 度 × 5 元/度（刊登電價）"
-      },
-      {
-        "item": "transportation_cost",
-        "assumed_value": 660,
-        "basis": "公車 15 元 × 2 趟 × 22 天"
-      }
     ]
   }
 ]

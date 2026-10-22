@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/rent-luck/listings/market_reference.schema.json",
+  "title": "data/listings/market_reference.json",
+  "description": "MVP v1; all example listings marked synthetic.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "reference_id": {
+        "type": "string"
+      },
+      "district": {
+        "type": "string"
+      },
+      "room_type": {
+        "type": "string"
+      },
+      "sample_size": {
+        "type": "integer"
+      },
+      "median_rent": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "median_rent_per_ping": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "period": {
+        "type": "string"
+      },
+      "source_id": {
+        "type": "string"
+      },
+      "notes": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "reference_id",
+      "district",
+      "room_type",
+      "sample_size",
+      "median_rent",
+      "median_rent_per_ping",
+      "period",
+      "source_id",
+      "notes"
+    ],
+    "additionalProperties": false
+  }
+}

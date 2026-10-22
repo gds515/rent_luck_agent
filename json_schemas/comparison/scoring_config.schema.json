@@ -1,67 +1,75 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://rent-luck.local/schemas/comparison/scoring_config.schema.json",
-  "title": "Scoring Config",
-  "description": "MCDA 評分設定",
+  "$id": "https://example.invalid/rent-luck/comparison/scoring_config.schema.json",
+  "title": "data/comparison/scoring_config.json",
+  "description": "MVP v1; all example listings marked synthetic.",
   "type": "object",
   "properties": {
-    "version": {
-      "type": "string"
-    },
-    "updated_at": {
-      "type": "string",
-      "format": "date"
-    },
-    "status": {
-      "type": "string",
-      "enum": [
-        "provisional",
-        "final"
-      ],
-      "description": ""
-    },
-    "note": {
-      "type": "string"
-    },
     "weights": {
       "type": "object",
-      "description": "權重，總和 1.0",
       "properties": {
         "cost": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         },
         "commute": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         },
-        "preference": {
-          "type": "number"
+        "preferences": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         },
-        "completeness": {
-          "type": "number"
+        "information_quality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       },
       "required": [
         "cost",
         "commute",
-        "preference",
-        "completeness"
+        "preferences",
+        "information_quality"
+      ],
+      "additionalProperties": false,
+      "description": "四項權重須相加為1；此跨欄位條件由 Pydantic model_validator 檢查。"
+    },
+    "score_range": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
       ],
       "additionalProperties": false
     },
-    "normalization": {
-      "type": "object"
+    "unknown_policy": {
+      "type": "string"
     },
-    "gating": {
-      "type": "object"
+    "ranking_policy": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
     }
   },
   "required": [
-    "version",
-    "updated_at",
-    "status",
     "weights",
-    "normalization",
-    "gating"
+    "score_range",
+    "unknown_policy",
+    "ranking_policy",
+    "notes"
   ],
   "additionalProperties": false
 }

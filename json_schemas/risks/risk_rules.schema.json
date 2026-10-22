@@ -1,101 +1,50 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://rent-luck.local/schemas/risks/risk_rules.schema.json",
-  "title": "Risk Rules",
-  "description": "資訊風險規則",
-  "type": "object",
-  "properties": {
-    "version": {
-      "type": "string"
-    },
-    "updated_at": {
-      "type": "string",
-      "format": "date"
-    },
-    "rules": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "description": "單一規則",
-        "properties": {
-          "rule_id": {
-            "type": "string",
-            "pattern": "^RL[0-9]{3}$"
-          },
-          "category": {
-            "type": "string",
-            "enum": [
-              "completeness",
-              "fee_disclosure",
-              "consistency",
-              "price"
-            ],
-            "description": ""
-          },
-          "field": {
-            "type": "string"
-          },
-          "condition": {
-            "type": "string"
-          },
-          "threshold": {
-            "type": "number"
-          },
-          "severity": {
-            "type": "string",
-            "enum": [
-              "low",
-              "medium",
-              "high"
-            ],
-            "description": ""
-          },
-          "message": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "rule_id",
-          "category",
-          "field",
-          "condition",
-          "severity",
-          "message"
-        ],
-        "additionalProperties": false
+  "$id": "https://example.invalid/rent-luck/risks/risk_rules.schema.json",
+  "title": "data/risks/risk_rules.json",
+  "description": "MVP v1; all example listings marked synthetic.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "rule_id": {
+        "type": "string"
       },
-      "description": "規則清單"
-    },
-    "aggregation": {
-      "type": "object",
-      "description": "風險等級彙整規則",
-      "properties": {
-        "high": {
-          "type": "string"
-        },
-        "medium": {
-          "type": "string"
-        },
-        "low": {
-          "type": "string"
-        },
-        "note": {
-          "type": "string"
-        }
+      "field": {
+        "type": "string"
       },
-      "required": [
-        "high",
-        "medium",
-        "low"
-      ],
-      "additionalProperties": false
-    }
-  },
-  "required": [
-    "version",
-    "updated_at",
-    "rules",
-    "aggregation"
-  ],
-  "additionalProperties": false
+      "condition": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "missing_information",
+          "inconsistency",
+          "needs_confirmation",
+          "price_anomaly"
+        ]
+      },
+      "severity": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "rule_id",
+      "field",
+      "condition",
+      "type",
+      "severity",
+      "message"
+    ],
+    "additionalProperties": false
+  }
 }

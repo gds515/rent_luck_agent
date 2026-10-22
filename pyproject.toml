@@ -7,18 +7,24 @@ requires-python = ">=3.12"
 dependencies = [
     "langchain-google-genai>=4.4.2",
     "langgraph>=1.2.16",
+    "pandas>=3.0.6",
     "pydantic>=2.14.1",
+    "python-dotenv>=1.2.4",
+    "streamlit>=1.66.1",
 ]
-
-[project.scripts]
-rent-luck-agent = "rent_luck_agent:main"
-
-[build-system]
-requires = ["uv_build>=0.13.0,<0.14.0"]
-build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "jsonschema>=4.26.0",
     "pytest>=9.1.1",
 ]
+
+[tool.uv]
+# 本專案照組內規劃把 agents/、graph/、schemas/ 等資料夾直接放在最外層，
+# 不打包成套件，所以關掉 uv 的打包功能。
+package = false
+
+[tool.pytest.ini_options]
+# 讓測試可以直接 `from schemas.listing import ...`
+pythonpath = ["."]
+testpaths = ["tests"]

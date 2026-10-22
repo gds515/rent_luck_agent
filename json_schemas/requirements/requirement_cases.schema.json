@@ -1,29 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://rent-luck.local/schemas/requirements/requirement_cases.schema.json",
-  "title": "Requirement Cases",
-  "description": "租屋需求題目",
+  "$id": "https://example.invalid/rent-luck/requirements/requirement_cases.schema.json",
+  "title": "data/requirements/requirement_cases.json",
+  "description": "MVP v1; all example listings marked synthetic.",
   "type": "array",
-  "minItems": 1,
   "items": {
     "type": "object",
-    "description": "",
     "properties": {
       "case_id": {
-        "type": "string",
-        "pattern": "^Q[0-9]{3}$"
+        "type": "string"
       },
       "raw_input": {
-        "type": "string",
-        "minLength": 1
-      },
-      "tags": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        },
-        "description": "",
-        "uniqueItems": true
+        "type": "string"
       }
     },
     "required": [

@@ -1,52 +1,15 @@
 {
-  "version": "v1-provisional",
-  "updated_at": "2026-10-22",
-  "status": "provisional",
-  "note": "權重已定（1022 討論）。正規化公式為暫定值，待全組確認後改為 final。",
   "weights": {
     "cost": 0.35,
     "commute": 0.3,
-    "preference": 0.2,
-    "completeness": 0.15
+    "preferences": 0.2,
+    "information_quality": 0.15
   },
-  "normalization": {
-    "cost": {
-      "method": "budget_anchored",
-      "basis": "known_monthly_cost 對 total_monthly_budget_max；若無則對 rent_budget_max",
-      "formula": "score = clamp(100 × (budget − cost) / (budget × 0.5), 0, 100)",
-      "note": "成本 ≤ 預算一半得滿分，等於預算得 0 分。"
-    },
-    "commute": {
-      "method": "limit_anchored",
-      "basis": "duration_minutes 對 commute_max_minutes",
-      "formula": "score = clamp(100 × (limit − minutes) / (limit × 0.5), 0, 100)",
-      "note": "通勤 ≤ 上限一半得滿分，等於上限得 0 分。"
-    },
-    "preference": {
-      "method": "ratio",
-      "formula": "score = 100 × matched_nice_to_have / total_nice_to_have；無偏好時為 100"
-    },
-    "completeness": {
-      "method": "ratio",
-      "core_fields": [
-        "management_fee",
-        "deposit",
-        "size_ping",
-        "floor",
-        "elevator",
-        "pet_policy",
-        "electricity_billing",
-        "water_fee",
-        "internet_fee",
-        "min_lease_months"
-      ],
-      "formula": "score = 100 × (1 − missing_core / total_core)"
-    }
+  "score_range": {
+    "min": 0,
+    "max": 100
   },
-  "gating": {
-    "excluded_if": "任一硬條件為 fail",
-    "pending_if": "無 fail 但任一硬條件為 pending（如 pet_policy = negotiable / unknown，或關鍵成本欄位為 null 導致無法判定預算）",
-    "scored": "fail 以外皆計分；pending 者分數僅供參考，另列待確認清單",
-    "not_scored_if": "known_monthly_cost 或 duration_minutes 為 null"
-  }
+  "unknown_policy": "do_not_impute; mark_pending_when_required_for_eligibility_or_scoring",
+  "ranking_policy": "rank_only_hard_constraints_pass_with_sufficient_scores",
+  "notes": "權重是小組起始假設；須另外定義分數正規化公式。"
 }

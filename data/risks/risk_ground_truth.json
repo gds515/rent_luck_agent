@@ -1,81 +1,23 @@
 [
   {
     "case_id": "R001",
-    "listing_id": "SYN-L001",
-    "missing_fields": [
-      "electricity_fee",
-      "water_fee",
-      "internet_fee"
+    "expected_types": [
+      "inconsistency",
+      "missing_information"
     ],
-    "triggered_rules": [
-      "RL003",
-      "RL004",
-      "RL005"
+    "expected_fields": [
+      "pet_policy",
+      "electricity_fee"
     ],
-    "inconsistencies": [],
-    "price_anomaly": {
-      "flag": false,
-      "reason": "市場參考價資料來源未定，暫不判斷"
-    },
-    "risk_level": "medium",
     "verification_questions": [
-      "水電費如何計算？電費每度多少元？",
-      "是否有網路費或第四台費用？",
-      "寵物可議的具體條件是什麼？是否加收押金或清潔費？"
+      "請確認此房源是否允許養貓？",
+      "電費如何計價？"
     ]
   },
   {
     "case_id": "R002",
-    "listing_id": "SYN-L002",
-    "missing_fields": [
-      "electricity_fee"
-    ],
-    "triggered_rules": [],
-    "inconsistencies": [],
-    "price_anomaly": {
-      "flag": false,
-      "reason": "市場參考價資料來源未定，暫不判斷"
-    },
-    "risk_level": "low",
-    "verification_questions": [
-      "可養貓是否有數量限制或額外押金？"
-    ]
-  },
-  {
-    "case_id": "R003",
-    "listing_id": "SYN-L003",
-    "missing_fields": [
-      "management_fee",
-      "deposit",
-      "electricity_billing",
-      "water_fee",
-      "internet_fee"
-    ],
-    "triggered_rules": [
-      "RL001",
-      "RL002",
-      "RL003",
-      "RL004",
-      "RL006"
-    ],
-    "inconsistencies": [
-      {
-        "type": "pet_policy",
-        "evidence_title": "可養寵物",
-        "evidence_body": "本物件禁止飼養寵物，請勿詢問。",
-        "description": "標題宣稱可養寵物，內文明確禁止。"
-      }
-    ],
-    "price_anomaly": {
-      "flag": false,
-      "reason": "市場參考價資料來源未定，暫不判斷"
-    },
-    "risk_level": "high",
-    "verification_questions": [
-      "到底可不可以養寵物？",
-      "管理費多少？押金幾個月？",
-      "水電網路如何收費？",
-      "「其餘細節來電洽詢」具體包含哪些費用？"
-    ]
+    "expected_types": [],
+    "expected_fields": [],
+    "verification_questions": []
   }
 ]

@@ -2,55 +2,21 @@
   {
     "case_id": "R001",
     "listing_id": "SYN-L001",
-    "title": "示範：文山區獨立套房 近政大 可議寵物",
-    "raw_description": "指南路二段獨立套房，約8坪，三樓無電梯。月租15000元，管理費1000元，押金兩個月。附洗衣機、冷氣、冰箱、熱水器。寵物可議。水電另計。",
+    "title": "可養寵物的套房",
+    "raw_text": "本物件禁止飼養犬貓。",
     "fields": {
-      "rent": 15000,
-      "management_fee": 1000,
-      "deposit": 30000,
-      "size_ping": 8,
-      "room_type": "independent_studio",
-      "pet_policy": "negotiable",
-      "electricity_fee": null,
-      "electricity_billing": null,
-      "water_fee": null,
-      "internet_fee": null
+      "pet_policy": "unknown",
+      "electricity_fee": null
     }
   },
   {
     "case_id": "R002",
     "listing_id": "SYN-L002",
-    "title": "示範：木柵路電梯套房 可養貓 含網路",
-    "raw_description": "木柵路三段電梯大樓獨立套房10坪，七樓。租金18000含管理費，押金兩個月36000。可養貓。電費每度5元，水費與網路由房東負擔。洗衣機、冷氣、冰箱、熱水器、床、書桌、衣櫃齊全。最短租一年。",
+    "title": "示範雅房",
+    "raw_text": "管理費0元，禁止寵物。",
     "fields": {
-      "rent": 18000,
-      "management_fee": 0,
-      "deposit": 36000,
-      "size_ping": 10,
-      "room_type": "independent_studio",
-      "pet_policy": "allowed",
-      "electricity_fee": null,
-      "electricity_billing": "per_degree",
-      "water_fee": 0,
-      "internet_fee": 0
-    }
-  },
-  {
-    "case_id": "R003",
-    "listing_id": "SYN-L003",
-    "title": "示範：興隆路超值分租套房 可養寵物",
-    "raw_description": "興隆路二段分租套房約6坪，月租9500元。冷氣、熱水器。本物件禁止飼養寵物，請勿詢問。其餘細節來電洽詢。",
-    "fields": {
-      "rent": 9500,
-      "management_fee": null,
-      "deposit": null,
-      "size_ping": 6,
-      "room_type": "shared_studio",
-      "pet_policy": "unknown",
-      "electricity_fee": null,
-      "electricity_billing": null,
-      "water_fee": null,
-      "internet_fee": null
+      "pet_policy": "not_allowed",
+      "management_fee": 0
     }
   }
 ]

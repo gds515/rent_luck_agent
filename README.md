@@ -2,54 +2,87 @@
 
 115-1 Agentic AI 在金融領域的應用｜第六組期末專案
 
-以 Supervisor + 五個專業 Agent（Requirement、Discovery、Cost & Commute、Risk、Comparison）協助政大學生搜尋、整理、分析與比較租屋房源。
+以 Supervisor + 五個專業 Agent（Requirement、Discovery、Cost & Commute、Risk、Comparison）協助政大學生搜尋、整理、分析與比較文山區租屋房源。
+
+---
+
+## 第一次來？照這個順序看
+
+如果你沒寫過程式也沒關係，照順序一步一步做就可以。
+
+| 順序 | 文件 | 看完你會 |
+| --- | --- | --- |
+| 1 | [環境安裝](docs/guides/01_環境安裝.md) | 在自己電腦上把專案跑起來 |
+| 2 | [Git 與 GitHub 協作](docs/guides/02_Git與GitHub協作.md) | 知道怎麼開分支、存檔（commit）、送 PR |
+| 3 | [資料與測試案例](docs/guides/03_資料與測試案例.md) | 能新增自己負責的測試題目與標準答案 |
+| 4 | [開始寫程式](docs/guides/04_開始寫程式.md) | 知道自己的程式要放哪裡、怎麼執行和測試 |
+
+專案的規劃、分工、時程都在 [docs/planning/](docs/planning/)，**以 [專案總規劃](docs/planning/租事大吉_00_專案總規劃.md) 為準**。所有文件的目錄見 [docs/README.md](docs/README.md)。
+
+---
+
+## 分工
+
+| 代號 | 負責 Agent | 你主要會碰的資料夾 |
+| --- | --- | --- |
+| E1 | Supervisor | `agents/`、`graph/`、`services/`、`data/evaluation/` |
+| E2 | Requirement | `agents/`、`schemas/`、`data/requirements/` |
+| E3 | Property Discovery | `agents/`、`schemas/`、`scripts/`、`services/`、`data/listings/` |
+| E4 | Cost & Commute | `agents/`、`tools/`、`data/costs/`、`data/commute/` |
+| E5 | Information Risk | `agents/`、`tools/`、`data/risks/` |
+| E6 | Comparison + UI | `agents/`、`tools/`、`app.py`、`data/comparison/` |
+
+每個人要交付的檔案名稱見 [專案總規劃｜三、分工表](docs/planning/租事大吉_00_專案總規劃.md)。
+
+---
+
+## 資料夾地圖
+
+每個資料夾裡都有一份 `README.md`，說明裡面放什麼、誰負責。
+
+```text
+rent-luck-agent/
+├── app.py              E6｜Streamlit 網頁介面（目前是佔位頁）
+├── agents/             六個 Agent 的主程式
+├── graph/              E1｜LangGraph 流程與共用狀態（Shared State）
+├── schemas/            各 Agent 的 Pydantic 資料格式（Python 版的「欄位規格」）
+├── tools/              計算、評分、風險規則、Routes API 等工具函式
+├── services/           Gemini 與 SQLite 的共用連線
+├── scripts/            E3｜資料清理、匯入資料庫的腳本
+├── tests/              pytest 自動測試
+├── data/               測試題目、標準答案、示範房源（JSON）
+├── json_schemas/       data/ 裡每個 JSON 的格式規格（全組共用，不得單方面修改）
+├── validate_examples.py  檢查 data/ 是否符合 json_schemas/
+├── docs/               規劃文件與新手教學
+├── pyproject.toml      專案設定與套件清單（uv 使用）
+├── uv.lock             鎖定的套件版本（不要手動改）
+├── requirements.txt    給不用 uv 的人安裝套件用（由 uv 自動產生）
+└── .env.example        API 金鑰範本（複製成 .env 再填）
+```
+
+---
+
+## 常用指令速查
+
+以下指令都在**專案資料夾**裡、用終端機執行。看不懂沒關係，[環境安裝](docs/guides/01_環境安裝.md) 有逐步說明。
+
+| 想做的事 | 指令 |
+| --- | --- |
+| 第一次安裝 / 有人加了新套件 | `uv sync` |
+| 檢查 data/ 的 JSON 格式 | `uv run python validate_examples.py` |
+| 跑全部自動測試 | `uv run pytest` |
+| 打開網頁介面 | `uv run streamlit run app.py` |
+| 執行某個 Python 檔（例如 `scripts/init_db.py`） | `uv run python -m scripts.init_db` |
+| 加新套件（要先跟 E1 說） | `uv add 套件名稱` |
+
+---
 
 ## 技術組合
 
-Python 3.12 + LangGraph + Gemini API + Pydantic + SQLite，使用 `uv` 管理環境。
+Python 3.12、LangGraph、Gemini API、Pydantic、SQLite、pandas、Streamlit、pytest，用 `uv` 管理環境。
 
-## 文件
+## 安全規則
 
-- [期末專案提案](docs/租事大吉_01_期末專案提案.md)
-- [1022 討論：實作建議](docs/租事大吉_02_1022討論_實作建議.md)
-- [待辦事項與分工](docs/租事大吉_03_待辦事項.md)
-- [JSON Schema v1 說明](docs/租事大吉_04_JSON_Schema_v1.md)｜資料檔在 [data/](data/)、schema 在 [json_schemas/](json_schemas/)，規則見 [data/README.md](data/README.md)
-
-## 開發環境
-
-需要 Python 3.12。相依套件已鎖定在 `uv.lock` 與 `requirements.txt`，兩種方式擇一即可。
-
-### 方式 A：uv（建議）
-
-```bash
-# 沒裝過 uv 的話先裝（macOS / Linux）
-curl -LsSf https://astral.sh/uv/install.sh | sh
-# Windows (PowerShell)
-# powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-
-git clone <repo-url> rent-luck-agent
-cd rent-luck-agent
-uv sync          # 自動建立 .venv 並安裝所有套件（含 dev）
-uv run rent-luck-agent
-uv run pytest
-uv run python validate_examples.py   # 驗證 data/ 的 JSON 是否符合 schema
-```
-
-之後要加套件請用 `uv add <套件名>`，會同步更新 `pyproject.toml` 與 `uv.lock`，再執行 `uv export --no-hashes --no-emit-project -o requirements.txt` 更新給 venv 使用者。
-
-### 方式 B：venv + pip
-
-```bash
-git clone <repo-url> rent-luck-agent
-cd rent-luck-agent
-python3.12 -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-pip install -e .                 # 以可編輯模式安裝本專案
-rent-luck-agent
-pytest
-```
-
-### 環境變數
-
-複製 `.env.example` 為 `.env`，填入自己的 API 金鑰。`.env` 已在 `.gitignore`，不要上傳。
+- `.env`（裡面有 API 金鑰）**絕對不能上傳**，已經設定在 `.gitignore`。
+- 本地資料庫（`*.db`）和大型原始 CSV 不上傳。
+- 測試資料不能有房東姓名、電話等個資。

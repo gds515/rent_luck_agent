@@ -1,13 +1,14 @@
-# data/ 與 json_schemas/ 使用說明（JSON Schema v1）
+# data/ 與 json_schemas/ 使用說明
 
 每個 `data/<資料夾>/<名稱>.json` 都對應一個 `json_schemas/<資料夾>/<名稱>.schema.json`。
+欄位語意以 [專案總規劃](../docs/planning/租事大吉_00_專案總規劃.md) 第七章為準。
 改完任何 JSON 後執行：
 
 ```bash
 uv run python validate_examples.py
 ```
 
-全部顯示 `ok` 才能 commit。
+全部顯示 `ok` 才能 commit。schema 是全組共用介面，不得單方面變更，要改請開 PR 並通知受影響的組員。
 
 ## 分工
 
@@ -15,38 +16,46 @@ uv run python validate_examples.py
 | --- | --- | --- |
 | E1 Supervisor | `evaluation/` | shared_state_example、agent_envelope_example、e2e_cases、expected_results、evaluation_report |
 | E2 Requirement | `requirements/` | requirement_cases、requirement_ground_truth |
-| E3 Discovery | `listings/` | sample_listings、source_metadata |
+| E3 Discovery | `listings/` | sample_listings、source_metadata、market_reference |
 | E4 Cost & Commute | `costs/`、`commute/` | cost_cases、cost_ground_truth、commute_cases、test_routes |
 | E5 Risk | `risks/` | risk_cases、risk_ground_truth、risk_rules |
 | E6 Comparison | `comparison/` | comparison_cases、comparison_ground_truth、scoring_config |
 
-房源資料來源尚未決定，目前 `listings/` 只有合成示範資料。
-
 ## 共同規則
 
-- 金額一律新台幣整數。`0` = 確定免費，`null` = 未知。不要用 `0` 代表未知。
-- `pet_policy`：`allowed` / `not_allowed` / `negotiable` / `unknown`。`negotiable`（寵物須議）不等於 `allowed`。
-- `room_type`：`independent_studio`（獨立套房）/ `shared_studio`（分租套房）/ `shared_room`（雅房）/ `whole_unit`（整層整戶）/ `unknown`。
-- Agent 執行狀態 `status`：`completed` / `partial` / `needs_clarification` / `failed`。
-- 硬條件判定：`pass` / `fail` / `pending`。
-- 房源分類：`recommended` / `pending` / `excluded`。
-- 風險等級：`low` / `medium` / `high`。
-- `listing_id` 前綴：`SYN-` 合成、`MAN-` 人工抄錄、`URL-` 使用者貼網址、`OD-` 開放資料、`API-` 授權介接。
-- 每筆 Agent 輸出都包在統一信封裡（見 `evaluation/agent_envelope_example.json`）：`agent`、`run_id`、`requirement_version`、`listing_id`、`status`、`result`、`missing_fields`、`errors`、`clarification_questions`、時間戳。
-- 租金預算（`rent_budget_max`）與每月總支出預算（`total_monthly_budget_max`）分開。
-- 押金列入入住資金（`move_in_funds_known`），不列入月支出。
-- 通勤查詢固定目的地為國立政治大學，`approximate: true` 表示地址不完整。
-- 固定樣本不得包含房東姓名、電話等個資。
+- 金額單位新台幣。未知值一律 `null`，不可當成 `0`；`0` 代表確定為零（例如管理費 0 與 null 意義不同）。
+- `rent_budget_max`（租金預算）與 `total_monthly_budget_max`（每月總支出預算）不可混用。
+- 押金列入入住資金（`move_in_funds_known`），不計入月支出。
+- 需求中「希望」不等於硬性條件；未提及的欄位為 `null`。
+- 資料以 `listing_id` 串接；`execution_id` 與 `requirement_version` 必須跨 Agent 一致，使用者修改需求時 `requirement_version` 加一。
+- 沒有足夠地址時不查通勤，`duration_minutes` 為 `null`。
+- 風險只指刊登資訊的完整性、一致性與需確認事項，不斷定詐騙或違法；沒有原文證據時不判定矛盾。
+
+## 共用 enum
+
+| 欄位 | 可用值 |
+| --- | --- |
+| Agent `status` | `completed` / `partial` / `needs_input` / `failed` |
+| `workflow_status` | `running` / `completed` / `partial` / `needs_input` / `failed` |
+| `source_type` | `open_dataset` / `synthetic` |
+| `availability_status` | `unknown` / `confirmed_available` / `confirmed_unavailable` |
+| `location_precision` | `exact` / `street` / `district` / `unknown` |
+| `room_type` | `independent_studio` / `shared_suite` / `entire_home` / `other` / `unknown` |
+| `pet_policy` | `allowed` / `not_allowed` / `negotiable` / `unknown`（`negotiable` 不等於 `allowed`） |
+| `pet_requirement` | `cats_allowed` / `pets_allowed` / `none` / `unknown` |
+| 交通方式 | `transit` / `walk` / `drive` / `bicycle` |
+| 通勤查詢 `status` | `completed` / `failed` / `not_queried` / `no_route` / `insufficient_address` |
+| 風險 `type` | `missing_information` / `inconsistency` / `needs_confirmation` / `price_anomaly` |
+| 風險等級 | `low` / `medium` / `high` |
+| Hard constraint | `pass` / `fail` / `pending` |
+| 房源分類 `category` | `recommended` / `needs_confirmation` / `excluded` |
 
 ## 目前狀態
 
-- 所有房源為合成示範資料（`source_type: synthetic`），demo 時須標示。
-- 市場參考價（Risk 規則 RL008/RL009 用）資料來源未定，`risk_ground_truth.json` 的 `price_anomaly` 暫填「暫不判斷」。
-- `test_routes.json` 的通勤時間為示範值（`verified_by_api: false`），E4 串接 Google Routes 後覆蓋。
-- `scoring_config.json` 為 `provisional`：權重已定（35/30/20/15），正規化公式為暫定，全組確認後改 `final` 並重算 `comparison_ground_truth.json`。
-- `evaluation_report.json` 為空模板（`status: not_run`）。
+- 所有房源為合成示範資料（`source_type: synthetic`，`listing_id` 以 `SYN-` 開頭），不得當作真實可租房源，demo 時須標示。
+- `market_reference.json` 尚無真實樣本（`sample_size: 0`），待 E3 匯入有授權的真實資料後計算；樣本不足時不得判定價格異常。
 
 ## 擴充案例
 
-各組員直接在自己的 JSON 陣列後面加新物件，ID 依序編號（Q004、C003、R004…），跑驗證確認通過。
-`scripts/generate_schema_pack.py` 是產生這批初始檔案的腳本，之後請直接改 JSON，不要再跑它（會覆蓋手動新增的內容）。
+各組員直接在自己的 JSON 陣列後面加新物件，ID 依序編號，跑驗證確認通過。
+JSON 寫法、編號方式、錯誤訊息怎麼看，見 [03｜資料與測試案例](../docs/guides/03_資料與測試案例.md)。

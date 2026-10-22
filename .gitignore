@@ -14,3 +14,10 @@ wheels/
 
 # Secrets
 .env
+
+# Local database / cache
+*.db
+.pytest_cache/
+
+# 原始公開資料 CSV 太大，不上傳（見 docs/guides/03_資料與測試案例.md）
+data/listings/rental_data.csv

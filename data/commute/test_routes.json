@@ -1,28 +1,22 @@
 [
   {
     "case_id": "T001",
-    "listing_id": "SYN-L001",
-    "mode": "transit",
-    "duration_minutes": 12,
-    "distance_km": 1.6,
-    "status": "ok",
-    "approximate": true,
-    "api": "google_routes",
-    "verified_by_api": false,
+    "status": "not_queried",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": true,
     "queried_at": null,
-    "notes": "示範值，尚未實際呼叫 API；E4 串接後以真實結果覆蓋。"
+    "provider": "google_routes",
+    "notes": "尚未實際呼叫 API；不得把示意值當成查詢結果。"
   },
   {
     "case_id": "T002",
-    "listing_id": "SYN-L002",
-    "mode": "transit",
-    "duration_minutes": 18,
-    "distance_km": 3.2,
-    "status": "ok",
-    "approximate": true,
-    "api": "google_routes",
-    "verified_by_api": false,
+    "status": "insufficient_address",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
     "queried_at": null,
-    "notes": "示範值，尚未實際呼叫 API。"
+    "provider": "google_routes",
+    "notes": "起點缺失，不執行 API。"
   }
 ]

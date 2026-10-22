@@ -1,178 +1,77 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://rent-luck.local/schemas/comparison/comparison_cases.schema.json",
-  "title": "Comparison Cases",
-  "description": "比較測試情境",
+  "$id": "https://example.invalid/rent-luck/comparison/comparison_cases.schema.json",
+  "title": "data/comparison/comparison_cases.json",
+  "description": "MVP v1; all example listings marked synthetic.",
   "type": "array",
-  "minItems": 1,
   "items": {
     "type": "object",
-    "description": "比較測試情境",
     "properties": {
       "case_id": {
-        "type": "string",
-        "pattern": "^[A-Z0-9-]+$"
+        "type": "string"
       },
-      "requirement_case_id": {
-        "type": "string",
-        "pattern": "^[A-Z0-9-]+$"
+      "requirement_id": {
+        "type": "string"
       },
-      "budget_basis": {
+      "listing_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "weights": {
         "type": "object",
-        "description": "",
         "properties": {
-          "field": {
-            "type": "string",
-            "enum": [
-              "rent_budget_max",
-              "total_monthly_budget_max"
-            ],
-            "description": ""
+          "cost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
           },
-          "value": {
-            "type": "integer"
+          "commute": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "preferences": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "information_quality": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
           }
         },
         "required": [
-          "field",
-          "value"
+          "cost",
+          "commute",
+          "preferences",
+          "information_quality"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "四項權重須相加為1；此跨欄位條件由 Pydantic model_validator 檢查。"
       },
-      "commute_limit_minutes": {
-        "type": "integer",
-        "minimum": 1
-      },
-      "nice_to_have_equipment": {
+      "fixture_cost_result_ids": {
         "type": "array",
         "items": {
-          "type": "string",
-          "enum": [
-            "washing_machine",
-            "air_conditioner",
-            "refrigerator",
-            "water_heater",
-            "internet",
-            "bed",
-            "desk",
-            "wardrobe",
-            "elevator",
-            "dryer",
-            "tv",
-            "cable_tv",
-            "balcony",
-            "kitchen"
-          ],
-          "description": ""
-        },
-        "description": "",
-        "uniqueItems": true
+          "type": "string"
+        }
       },
-      "candidates": {
+      "fixture_risk_result_ids": {
         "type": "array",
         "items": {
-          "type": "object",
-          "description": "候選房源的比較輸入",
-          "properties": {
-            "listing_id": {
-              "type": "string",
-              "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-              "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-            },
-            "rent": {
-              "type": "integer"
-            },
-            "known_monthly_cost": {
-              "type": [
-                "integer",
-                "null"
-              ],
-              "minimum": 0,
-              "description": ""
-            },
-            "duration_minutes": {
-              "type": [
-                "integer",
-                "null"
-              ],
-              "minimum": 0,
-              "description": ""
-            },
-            "pet_policy": {
-              "type": "string",
-              "enum": [
-                "allowed",
-                "not_allowed",
-                "negotiable",
-                "unknown"
-              ],
-              "description": ""
-            },
-            "equipment": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "enum": [
-                  "washing_machine",
-                  "air_conditioner",
-                  "refrigerator",
-                  "water_heater",
-                  "internet",
-                  "bed",
-                  "desk",
-                  "wardrobe",
-                  "elevator",
-                  "dryer",
-                  "tv",
-                  "cable_tv",
-                  "balcony",
-                  "kitchen"
-                ],
-                "description": ""
-              },
-              "description": "",
-              "uniqueItems": true
-            },
-            "missing_core_fields": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "",
-              "uniqueItems": true
-            },
-            "risk_level": {
-              "type": "string",
-              "enum": [
-                "low",
-                "medium",
-                "high"
-              ],
-              "description": ""
-            }
-          },
-          "required": [
-            "listing_id",
-            "rent",
-            "known_monthly_cost",
-            "duration_minutes",
-            "pet_policy",
-            "equipment",
-            "missing_core_fields",
-            "risk_level"
-          ],
-          "additionalProperties": false
-        },
-        "description": "候選清單"
+          "type": "string"
+        }
       }
     },
     "required": [
       "case_id",
-      "requirement_case_id",
-      "budget_basis",
-      "commute_limit_minutes",
-      "nice_to_have_equipment",
-      "candidates"
+      "requirement_id",
+      "listing_ids",
+      "weights",
+      "fixture_cost_result_ids",
+      "fixture_risk_result_ids"
     ],
     "additionalProperties": false
   }

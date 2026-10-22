@@ -6,23 +6,17 @@
     "management_fee": 1000,
     "deposit": 30000,
     "electricity_fee": null,
-    "electricity_billing": null,
-    "electricity_rate_per_degree": null,
     "water_fee": null,
-    "internet_fee": null,
     "transportation_cost": null
   },
   {
     "case_id": "C002",
     "listing_id": "SYN-L002",
-    "rent": 18000,
+    "rent": 12000,
     "management_fee": 0,
-    "deposit": 36000,
-    "electricity_fee": null,
-    "electricity_billing": "per_degree",
-    "electricity_rate_per_degree": 5,
-    "water_fee": 0,
-    "internet_fee": 0,
+    "deposit": 24000,
+    "electricity_fee": 800,
+    "water_fee": 200,
     "transportation_cost": null
   }
 ]

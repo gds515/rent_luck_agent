@@ -1,1049 +1,381 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://rent-luck.local/schemas/evaluation/shared_state.schema.json",
-  "title": "Shared State",
-  "description": "LangGraph 共用狀態",
+  "$id": "https://example.invalid/rent-luck/evaluation/shared_state_example.schema.json",
+  "title": "data/evaluation/shared_state_example.json",
+  "description": "MVP v1; all example listings marked synthetic.",
   "type": "object",
   "properties": {
-    "run_id": {
+    "execution_id": {
       "type": "string"
     },
     "requirement_version": {
-      "type": "integer",
-      "minimum": 1
+      "type": "integer"
     },
-    "user_input": {
-      "type": "string"
-    },
-    "requirement": {
-      "anyOf": [
-        {
-          "type": "object",
-          "description": "需求解析結果",
-          "properties": {
-            "case_id": {
-              "type": "string",
-              "pattern": "^[A-Z0-9-]+$"
-            },
-            "hard_constraints": {
-              "type": "object",
-              "description": "Hard Constraints",
-              "properties": {
-                "rent_budget_max": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ],
-                  "minimum": 0,
-                  "description": "租金上限（新台幣整數；0 = 確定免費，null = 未知）"
-                },
-                "total_monthly_budget_max": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ],
-                  "minimum": 0,
-                  "description": "每月總支出上限（租金+管理費+已知固定費用）（新台幣整數；0 = 確定免費，null = 未知）"
-                },
-                "pet_required": {
-                  "type": "boolean"
-                },
-                "pet_type": {
-                  "type": [
-                    "string",
-                    "null"
-                  ],
-                  "description": "寵物種類"
-                },
-                "commute_max_minutes": {
-                  "type": [
-                    "integer",
-                    "null"
-                  ],
-                  "minimum": 0,
-                  "description": "通勤上限（分鐘）"
-                },
-                "commute_mode": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "enum": [
-                        "transit",
-                        "walking",
-                        "bicycling",
-                        "driving"
-                      ]
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "description": "交通方式"
-                },
-                "room_types": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "independent_studio",
-                      "shared_studio",
-                      "shared_room",
-                      "whole_unit",
-                      "unknown"
-                    ],
-                    "description": ""
-                  },
-                  "description": "可接受房型；空陣列 = 不限",
-                  "uniqueItems": true
-                },
-                "must_have_equipment": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "washing_machine",
-                      "air_conditioner",
-                      "refrigerator",
-                      "water_heater",
-                      "internet",
-                      "bed",
-                      "desk",
-                      "wardrobe",
-                      "elevator",
-                      "dryer",
-                      "tv",
-                      "cable_tv",
-                      "balcony",
-                      "kitchen"
-                    ],
-                    "description": ""
-                  },
-                  "description": "必要設備",
-                  "uniqueItems": true
-                },
-                "location_districts": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "目標行政區",
-                  "uniqueItems": true
-                }
-              },
-              "required": [
-                "rent_budget_max",
-                "total_monthly_budget_max",
-                "pet_required",
-                "pet_type",
-                "commute_max_minutes",
-                "commute_mode",
-                "room_types",
-                "must_have_equipment",
-                "location_districts"
-              ],
-              "additionalProperties": false
-            },
-            "soft_preferences": {
-              "type": "object",
-              "description": "Soft Preferences",
-              "properties": {
-                "nice_to_have_equipment": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "washing_machine",
-                      "air_conditioner",
-                      "refrigerator",
-                      "water_heater",
-                      "internet",
-                      "bed",
-                      "desk",
-                      "wardrobe",
-                      "elevator",
-                      "dryer",
-                      "tv",
-                      "cable_tv",
-                      "balcony",
-                      "kitchen"
-                    ],
-                    "description": ""
-                  },
-                  "description": "加分設備",
-                  "uniqueItems": true
-                },
-                "preferred_room_types": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "independent_studio",
-                      "shared_studio",
-                      "shared_room",
-                      "whole_unit",
-                      "unknown"
-                    ],
-                    "description": ""
-                  },
-                  "description": "偏好房型",
-                  "uniqueItems": true
-                },
-                "other": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "其他自由描述偏好",
-                  "uniqueItems": true
-                }
-              },
-              "required": [
-                "nice_to_have_equipment",
-                "preferred_room_types",
-                "other"
-              ],
-              "additionalProperties": false
-            },
-            "needs_clarification": {
-              "type": "boolean"
-            },
-            "clarification_questions": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "需追問的問題",
-              "uniqueItems": true
-            },
-            "assumptions": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "解析時採用的假設",
-              "uniqueItems": true
-            }
-          },
-          "required": [
-            "case_id",
-            "hard_constraints",
-            "soft_preferences",
-            "needs_clarification",
-            "clarification_questions",
-            "assumptions"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "null"
-        }
+    "workflow_status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "completed",
+        "partial",
+        "needs_input",
+        "failed"
       ]
     },
-    "candidate_listing_ids": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-        "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-      },
-      "description": "",
-      "uniqueItems": true
+    "current_agent": {
+      "type": [
+        "string",
+        "null"
+      ]
     },
-    "prefiltered_out": {
+    "requirement": {
+      "type": "object",
+      "properties": {
+        "requirement_id": {
+          "type": "string"
+        },
+        "raw_input": {
+          "type": "string"
+        },
+        "rent_budget_max": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "total_monthly_budget_max": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "room_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pet_requirement": {
+          "type": "string",
+          "enum": [
+            "cats_allowed",
+            "pets_allowed",
+            "none",
+            "unknown"
+          ]
+        },
+        "commute_max_minutes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "commute_is_hard_constraint": {
+          "type": "boolean"
+        },
+        "transport_mode": {
+          "type": "string",
+          "enum": [
+            "transit",
+            "walk",
+            "drive",
+            "bicycle"
+          ]
+        },
+        "destination": {
+          "type": "string"
+        },
+        "must_have": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "nice_to_have": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_required_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clarification_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "requirement_id",
+        "raw_input",
+        "rent_budget_max",
+        "total_monthly_budget_max",
+        "room_type",
+        "pet_requirement",
+        "commute_max_minutes",
+        "commute_is_hard_constraint",
+        "transport_mode",
+        "destination",
+        "must_have",
+        "nice_to_have",
+        "missing_required_fields",
+        "clarification_questions"
+      ],
+      "additionalProperties": false
+    },
+    "listings": {
       "type": "array",
       "items": {
         "type": "object",
-        "description": "",
         "properties": {
           "listing_id": {
-            "type": "string",
-            "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-            "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-          },
-          "reason": {
             "type": "string"
+          },
+          "source_record_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "open_dataset",
+              "synthetic"
+            ]
+          },
+          "source_name": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_date": {
+            "type": "string"
+          },
+          "availability_status": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "confirmed_available",
+              "confirmed_unavailable"
+            ]
+          },
+          "location": {
+            "type": "object",
+            "properties": {
+              "city": {
+                "type": "string"
+              },
+              "district": {
+                "type": "string"
+              },
+              "address": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "latitude": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "longitude": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "location_precision": {
+                "type": "string",
+                "enum": [
+                  "exact",
+                  "street",
+                  "district",
+                  "unknown"
+                ]
+              }
+            },
+            "required": [
+              "city",
+              "district",
+              "address",
+              "latitude",
+              "longitude",
+              "location_precision"
+            ],
+            "additionalProperties": false
+          },
+          "rent": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "management_fee": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "deposit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "size_ping": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "room_type": {
+            "type": "string",
+            "enum": [
+              "independent_studio",
+              "shared_suite",
+              "entire_home",
+              "other",
+              "unknown"
+            ]
+          },
+          "pet_policy": {
+            "type": "string",
+            "enum": [
+              "allowed",
+              "not_allowed",
+              "negotiable",
+              "unknown"
+            ]
+          },
+          "equipment": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "electricity_fee": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "water_fee": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "raw_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "missing_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
           "listing_id",
-          "reason"
+          "source_record_id",
+          "title",
+          "source_type",
+          "source_name",
+          "source_url",
+          "source_date",
+          "availability_status",
+          "location",
+          "rent",
+          "management_fee",
+          "deposit",
+          "size_ping",
+          "room_type",
+          "pet_policy",
+          "equipment",
+          "electricity_fee",
+          "water_fee",
+          "raw_text",
+          "missing_fields"
         ],
         "additionalProperties": false
-      },
-      "description": "Discovery 粗篩排除"
+      }
     },
-    "current_task": {
-      "type": "string",
-      "enum": [
-        "requirement",
-        "discovery",
-        "cost_commute",
-        "risk",
-        "comparison",
-        "report",
-        "clarify",
-        "done"
-      ],
-      "description": ""
+    "cost_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
     },
-    "completed_tasks": {
+    "risk_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "comparison_result": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "completed_agents": {
       "type": "array",
       "items": {
         "type": "string"
-      },
-      "description": "",
-      "uniqueItems": true
+      }
     },
-    "agent_outputs": {
-      "type": "object",
-      "description": "",
-      "properties": {
-        "requirement": {
-          "anyOf": [
-            {
-              "type": "object",
-              "description": "Agent 統一輸出信封",
-              "properties": {
-                "agent": {
-                  "type": "string",
-                  "enum": [
-                    "supervisor",
-                    "requirement",
-                    "discovery",
-                    "cost_commute",
-                    "risk",
-                    "comparison"
-                  ],
-                  "description": "輸出此結果的 Agent"
-                },
-                "run_id": {
-                  "type": "string",
-                  "pattern": "^RUN-[0-9A-Za-z-]+$"
-                },
-                "requirement_version": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "description": "需求每修改一次 +1"
-                },
-                "listing_id": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-                      "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "description": "針對單一房源的輸出才填"
-                },
-                "status": {
-                  "type": "string",
-                  "enum": [
-                    "completed",
-                    "partial",
-                    "needs_clarification",
-                    "failed"
-                  ],
-                  "description": "執行狀態"
-                },
-                "result": {
-                  "type": [
-                    "object",
-                    "array",
-                    "null"
-                  ],
-                  "description": "Agent 專屬結果，格式依各 Agent schema"
-                },
-                "missing_fields": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "本次無法取得的欄位",
-                  "uniqueItems": true
-                },
-                "errors": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "description": "",
-                    "properties": {
-                      "code": {
-                        "type": "string"
-                      },
-                      "message": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "code",
-                      "message"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "description": "錯誤清單"
-                },
-                "clarification_questions": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "status = needs_clarification 時的追問",
-                  "uniqueItems": true
-                },
-                "started_at": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "finished_at": {
-                  "type": "string",
-                  "format": "date-time"
-                }
-              },
-              "required": [
-                "agent",
-                "run_id",
-                "requirement_version",
-                "listing_id",
-                "status",
-                "result",
-                "missing_fields",
-                "errors",
-                "clarification_questions",
-                "started_at",
-                "finished_at"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "discovery": {
-          "anyOf": [
-            {
-              "type": "object",
-              "description": "Agent 統一輸出信封",
-              "properties": {
-                "agent": {
-                  "type": "string",
-                  "enum": [
-                    "supervisor",
-                    "requirement",
-                    "discovery",
-                    "cost_commute",
-                    "risk",
-                    "comparison"
-                  ],
-                  "description": "輸出此結果的 Agent"
-                },
-                "run_id": {
-                  "type": "string",
-                  "pattern": "^RUN-[0-9A-Za-z-]+$"
-                },
-                "requirement_version": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "description": "需求每修改一次 +1"
-                },
-                "listing_id": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-                      "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "description": "針對單一房源的輸出才填"
-                },
-                "status": {
-                  "type": "string",
-                  "enum": [
-                    "completed",
-                    "partial",
-                    "needs_clarification",
-                    "failed"
-                  ],
-                  "description": "執行狀態"
-                },
-                "result": {
-                  "type": [
-                    "object",
-                    "array",
-                    "null"
-                  ],
-                  "description": "Agent 專屬結果，格式依各 Agent schema"
-                },
-                "missing_fields": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "本次無法取得的欄位",
-                  "uniqueItems": true
-                },
-                "errors": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "description": "",
-                    "properties": {
-                      "code": {
-                        "type": "string"
-                      },
-                      "message": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "code",
-                      "message"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "description": "錯誤清單"
-                },
-                "clarification_questions": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "status = needs_clarification 時的追問",
-                  "uniqueItems": true
-                },
-                "started_at": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "finished_at": {
-                  "type": "string",
-                  "format": "date-time"
-                }
-              },
-              "required": [
-                "agent",
-                "run_id",
-                "requirement_version",
-                "listing_id",
-                "status",
-                "result",
-                "missing_fields",
-                "errors",
-                "clarification_questions",
-                "started_at",
-                "finished_at"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "cost_commute": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "description": "Agent 統一輸出信封",
-            "properties": {
-              "agent": {
-                "type": "string",
-                "enum": [
-                  "supervisor",
-                  "requirement",
-                  "discovery",
-                  "cost_commute",
-                  "risk",
-                  "comparison"
-                ],
-                "description": "輸出此結果的 Agent"
-              },
-              "run_id": {
-                "type": "string",
-                "pattern": "^RUN-[0-9A-Za-z-]+$"
-              },
-              "requirement_version": {
-                "type": "integer",
-                "minimum": 1,
-                "description": "需求每修改一次 +1"
-              },
-              "listing_id": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-                    "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "針對單一房源的輸出才填"
-              },
-              "status": {
-                "type": "string",
-                "enum": [
-                  "completed",
-                  "partial",
-                  "needs_clarification",
-                  "failed"
-                ],
-                "description": "執行狀態"
-              },
-              "result": {
-                "type": [
-                  "object",
-                  "array",
-                  "null"
-                ],
-                "description": "Agent 專屬結果，格式依各 Agent schema"
-              },
-              "missing_fields": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "本次無法取得的欄位",
-                "uniqueItems": true
-              },
-              "errors": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "description": "",
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "code",
-                    "message"
-                  ],
-                  "additionalProperties": false
-                },
-                "description": "錯誤清單"
-              },
-              "clarification_questions": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "status = needs_clarification 時的追問",
-                "uniqueItems": true
-              },
-              "started_at": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "finished_at": {
-                "type": "string",
-                "format": "date-time"
-              }
-            },
-            "required": [
-              "agent",
-              "run_id",
-              "requirement_version",
-              "listing_id",
-              "status",
-              "result",
-              "missing_fields",
-              "errors",
-              "clarification_questions",
-              "started_at",
-              "finished_at"
-            ],
-            "additionalProperties": false
-          },
-          "description": "每間房源一個信封"
-        },
-        "risk": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "description": "Agent 統一輸出信封",
-            "properties": {
-              "agent": {
-                "type": "string",
-                "enum": [
-                  "supervisor",
-                  "requirement",
-                  "discovery",
-                  "cost_commute",
-                  "risk",
-                  "comparison"
-                ],
-                "description": "輸出此結果的 Agent"
-              },
-              "run_id": {
-                "type": "string",
-                "pattern": "^RUN-[0-9A-Za-z-]+$"
-              },
-              "requirement_version": {
-                "type": "integer",
-                "minimum": 1,
-                "description": "需求每修改一次 +1"
-              },
-              "listing_id": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-                    "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "針對單一房源的輸出才填"
-              },
-              "status": {
-                "type": "string",
-                "enum": [
-                  "completed",
-                  "partial",
-                  "needs_clarification",
-                  "failed"
-                ],
-                "description": "執行狀態"
-              },
-              "result": {
-                "type": [
-                  "object",
-                  "array",
-                  "null"
-                ],
-                "description": "Agent 專屬結果，格式依各 Agent schema"
-              },
-              "missing_fields": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "本次無法取得的欄位",
-                "uniqueItems": true
-              },
-              "errors": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "description": "",
-                  "properties": {
-                    "code": {
-                      "type": "string"
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "code",
-                    "message"
-                  ],
-                  "additionalProperties": false
-                },
-                "description": "錯誤清單"
-              },
-              "clarification_questions": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "status = needs_clarification 時的追問",
-                "uniqueItems": true
-              },
-              "started_at": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "finished_at": {
-                "type": "string",
-                "format": "date-time"
-              }
-            },
-            "required": [
-              "agent",
-              "run_id",
-              "requirement_version",
-              "listing_id",
-              "status",
-              "result",
-              "missing_fields",
-              "errors",
-              "clarification_questions",
-              "started_at",
-              "finished_at"
-            ],
-            "additionalProperties": false
-          },
-          "description": "每間房源一個信封"
-        },
-        "comparison": {
-          "anyOf": [
-            {
-              "type": "object",
-              "description": "Agent 統一輸出信封",
-              "properties": {
-                "agent": {
-                  "type": "string",
-                  "enum": [
-                    "supervisor",
-                    "requirement",
-                    "discovery",
-                    "cost_commute",
-                    "risk",
-                    "comparison"
-                  ],
-                  "description": "輸出此結果的 Agent"
-                },
-                "run_id": {
-                  "type": "string",
-                  "pattern": "^RUN-[0-9A-Za-z-]+$"
-                },
-                "requirement_version": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "description": "需求每修改一次 +1"
-                },
-                "listing_id": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-                      "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "description": "針對單一房源的輸出才填"
-                },
-                "status": {
-                  "type": "string",
-                  "enum": [
-                    "completed",
-                    "partial",
-                    "needs_clarification",
-                    "failed"
-                  ],
-                  "description": "執行狀態"
-                },
-                "result": {
-                  "type": [
-                    "object",
-                    "array",
-                    "null"
-                  ],
-                  "description": "Agent 專屬結果，格式依各 Agent schema"
-                },
-                "missing_fields": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "本次無法取得的欄位",
-                  "uniqueItems": true
-                },
-                "errors": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "description": "",
-                    "properties": {
-                      "code": {
-                        "type": "string"
-                      },
-                      "message": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "code",
-                      "message"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "description": "錯誤清單"
-                },
-                "clarification_questions": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "description": "status = needs_clarification 時的追問",
-                  "uniqueItems": true
-                },
-                "started_at": {
-                  "type": "string",
-                  "format": "date-time"
-                },
-                "finished_at": {
-                  "type": "string",
-                  "format": "date-time"
-                }
-              },
-              "required": [
-                "agent",
-                "run_id",
-                "requirement_version",
-                "listing_id",
-                "status",
-                "result",
-                "missing_fields",
-                "errors",
-                "clarification_questions",
-                "started_at",
-                "finished_at"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "null"
-            }
-          ]
-        }
-      },
-      "required": [
-        "requirement",
-        "discovery",
-        "cost_commute",
-        "risk",
-        "comparison"
-      ],
-      "additionalProperties": false
+    "pending_agents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
-    "decision_report": {
-      "anyOf": [
-        {
-          "type": "object",
-          "description": "",
-          "properties": {
-            "recommended": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-                "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-              },
-              "description": "",
-              "uniqueItems": true
-            },
-            "pending": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-                "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-              },
-              "description": "",
-              "uniqueItems": true
-            },
-            "excluded": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "pattern": "^(SYN|MAN|URL|OD|API)-L[0-9]{3,}$",
-                "description": "房源 ID；前綴代表來源：SYN 合成、MAN 人工抄錄、URL 使用者貼網址、OD 開放資料、API 授權介接"
-              },
-              "description": "",
-              "uniqueItems": true
-            },
-            "summary": {
-              "type": "string"
-            },
-            "questions_for_landlords": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "description": "",
-                "uniqueItems": true
-              }
-            }
-          },
-          "required": [
-            "recommended",
-            "pending",
-            "excluded",
-            "summary",
-            "questions_for_landlords"
-          ],
-          "additionalProperties": false
-        },
-        {
-          "type": "null"
-        }
-      ]
+    "clarification_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
     "errors": {
       "type": "array",
       "items": {
-        "type": "object",
-        "description": "",
-        "properties": {
-          "agent": {
-            "type": "string",
-            "enum": [
-              "supervisor",
-              "requirement",
-              "discovery",
-              "cost_commute",
-              "risk",
-              "comparison"
-            ],
-            "description": ""
-          },
-          "code": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "agent",
-          "code",
-          "message"
-        ],
-        "additionalProperties": false
-      },
-      "description": ""
-    },
-    "created_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "updated_at": {
-      "type": "string",
-      "format": "date-time"
+        "type": "string"
+      }
     }
   },
   "required": [
-    "run_id",
+    "execution_id",
     "requirement_version",
-    "user_input",
+    "workflow_status",
+    "current_agent",
     "requirement",
-    "candidate_listing_ids",
-    "prefiltered_out",
-    "current_task",
-    "completed_tasks",
-    "agent_outputs",
-    "decision_report",
-    "errors",
-    "created_at",
-    "updated_at"
+    "listings",
+    "cost_results",
+    "risk_results",
+    "comparison_result",
+    "completed_agents",
+    "pending_agents",
+    "clarification_questions",
+    "errors"
   ],
   "additionalProperties": false
 }

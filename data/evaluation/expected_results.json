@@ -1,42 +1,14 @@
 [
   {
     "case_id": "E2E001",
-    "expected_final_status": "completed",
-    "expected_recommended": [
-      "SYN-L002"
-    ],
-    "expected_pending": [
-      "SYN-L001",
-      "SYN-L003"
-    ],
-    "expected_excluded": {
-      "SYN-L004": "rent_over_budget",
-      "SYN-L005": "pet_not_allowed"
+    "expected_requirement": {
+      "rent_budget_max": 20000,
+      "pet_requirement": "cats_allowed"
     },
-    "expected_top_recommended": "SYN-L002",
-    "must_preserve_nulls": {
-      "SYN-L001": [
-        "electricity_fee",
-        "water_fee"
-      ],
-      "SYN-L003": [
-        "management_fee",
-        "deposit"
-      ]
+    "expected_categories": {
+      "SYN-L001": "needs_confirmation",
+      "SYN-L002": "excluded"
     },
-    "expected_clarification_questions": []
-  },
-  {
-    "case_id": "E2E002",
-    "expected_final_status": "needs_clarification",
-    "expected_recommended": [],
-    "expected_pending": [],
-    "expected_excluded": {},
-    "expected_top_recommended": null,
-    "must_preserve_nulls": {},
-    "expected_clarification_questions": [
-      "走路到學校大約可以接受幾分鐘？",
-      "想找套房、雅房還是不限？"
-    ]
+    "should_generate_fabricated_commute": false
   }
 ]

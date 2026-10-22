@@ -1,97 +1,15 @@
 [
   {
-    "case_id": "M001",
-    "results": [
-      {
-        "listing_id": "SYN-L002",
-        "hard_constraints": {
-          "rent_budget": "pass",
-          "pet": "pass",
-          "commute": "pass"
-        },
-        "category": "recommended",
-        "rank": 1,
-        "scores": {
-          "cost": 20.0,
-          "commute": 20.0,
-          "preference": 100.0,
-          "completeness": 100.0,
-          "total": 48.0
-        },
-        "reason": "唯一所有硬條件皆符合的房源：明確可養貓、租金在預算內、通勤 18 分鐘。資訊最完整，風險低。成本與通勤分數不高，但無需確認即可考慮。"
-      },
-      {
-        "listing_id": "SYN-L003",
-        "hard_constraints": {
-          "rent_budget": "pass",
-          "pet": "pending",
-          "commute": "pass"
-        },
-        "category": "pending",
-        "rank": null,
-        "scores": {
-          "cost": 100.0,
-          "commute": 100.0,
-          "preference": 0.0,
-          "completeness": 10.0,
-          "total": 66.5
-        },
-        "reason": "租金最低、通勤最短，但標題與內文對寵物規定矛盾，管理費與押金未揭露，成本可能被低估。須先確認可否養貓與實際費用。"
-      },
-      {
-        "listing_id": "SYN-L001",
-        "hard_constraints": {
-          "rent_budget": "pass",
-          "pet": "pending",
-          "commute": "pass"
-        },
-        "category": "pending",
-        "rank": null,
-        "scores": {
-          "cost": 40.0,
-          "commute": 80.0,
-          "preference": 100.0,
-          "completeness": 70.0,
-          "total": 68.5
-        },
-        "reason": "寵物可議，需確認養貓條件。租金與通勤合理，有洗衣機，但水電費未揭露。"
-      },
-      {
-        "listing_id": "SYN-L004",
-        "hard_constraints": {
-          "rent_budget": "fail",
-          "pet": "fail",
-          "commute": "pass"
-        },
-        "category": "excluded",
-        "rank": null,
-        "scores": null,
-        "reason": "租金 22000 超過預算 20000，且明確不可養寵物。"
-      },
-      {
-        "listing_id": "SYN-L005",
-        "hard_constraints": {
-          "rent_budget": "pass",
-          "pet": "fail",
-          "commute": "pass"
-        },
-        "category": "excluded",
-        "rank": null,
-        "scores": null,
-        "reason": "明確禁養寵物，不符合必須養貓的條件。"
-      }
-    ],
-    "recommended": [
-      "SYN-L002"
-    ],
-    "pending": [
-      "SYN-L001",
-      "SYN-L003"
-    ],
-    "excluded": [
-      "SYN-L004",
-      "SYN-L005"
-    ],
-    "note": "pending 依 total 由高到低排列。分數依 scoring_config v1-provisional 計算，公式確定後需重算。"
+    "case_id": "P001",
+    "expected_categories": {
+      "SYN-L001": "needs_confirmation",
+      "SYN-L002": "excluded"
+    },
+    "expected_hard_constraint_status": {
+      "SYN-L001": "pending",
+      "SYN-L002": "fail"
+    },
+    "expected_ranking": [],
+    "notes": "L001 寵物須議；L002 明確禁養。兩者不應列為推薦。"
   }
 ]

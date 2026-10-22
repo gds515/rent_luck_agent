@@ -1,29 +1,6 @@
 [
   {
     "case_id": "Q001",
-    "raw_input": "房租兩萬元以下，一定要能養貓，希望搭公車到政大20分鐘內，最好有洗衣機。",
-    "tags": [
-      "pet",
-      "budget_rent",
-      "commute"
-    ]
-  },
-  {
-    "case_id": "Q002",
-    "raw_input": "每個月全部開銷不想超過一萬五，走路到學校，不養寵物。",
-    "tags": [
-      "budget_total",
-      "walking",
-      "incomplete"
-    ]
-  },
-  {
-    "case_id": "Q003",
-    "raw_input": "想找獨立套房，預算一萬八含管理費，要有電梯跟冷氣，通勤三十分鐘內都可以，有沒有洗衣機無所謂。",
-    "tags": [
-      "room_type",
-      "must_have",
-      "budget_total"
-    ]
+    "raw_input": "房租兩萬元以下，一定要能養貓，希望搭公車到政大20分鐘內，最好有洗衣機。"
   }
 ]

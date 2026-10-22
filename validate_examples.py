@@ -34,7 +34,14 @@ def main() -> int:
             failures += 1
             continue
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        instance = json.loads(data_path.read_text(encoding="utf-8"))
+        try:
+            instance = json.loads(data_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as err:
+            checked += 1
+            failures += 1
+            print(f"FAIL  {rel}")
+            print(f"      JSON 語法錯誤：第 {err.lineno} 行第 {err.colno} 個字附近（{err.msg}）")
+            continue
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
         errors = sorted(validator.iter_errors(instance), key=lambda e: list(e.absolute_path))
         checked += 1

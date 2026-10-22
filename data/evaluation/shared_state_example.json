@@ -1,492 +1,108 @@
 {
-  "run_id": "RUN-20261022-0001",
+  "execution_id": "RUN001",
   "requirement_version": 1,
-  "user_input": "房租兩萬元以下，一定要能養貓，希望搭公車到政大20分鐘內，最好有洗衣機。",
+  "workflow_status": "running",
+  "current_agent": "cost_commute",
   "requirement": {
-    "case_id": "Q001",
-    "hard_constraints": {
-      "rent_budget_max": 20000,
-      "total_monthly_budget_max": null,
-      "pet_required": true,
-      "pet_type": "cat",
-      "commute_max_minutes": 20,
-      "commute_mode": "transit",
-      "room_types": [],
-      "must_have_equipment": [],
-      "location_districts": [
-        "文山區"
-      ]
-    },
-    "soft_preferences": {
-      "nice_to_have_equipment": [
+    "requirement_id": "REQ001",
+    "raw_input": "房租兩萬元以下，一定要能養貓，希望搭公車到政大20分鐘內，最好有洗衣機。",
+    "rent_budget_max": 20000,
+    "total_monthly_budget_max": null,
+    "room_type": null,
+    "pet_requirement": "cats_allowed",
+    "commute_max_minutes": 20,
+    "commute_is_hard_constraint": false,
+    "transport_mode": "transit",
+    "destination": "NCCU",
+    "must_have": [
+      "cats_allowed"
+    ],
+    "nice_to_have": [
+      "washing_machine"
+    ],
+    "missing_required_fields": [],
+    "clarification_questions": []
+  },
+  "listings": [
+    {
+      "listing_id": "SYN-L001",
+      "source_record_id": null,
+      "title": "示範：文山區獨立套房",
+      "source_type": "synthetic",
+      "source_name": "教學合成資料",
+      "source_url": null,
+      "source_date": "2026-10-22",
+      "availability_status": "unknown",
+      "location": {
+        "city": "臺北市",
+        "district": "文山區",
+        "address": null,
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "district"
+      },
+      "rent": 15000,
+      "management_fee": 1000,
+      "deposit": 30000,
+      "size_ping": 8.0,
+      "room_type": "independent_studio",
+      "pet_policy": "negotiable",
+      "equipment": [
         "washing_machine"
       ],
-      "preferred_room_types": [],
-      "other": []
-    },
-    "needs_clarification": false,
-    "clarification_questions": [],
-    "assumptions": []
-  },
-  "candidate_listing_ids": [
-    "SYN-L001",
-    "SYN-L002",
-    "SYN-L003",
-    "SYN-L004",
-    "SYN-L005"
-  ],
-  "prefiltered_out": [
-    {
-      "listing_id": "SYN-L004",
-      "reason": "rent 22000 > rent_budget_max 20000"
+      "electricity_fee": null,
+      "water_fee": null,
+      "raw_text": "示範套房，月租15000，管理費1000，寵物須議。",
+      "missing_fields": [
+        "location.address",
+        "electricity_fee",
+        "water_fee"
+      ]
     },
     {
-      "listing_id": "SYN-L005",
-      "reason": "pet_policy not_allowed but pet_required"
+      "listing_id": "SYN-L002",
+      "source_record_id": null,
+      "title": "示範：文山區雅房",
+      "source_type": "synthetic",
+      "source_name": "教學合成資料",
+      "source_url": null,
+      "source_date": "2026-10-22",
+      "availability_status": "unknown",
+      "location": {
+        "city": "臺北市",
+        "district": "文山區",
+        "address": null,
+        "latitude": null,
+        "longitude": null,
+        "location_precision": "district"
+      },
+      "rent": 12000,
+      "management_fee": 0,
+      "deposit": 24000,
+      "size_ping": 6.0,
+      "room_type": "shared_suite",
+      "pet_policy": "not_allowed",
+      "equipment": [],
+      "electricity_fee": 800,
+      "water_fee": 200,
+      "raw_text": "雅房12000，管理費0，禁止寵物。",
+      "missing_fields": [
+        "location.address"
+      ]
     }
   ],
-  "current_task": "report",
-  "completed_tasks": [
+  "cost_results": [],
+  "risk_results": [],
+  "comparison_result": null,
+  "completed_agents": [
     "requirement",
-    "discovery",
+    "discovery"
+  ],
+  "pending_agents": [
     "cost_commute",
     "risk",
     "comparison"
   ],
-  "agent_outputs": {
-    "requirement": {
-      "agent": "requirement",
-      "run_id": "RUN-20261022-0001",
-      "requirement_version": 1,
-      "listing_id": null,
-      "status": "completed",
-      "result": {
-        "case_id": "Q001",
-        "hard_constraints": {
-          "rent_budget_max": 20000,
-          "total_monthly_budget_max": null,
-          "pet_required": true,
-          "pet_type": "cat",
-          "commute_max_minutes": 20,
-          "commute_mode": "transit",
-          "room_types": [],
-          "must_have_equipment": [],
-          "location_districts": [
-            "文山區"
-          ]
-        },
-        "soft_preferences": {
-          "nice_to_have_equipment": [
-            "washing_machine"
-          ],
-          "preferred_room_types": [],
-          "other": []
-        },
-        "needs_clarification": false,
-        "clarification_questions": [],
-        "assumptions": []
-      },
-      "missing_fields": [],
-      "errors": [],
-      "clarification_questions": [],
-      "started_at": "2026-10-22T10:00:00+08:00",
-      "finished_at": "2026-10-22T10:00:05+08:00"
-    },
-    "discovery": {
-      "agent": "discovery",
-      "run_id": "RUN-20261022-0001",
-      "requirement_version": 1,
-      "listing_id": null,
-      "status": "completed",
-      "result": {
-        "listing_ids": [
-          "SYN-L001",
-          "SYN-L002",
-          "SYN-L003",
-          "SYN-L004",
-          "SYN-L005"
-        ],
-        "failed_urls": []
-      },
-      "missing_fields": [],
-      "errors": [],
-      "clarification_questions": [],
-      "started_at": "2026-10-22T10:00:00+08:00",
-      "finished_at": "2026-10-22T10:00:05+08:00"
-    },
-    "cost_commute": [
-      {
-        "agent": "cost_commute",
-        "run_id": "RUN-20261022-0001",
-        "requirement_version": 1,
-        "listing_id": "SYN-L001",
-        "status": "completed",
-        "result": {
-          "cost": {
-            "case_id": "C001",
-            "known_monthly_cost": 16000,
-            "move_in_funds_known": 46000,
-            "unknown_cost_items": [
-              "electricity_fee",
-              "water_fee",
-              "internet_fee",
-              "transportation_cost"
-            ],
-            "estimated_total_monthly_cost": 17510,
-            "assumptions": [
-              {
-                "item": "electricity_fee",
-                "assumed_value": 750,
-                "basis": "150 度 × 5 元/度（文山區套房常見電價）"
-              },
-              {
-                "item": "water_fee",
-                "assumed_value": 100,
-                "basis": "套房常見固定水費"
-              },
-              {
-                "item": "internet_fee",
-                "assumed_value": 0,
-                "basis": "未提及，暫不計入，待確認"
-              },
-              {
-                "item": "transportation_cost",
-                "assumed_value": 660,
-                "basis": "公車 15 元 × 2 趟 × 22 天"
-              }
-            ]
-          },
-          "commute": {
-            "case_id": "T001",
-            "listing_id": "SYN-L001",
-            "mode": "transit",
-            "duration_minutes": 12,
-            "distance_km": 1.6,
-            "status": "ok",
-            "approximate": true,
-            "api": "google_routes",
-            "verified_by_api": false,
-            "queried_at": null,
-            "notes": "示範值，尚未實際呼叫 API；E4 串接後以真實結果覆蓋。"
-          }
-        },
-        "missing_fields": [
-          "electricity_fee",
-          "water_fee",
-          "internet_fee",
-          "transportation_cost"
-        ],
-        "errors": [],
-        "clarification_questions": [],
-        "started_at": "2026-10-22T10:00:00+08:00",
-        "finished_at": "2026-10-22T10:00:05+08:00"
-      },
-      {
-        "agent": "cost_commute",
-        "run_id": "RUN-20261022-0001",
-        "requirement_version": 1,
-        "listing_id": "SYN-L002",
-        "status": "completed",
-        "result": {
-          "cost": {
-            "case_id": "C002",
-            "known_monthly_cost": 18000,
-            "move_in_funds_known": 54000,
-            "unknown_cost_items": [
-              "electricity_fee",
-              "transportation_cost"
-            ],
-            "estimated_total_monthly_cost": 19410,
-            "assumptions": [
-              {
-                "item": "electricity_fee",
-                "assumed_value": 750,
-                "basis": "150 度 × 5 元/度（刊登電價）"
-              },
-              {
-                "item": "transportation_cost",
-                "assumed_value": 660,
-                "basis": "公車 15 元 × 2 趟 × 22 天"
-              }
-            ]
-          },
-          "commute": {
-            "case_id": "T002",
-            "listing_id": "SYN-L002",
-            "mode": "transit",
-            "duration_minutes": 18,
-            "distance_km": 3.2,
-            "status": "ok",
-            "approximate": true,
-            "api": "google_routes",
-            "verified_by_api": false,
-            "queried_at": null,
-            "notes": "示範值，尚未實際呼叫 API。"
-          }
-        },
-        "missing_fields": [
-          "electricity_fee",
-          "transportation_cost"
-        ],
-        "errors": [],
-        "clarification_questions": [],
-        "started_at": "2026-10-22T10:00:00+08:00",
-        "finished_at": "2026-10-22T10:00:05+08:00"
-      }
-    ],
-    "risk": [
-      {
-        "agent": "risk",
-        "run_id": "RUN-20261022-0001",
-        "requirement_version": 1,
-        "listing_id": "SYN-L001",
-        "status": "completed",
-        "result": {
-          "case_id": "R001",
-          "listing_id": "SYN-L001",
-          "missing_fields": [
-            "electricity_fee",
-            "water_fee",
-            "internet_fee"
-          ],
-          "triggered_rules": [
-            "RL003",
-            "RL004",
-            "RL005"
-          ],
-          "inconsistencies": [],
-          "price_anomaly": {
-            "flag": false,
-            "reason": "市場參考價資料來源未定，暫不判斷"
-          },
-          "risk_level": "medium",
-          "verification_questions": [
-            "水電費如何計算？電費每度多少元？",
-            "是否有網路費或第四台費用？",
-            "寵物可議的具體條件是什麼？是否加收押金或清潔費？"
-          ]
-        },
-        "missing_fields": [],
-        "errors": [],
-        "clarification_questions": [],
-        "started_at": "2026-10-22T10:00:00+08:00",
-        "finished_at": "2026-10-22T10:00:05+08:00"
-      },
-      {
-        "agent": "risk",
-        "run_id": "RUN-20261022-0001",
-        "requirement_version": 1,
-        "listing_id": "SYN-L002",
-        "status": "completed",
-        "result": {
-          "case_id": "R002",
-          "listing_id": "SYN-L002",
-          "missing_fields": [
-            "electricity_fee"
-          ],
-          "triggered_rules": [],
-          "inconsistencies": [],
-          "price_anomaly": {
-            "flag": false,
-            "reason": "市場參考價資料來源未定，暫不判斷"
-          },
-          "risk_level": "low",
-          "verification_questions": [
-            "可養貓是否有數量限制或額外押金？"
-          ]
-        },
-        "missing_fields": [],
-        "errors": [],
-        "clarification_questions": [],
-        "started_at": "2026-10-22T10:00:00+08:00",
-        "finished_at": "2026-10-22T10:00:05+08:00"
-      },
-      {
-        "agent": "risk",
-        "run_id": "RUN-20261022-0001",
-        "requirement_version": 1,
-        "listing_id": "SYN-L003",
-        "status": "completed",
-        "result": {
-          "case_id": "R003",
-          "listing_id": "SYN-L003",
-          "missing_fields": [
-            "management_fee",
-            "deposit",
-            "electricity_billing",
-            "water_fee",
-            "internet_fee"
-          ],
-          "triggered_rules": [
-            "RL001",
-            "RL002",
-            "RL003",
-            "RL004",
-            "RL006"
-          ],
-          "inconsistencies": [
-            {
-              "type": "pet_policy",
-              "evidence_title": "可養寵物",
-              "evidence_body": "本物件禁止飼養寵物，請勿詢問。",
-              "description": "標題宣稱可養寵物，內文明確禁止。"
-            }
-          ],
-          "price_anomaly": {
-            "flag": false,
-            "reason": "市場參考價資料來源未定，暫不判斷"
-          },
-          "risk_level": "high",
-          "verification_questions": [
-            "到底可不可以養寵物？",
-            "管理費多少？押金幾個月？",
-            "水電網路如何收費？",
-            "「其餘細節來電洽詢」具體包含哪些費用？"
-          ]
-        },
-        "missing_fields": [],
-        "errors": [],
-        "clarification_questions": [],
-        "started_at": "2026-10-22T10:00:00+08:00",
-        "finished_at": "2026-10-22T10:00:05+08:00"
-      }
-    ],
-    "comparison": {
-      "agent": "comparison",
-      "run_id": "RUN-20261022-0001",
-      "requirement_version": 1,
-      "listing_id": null,
-      "status": "completed",
-      "result": {
-        "case_id": "M001",
-        "results": [
-          {
-            "listing_id": "SYN-L002",
-            "hard_constraints": {
-              "rent_budget": "pass",
-              "pet": "pass",
-              "commute": "pass"
-            },
-            "category": "recommended",
-            "rank": 1,
-            "scores": {
-              "cost": 20.0,
-              "commute": 20.0,
-              "preference": 100.0,
-              "completeness": 100.0,
-              "total": 48.0
-            },
-            "reason": "唯一所有硬條件皆符合的房源：明確可養貓、租金在預算內、通勤 18 分鐘。資訊最完整，風險低。成本與通勤分數不高，但無需確認即可考慮。"
-          },
-          {
-            "listing_id": "SYN-L003",
-            "hard_constraints": {
-              "rent_budget": "pass",
-              "pet": "pending",
-              "commute": "pass"
-            },
-            "category": "pending",
-            "rank": null,
-            "scores": {
-              "cost": 100.0,
-              "commute": 100.0,
-              "preference": 0.0,
-              "completeness": 10.0,
-              "total": 66.5
-            },
-            "reason": "租金最低、通勤最短，但標題與內文對寵物規定矛盾，管理費與押金未揭露，成本可能被低估。須先確認可否養貓與實際費用。"
-          },
-          {
-            "listing_id": "SYN-L001",
-            "hard_constraints": {
-              "rent_budget": "pass",
-              "pet": "pending",
-              "commute": "pass"
-            },
-            "category": "pending",
-            "rank": null,
-            "scores": {
-              "cost": 40.0,
-              "commute": 80.0,
-              "preference": 100.0,
-              "completeness": 70.0,
-              "total": 68.5
-            },
-            "reason": "寵物可議，需確認養貓條件。租金與通勤合理，有洗衣機，但水電費未揭露。"
-          },
-          {
-            "listing_id": "SYN-L004",
-            "hard_constraints": {
-              "rent_budget": "fail",
-              "pet": "fail",
-              "commute": "pass"
-            },
-            "category": "excluded",
-            "rank": null,
-            "scores": null,
-            "reason": "租金 22000 超過預算 20000，且明確不可養寵物。"
-          },
-          {
-            "listing_id": "SYN-L005",
-            "hard_constraints": {
-              "rent_budget": "pass",
-              "pet": "fail",
-              "commute": "pass"
-            },
-            "category": "excluded",
-            "rank": null,
-            "scores": null,
-            "reason": "明確禁養寵物，不符合必須養貓的條件。"
-          }
-        ],
-        "recommended": [
-          "SYN-L002"
-        ],
-        "pending": [
-          "SYN-L001",
-          "SYN-L003"
-        ],
-        "excluded": [
-          "SYN-L004",
-          "SYN-L005"
-        ],
-        "note": "pending 依 total 由高到低排列。分數依 scoring_config v1-provisional 計算，公式確定後需重算。"
-      },
-      "missing_fields": [],
-      "errors": [],
-      "clarification_questions": [],
-      "started_at": "2026-10-22T10:00:00+08:00",
-      "finished_at": "2026-10-22T10:00:05+08:00"
-    }
-  },
-  "decision_report": {
-    "recommended": [
-      "SYN-L002"
-    ],
-    "pending": [
-      "SYN-L001",
-      "SYN-L003"
-    ],
-    "excluded": [
-      "SYN-L004",
-      "SYN-L005"
-    ],
-    "summary": "SYN-L002 是唯一完全符合條件的房源。SYN-L003 最便宜但資訊風險高，SYN-L001 需確認寵物條件。",
-    "questions_for_landlords": {
-      "SYN-L001": [
-        "水電費如何計算？電費每度多少元？",
-        "是否有網路費或第四台費用？",
-        "寵物可議的具體條件是什麼？是否加收押金或清潔費？"
-      ],
-      "SYN-L003": [
-        "到底可不可以養寵物？",
-        "管理費多少？押金幾個月？",
-        "水電網路如何收費？",
-        "「其餘細節來電洽詢」具體包含哪些費用？"
-      ]
-    }
-  },
-  "errors": [],
-  "created_at": "2026-10-22T10:00:00+08:00",
-  "updated_at": "2026-10-22T10:01:30+08:00"
+  "clarification_questions": [],
+  "errors": []
 }
