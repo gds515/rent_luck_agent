@@ -6,8 +6,20 @@
       "pet_requirement": "cats_allowed"
     },
     "expected_categories": {
-      "SYN-L001": "needs_confirmation",
-      "SYN-L002": "excluded"
+      "L001": "needs_confirmation",
+      "L002": "excluded"
+    },
+    "should_generate_fabricated_commute": false
+  },
+  {
+    "case_id": "E2E002",
+    "expected_requirement": {
+      "rent_budget_max": 15000,
+      "pet_requirement": null
+    },
+    "expected_categories": {
+      "L001": "needs_confirmation",
+      "L002": "needs_confirmation"
     },
     "should_generate_fabricated_commute": false
   }

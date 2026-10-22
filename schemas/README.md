@@ -1,27 +1,7 @@
-# schemas/｜Pydantic 資料格式
+# Pydantic 資料契約（全組唯一來源）
 
-定義每個 Agent 輸入、輸出的欄位和型別。程式執行時，Pydantic 會自動檢查資料格式，填錯型別會直接報錯，避免把錯誤資料傳給下一個 Agent。
+`schemas/base.py` 為嚴格驗證基類；`schemas/registry.py` 為每個 data JSON 對應的 Pydantic Model；`schemas/nested.py` 收納巢狀結構。各 E1–E6 的 `common.py`, `requirement.py`, `listing.py`, `cost_commute.py`, `risk.py`, `comparison.py` 已含資料模型及部分 Agent 輸出模型。Agent 不可自行重新命名欄位。
 
-| 檔案 | 負責 | 定義什麼 |
-| --- | --- | --- |
-| `common.py` | E1 | 共用欄位：`execution_id`、`listing_id`、`status`、`errors`、Agent 回傳外殼 |
-| `requirement.py` | E2 | 使用者需求：預算、房型、寵物、通勤、必要條件與偏好 |
-| `listing.py` | E3 | 房源：ID、租金、地點、坪數、管理費、押金、設備、資料來源 |
-| `cost_commute.py` | E4 | 月支出、入住資金、未知費用、通勤時間與查詢狀態 |
-| `risk.py` | E5 | 風險項目、等級、證據、確認問題 |
-| `comparison.py` | E6 | 硬條件結果、各項分數、排名、優缺點、推薦理由 |
+使用 `uv sync`（重新產生 uv.lock）及 `uv run python validate_examples.py` 驗證全部樣本。
 
-## 和 json_schemas/ 的關係
-
-| | `json_schemas/` | `schemas/`（這裡） |
-| --- | --- | --- |
-| 檢查誰 | `data/` 裡的 JSON 檔案 | 程式執行時傳來傳去的資料 |
-| 語言 | JSON Schema | Python（Pydantic） |
-| 誰寫的 | 全組共用，已定稿 | 各 Agent 負責人照 json_schemas 和專案總規劃第七章寫 |
-
-**兩邊的欄位名稱、型別、enum 值要一致。** 寫法對照表和範例見 [04｜開始寫程式](../docs/guides/04_開始寫程式.md#用-pydantic-定義資料格式schemas)。
-
-## 規則
-
-- 「不知道」用 `None`（型別寫 `int | None`），不能用 `0`。
-- 只改自己負責的檔案。要改 `common.py` 或別人的 schema，先跟對方和 E1 講好。
+**注意**：合成案例只是格式和開發樣本，不是真實租屋資料，也不代表已完成正確性評估。`None` 為未知、`0` 為已知零。跨 Agent 靠 listing_id、execution_id、requirement_version 串接。修改契約須 PR 檢查影響。

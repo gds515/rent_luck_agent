@@ -60,7 +60,7 @@ ZIP 壓縮檔｜20 個 JSON 資料範例＋20 個正式 JSON Schema＋驗證程�
 
   {
 
-    "listing\_id": "SYN-L001",
+    "listing\_id": "L001",
 
     "title": "示範：文山區獨立套房",
 
@@ -100,7 +100,7 @@ ZIP 壓縮檔｜20 個 JSON 資料範例＋20 個正式 JSON Schema＋驗證程�
 
     "case\_id": "C001",
 
-    "listing\_id": "SYN-L001",
+    "listing\_id": "L001",
 
     "rent": 15000,
 

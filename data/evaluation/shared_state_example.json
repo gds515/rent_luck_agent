@@ -25,7 +25,7 @@
   },
   "listings": [
     {
-      "listing_id": "SYN-L001",
+      "listing_id": "L001",
       "source_record_id": null,
       "title": "示範：文山區獨立套房",
       "source_type": "synthetic",
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "listing_id": "SYN-L002",
+      "listing_id": "L002",
       "source_record_id": null,
       "title": "示範：文山區雅房",
       "source_type": "synthetic",

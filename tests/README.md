@@ -4,7 +4,7 @@
 
 | 檔案 | 負責 | 測什麼 |
 | --- | --- | --- |
-| `test_data_schemas.py` | 已建立 | `data/` 每個 JSON 是否符合 `json_schemas/` |
+| `test_data_schemas.py` | 已建立 | `data/` 每個 JSON 是否符合 `schemas/` |
 | `test_requirement.py` | E2 | 需求解析是否正確、是否符合 Requirement schema |
 | `test_discovery.py` | E3 | SQLite 查詢、預算篩選、候選房源 |
 | `test_cost.py` | E4 | 月支出、押金、未知費用計算 |

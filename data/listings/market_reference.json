@@ -9,5 +9,16 @@
     "period": "2026-09",
     "source_id": "PENDING",
     "notes": "待 E3 匯入有授權之真實資料後計算，沒有足夠樣本不得判定價格異常"
+  },
+  {
+    "reference_id": "M002",
+    "district": "文山區",
+    "room_type": "independent_studio",
+    "sample_size": 0,
+    "median_rent": null,
+    "median_rent_per_ping": null,
+    "period": "2026-09",
+    "source_id": "PENDING-DEMO2",
+    "notes": "待 E3 匯入有授權之真實資料後計算，沒有足夠樣本不得判定價格異常（第二筆為教學示例，需人工審核後才可當標準答案）"
   }
 ]

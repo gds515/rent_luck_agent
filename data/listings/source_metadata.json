@@ -1,6 +1,6 @@
 [
   {
-    "source_id": "SYN-DEMO",
+    "source_id": "SRC001",
     "source_name": "教學合成資料",
     "source_type": "synthetic",
     "url": null,
@@ -8,5 +8,15 @@
     "downloaded_at": null,
     "license": "not_applicable",
     "notes": "不得當作真實可租房源"
+  },
+  {
+    "source_id": "SRC002",
+    "source_name": "第二筆教學示例（待替換）",
+    "source_type": "synthetic",
+    "url": null,
+    "dataset_period": "2026-10",
+    "downloaded_at": null,
+    "license": "not_applicable",
+    "notes": "不得當作真實可租房源（第二筆為教學示例，需人工審核後才可當標準答案）"
   }
 ]

@@ -17,7 +17,7 @@
 | [01｜期末專案提案](planning/租事大吉_01_期末專案提案.md) | 最初的提案內容 |
 | [02｜1022 討論：實作建議](planning/租事大吉_02_1022討論_實作建議.md) | 10/22 討論紀錄與建議 |
 | [03｜待辦事項](planning/租事大吉_03_待辦事項.md) | 待辦清單與各 Agent 負責人待辦 |
-| [04｜JSON Schema v1 說明](planning/租事大吉_04_JSON_Schema_v1.md) | `data/` 與 `json_schemas/` 這批檔案的介紹 |
+| [04｜JSON Schema v1 說明](planning/租事大吉_04_JSON_Schema_v1.md) | `data/` 與 JSON Schema 的介紹（已改用 `schemas/`，僅供參考） |
 
 文件內容有衝突時，以 00 專案總規劃為準。
 

@@ -178,7 +178,7 @@ git pull origin dev
 1. **不要直接在 `main` 或 `dev` 上 commit**，一律開自己的分支、送 PR。
 2. **不要上傳 `.env`**（API 金鑰）、`*.db`（本地資料庫）、大型原始 CSV。
 3. **不要用 `git push --force`**，它會把 GitHub 上別人的改動蓋掉。
-4. **改 `json_schemas/` 要先跟受影響的組員講好**，並在 PR 說明裡寫清楚。見 [json_schemas/README.md](../../json_schemas/README.md)。
+4. **改 `schemas/` 要先跟受影響的組員講好**，並在 PR 說明裡寫清楚。見 [schemas/README.md](../../schemas/README.md)。
 5. **送 PR 前先跑 `validate_examples.py` 和 `pytest`**，確認沒壞掉。
 
 ---

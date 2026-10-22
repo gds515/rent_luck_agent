@@ -2,14 +2,27 @@
   {
     "case_id": "P001",
     "expected_categories": {
-      "SYN-L001": "needs_confirmation",
-      "SYN-L002": "excluded"
+      "L001": "needs_confirmation",
+      "L002": "excluded"
     },
     "expected_hard_constraint_status": {
-      "SYN-L001": "pending",
-      "SYN-L002": "fail"
+      "L001": "pending",
+      "L002": "fail"
     },
     "expected_ranking": [],
     "notes": "L001 寵物須議；L002 明確禁養。兩者不應列為推薦。"
+  },
+  {
+    "case_id": "P002",
+    "expected_categories": {
+      "L001": "needs_confirmation",
+      "L002": "needs_confirmation"
+    },
+    "expected_hard_constraint_status": {
+      "L001": "pending",
+      "L002": "pending"
+    },
+    "expected_ranking": [],
+    "notes": "L001 寵物須議；L002 明確禁養。兩者不應列為推薦。（第二筆為教學示例，需人工審核後才可當標準答案）"
   }
 ]

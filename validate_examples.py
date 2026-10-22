@@ -1,63 +1,36 @@
-"""Validate every data/**/*.json against its json_schemas/**/*.schema.json.
-
-Usage:
-    uv run python validate_examples.py          # or: python validate_examples.py
-Exit code 0 when all files pass, 1 otherwise.
+"""Validate every data/*.json with its single-source Pydantic model.
+Run: uv run python validate_examples.py
 """
-from __future__ import annotations
-
 import json
-import sys
 from pathlib import Path
-
-try:
-    from jsonschema import Draft202012Validator, FormatChecker
-except ImportError:  # pragma: no cover
-    sys.exit("jsonschema not installed. Run `uv sync` or `pip install jsonschema`.")
-
+from pydantic import ValidationError
+from schemas.registry import FIXTURE_MODELS
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data"
-SCHEMAS = ROOT / "json_schemas"
-SKIP_DIRS = {"raw"}
-
 
 def main() -> int:
     failures = 0
-    checked = 0
-    for data_path in sorted(DATA.rglob("*.json")):
-        rel = data_path.relative_to(DATA)
-        if rel.parts[0] in SKIP_DIRS:
+    count = 0
+    paths = sorted((ROOT / "data").rglob("*.json"))
+    for path in paths:
+        rel = path.relative_to(ROOT / "data").as_posix()
+        if rel.startswith("raw/"):
             continue
-        schema_path = SCHEMAS / rel.with_suffix(".schema.json")
-        if not schema_path.exists():
-            print(f"MISSING SCHEMA  {rel}")
+        count += 1
+        cls = FIXTURE_MODELS.get(rel)
+        if cls is None:
+            print(f"FAIL  {rel}: no registered model")
             failures += 1
             continue
-        schema = json.loads(schema_path.read_text(encoding="utf-8"))
         try:
-            instance = json.loads(data_path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as err:
-            checked += 1
-            failures += 1
-            print(f"FAIL  {rel}")
-            print(f"      JSON 語法錯誤：第 {err.lineno} 行第 {err.colno} 個字附近（{err.msg}）")
-            continue
-        validator = Draft202012Validator(schema, format_checker=FormatChecker())
-        errors = sorted(validator.iter_errors(instance), key=lambda e: list(e.absolute_path))
-        checked += 1
-        if errors:
-            failures += 1
-            print(f"FAIL  {rel}")
-            for err in errors[:10]:
-                loc = "/".join(str(p) for p in err.absolute_path) or "<root>"
-                print(f"      at {loc}: {err.message}")
-            if len(errors) > 10:
-                print(f"      ... {len(errors) - 10} more")
-        else:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for obj in data if isinstance(data, list) else [data]:
+                cls.model_validate(obj)
             print(f"ok    {rel}")
-    print(f"\n{checked} files checked, {failures} failed")
-    return 1 if failures else 0
-
+        except (ValueError, ValidationError) as error:
+            print(f"FAIL  {rel}: {error}")
+            failures += 1
+    print(f"\n{count} files checked, {failures} failed")
+    return int(bool(failures))
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

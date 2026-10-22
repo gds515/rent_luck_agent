@@ -1,7 +1,7 @@
 [
   {
     "case_id": "T001",
-    "listing_id": "SYN-L001",
+    "listing_id": "L001",
     "origin": "臺北市文山區木新路二段",
     "origin_precision": "street",
     "destination": "國立政治大學",
@@ -12,7 +12,7 @@
   },
   {
     "case_id": "T002",
-    "listing_id": "SYN-L002",
+    "listing_id": "L002",
     "origin": null,
     "origin_precision": "unknown",
     "destination": "國立政治大學",

@@ -3,12 +3,25 @@
     "case_id": "E2E001",
     "raw_input": "房租兩萬元以下，一定要能養貓，希望搭公車到政大20分鐘內，最好有洗衣機。",
     "fixture_listing_ids": [
-      "SYN-L001",
-      "SYN-L002"
+      "L001",
+      "L002"
     ],
     "expected_category_by_listing": {
-      "SYN-L001": "needs_confirmation",
-      "SYN-L002": "excluded"
+      "L001": "needs_confirmation",
+      "L002": "excluded"
+    },
+    "is_synthetic": true
+  },
+  {
+    "case_id": "E2E002",
+    "raw_input": "示範測試：租金一萬五以下，希望靠近政大。",
+    "fixture_listing_ids": [
+      "L001",
+      "L002"
+    ],
+    "expected_category_by_listing": {
+      "L001": "needs_confirmation",
+      "L002": "needs_confirmation"
     },
     "is_synthetic": true
   }

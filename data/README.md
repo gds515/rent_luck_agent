@@ -1,61 +1,21 @@
-# data/ 與 json_schemas/ 使用說明
+# E1–E6 資料收集指引（Pydantic 版）
 
-每個 `data/<資料夾>/<名稱>.json` 都對應一個 `json_schemas/<資料夾>/<名稱>.schema.json`。
-欄位語意以 [專案總規劃](../docs/planning/租事大吉_00_專案總規劃.md) 第七章為準。
-改完任何 JSON 後執行：
+所有 JSON 格式依據 `schemas/` 定義，請勿建立 `json_schemas/`。執行 `uv run python validate_examples.py` 檢查。範例 ID 使用一般編號（例如 `L001`），**ID 不表示資料真實性**。請依 `source_type: "synthetic"` 或 `is_synthetic: true` 等欄位辨別示意資料；示例不可當作真實租屋來源。
 
-```bash
-uv run python validate_examples.py
-```
+| 組員 | 路徑 | 收集或製作方式 |
+|---|---|---|
+| E1 Supervisor | `evaluation/` | 設計輸入案例、預期結果與評估報告；執行後才填測試指標 |
+| E2 Requirement | `requirements/` | 設計多種自然語句和人工校對解析答案；涵蓋未指定及互斥條件 |
+| E3 Discovery | `listings/` | 只使用有授權的公開資料集，記錄 source/日期/授權；禁止把示範房源當真實房源 |
+| E4 Cost & Commute | `costs/`, `commute/` | 根據來源資料建立可核算成本；通勤無真實查詢時標記 not_queried |
+| E5 Risk | `risks/` | 蒐集有明文證據的風險與缺漏；標準答案需人工檢查，不可斷言違法詐騙 |
+| E6 Comparison | `comparison/` | 設計含硬條件 pass/pending/fail 的比較案例及評分權重 |
 
-全部顯示 `ok` 才能 commit。schema 是全組共用介面，不得單方面變更，要改請開 PR 並通知受影響的組員。
+## 資料規範
 
-## 分工
-
-| 負責人 | 資料夾 | 檔案 |
-| --- | --- | --- |
-| E1 Supervisor | `evaluation/` | shared_state_example、agent_envelope_example、e2e_cases、expected_results、evaluation_report |
-| E2 Requirement | `requirements/` | requirement_cases、requirement_ground_truth |
-| E3 Discovery | `listings/` | sample_listings、source_metadata、market_reference |
-| E4 Cost & Commute | `costs/`、`commute/` | cost_cases、cost_ground_truth、commute_cases、test_routes |
-| E5 Risk | `risks/` | risk_cases、risk_ground_truth、risk_rules |
-| E6 Comparison | `comparison/` | comparison_cases、comparison_ground_truth、scoring_config |
-
-## 共同規則
-
-- 金額單位新台幣。未知值一律 `null`，不可當成 `0`；`0` 代表確定為零（例如管理費 0 與 null 意義不同）。
-- `rent_budget_max`（租金預算）與 `total_monthly_budget_max`（每月總支出預算）不可混用。
-- 押金列入入住資金（`move_in_funds_known`），不計入月支出。
-- 需求中「希望」不等於硬性條件；未提及的欄位為 `null`。
-- 資料以 `listing_id` 串接；`execution_id` 與 `requirement_version` 必須跨 Agent 一致，使用者修改需求時 `requirement_version` 加一。
-- 沒有足夠地址時不查通勤，`duration_minutes` 為 `null`。
-- 風險只指刊登資訊的完整性、一致性與需確認事項，不斷定詐騙或違法；沒有原文證據時不判定矛盾。
-
-## 共用 enum
-
-| 欄位 | 可用值 |
-| --- | --- |
-| Agent `status` | `completed` / `partial` / `needs_input` / `failed` |
-| `workflow_status` | `running` / `completed` / `partial` / `needs_input` / `failed` |
-| `source_type` | `open_dataset` / `synthetic` |
-| `availability_status` | `unknown` / `confirmed_available` / `confirmed_unavailable` |
-| `location_precision` | `exact` / `street` / `district` / `unknown` |
-| `room_type` | `independent_studio` / `shared_suite` / `entire_home` / `other` / `unknown` |
-| `pet_policy` | `allowed` / `not_allowed` / `negotiable` / `unknown`（`negotiable` 不等於 `allowed`） |
-| `pet_requirement` | `cats_allowed` / `pets_allowed` / `none` / `unknown` |
-| 交通方式 | `transit` / `walk` / `drive` / `bicycle` |
-| 通勤查詢 `status` | `completed` / `failed` / `not_queried` / `no_route` / `insufficient_address` |
-| 風險 `type` | `missing_information` / `inconsistency` / `needs_confirmation` / `price_anomaly` |
-| 風險等級 | `low` / `medium` / `high` |
-| Hard constraint | `pass` / `fail` / `pending` |
-| 房源分類 `category` | `recommended` / `needs_confirmation` / `excluded` |
-
-## 目前狀態
-
-- 所有房源為合成示範資料（`source_type: synthetic`，`listing_id` 以 `SYN-` 開頭），不得當作真實可租房源，demo 時須標示。
-- `market_reference.json` 尚無真實樣本（`sample_size: 0`），待 E3 匯入有授權的真實資料後計算；樣本不足時不得判定價格異常。
-
-## 擴充案例
-
-各組員直接在自己的 JSON 陣列後面加新物件，ID 依序編號，跑驗證確認通過。
-JSON 寫法、編號方式、錯誤訊息怎麼看，見 [03｜資料與測試案例](../docs/guides/03_資料與測試案例.md)。
+- 貨幣一律新臺幣；押金為入住資金，不能加進每月支出。
+- 未知填 `null`，確認為零才填 `0`；不要猜測缺失欄位。
+- 維持共同 `listing_id` 對照，建立預期答案前要人工審核。
+- 原始外部資料記錄授權與來源，若是私人資料先移除個資。
+- **列表型 JSON 已至少兩筆示例。** `scoring_config.json` 等配置，以及共享狀態、評估摘要，是單一 JSON 物件而非案例列表：保持原格式，不要為湊兩筆而更改其結構。
+- 新增欄位要修改對應 Pydantic model 與測試後再提 PR。

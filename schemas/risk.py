@@ -1,0 +1,41 @@
+"""Typed data contracts; centralized, do not redefine fields in agents."""
+from __future__ import annotations
+from typing import Any, Literal
+from pydantic import Field, model_validator
+from .base import StrictModel, RiskType, Severity
+from .nested import *
+
+class RiskCasesRecord(StrictModel):
+    case_id: str
+    listing_id: str
+    title: str
+    raw_text: str
+    fields: dict[str, Any]
+
+class RiskGroundTruthRecord(StrictModel):
+    case_id: str
+    expected_types: list[RiskType]
+    expected_fields: list[str]
+    verification_questions: list[str]
+
+class RiskRulesRecord(StrictModel):
+    rule_id: str
+    field: str
+    condition: str
+    type: RiskType
+    severity: Severity
+    message: str
+
+
+class RiskFinding(StrictModel):
+    type: RiskType
+    severity: Severity
+    field: str
+    message: str
+    evidence: str | None = None
+
+
+class RiskResult(StrictModel):
+    listing_id: str
+    findings: list[RiskFinding] = Field(default_factory=list)
+    verification_questions: list[str] = Field(default_factory=list)

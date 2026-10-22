@@ -3,8 +3,8 @@
     "case_id": "P001",
     "requirement_id": "REQ001",
     "listing_ids": [
-      "SYN-L001",
-      "SYN-L002"
+      "L001",
+      "L002"
     ],
     "weights": {
       "cost": 0.35,
@@ -13,12 +13,34 @@
       "information_quality": 0.15
     },
     "fixture_cost_result_ids": [
-      "SYN-L001",
-      "SYN-L002"
+      "L001",
+      "L002"
     ],
     "fixture_risk_result_ids": [
-      "SYN-L001",
-      "SYN-L002"
+      "L001",
+      "L002"
+    ]
+  },
+  {
+    "case_id": "P002",
+    "requirement_id": "REQ001",
+    "listing_ids": [
+      "L001",
+      "L002"
+    ],
+    "weights": {
+      "cost": 0.35,
+      "commute": 0.3,
+      "preferences": 0.2,
+      "information_quality": 0.15
+    },
+    "fixture_cost_result_ids": [
+      "L001",
+      "L002"
+    ],
+    "fixture_risk_result_ids": [
+      "L001",
+      "L002"
     ]
   }
 ]

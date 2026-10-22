@@ -1,7 +1,7 @@
 [
   {
     "case_id": "R001",
-    "listing_id": "SYN-L001",
+    "listing_id": "L001",
     "title": "可養寵物的套房",
     "raw_text": "本物件禁止飼養犬貓。",
     "fields": {
@@ -11,7 +11,7 @@
   },
   {
     "case_id": "R002",
-    "listing_id": "SYN-L002",
+    "listing_id": "L002",
     "title": "示範雅房",
     "raw_text": "管理費0元，禁止寵物。",
     "fields": {

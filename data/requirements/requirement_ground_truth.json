@@ -19,5 +19,22 @@
       "missing_required_fields": [],
       "clarification_questions": []
     }
+  },
+  {
+    "case_id": "Q002",
+    "expected": {
+      "rent_budget_max": 15000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": "NCCU",
+      "must_have": [],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
   }
 ]
