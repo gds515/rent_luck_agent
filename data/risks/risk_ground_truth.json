@@ -1,23 +1,82 @@
 [
   {
     "case_id": "R001",
-    "expected_types": [
-      "inconsistency",
-      "missing_information"
-    ],
-    "expected_fields": [
-      "pet_policy",
-      "electricity_fee"
-    ],
+    "expected_types": ["missing_information"],
+    "expected_fields": ["electricity_fee", "water_fee"],
     "verification_questions": [
-      "請確認此房源是否允許養貓？",
-      "電費如何計價？"
+      "電費如何計價？每度多少元？",
+      "水費如何計算？"
     ]
   },
   {
     "case_id": "R002",
+    "expected_types": ["needs_confirmation"],
+    "expected_fields": ["pet_policy"],
+    "verification_questions": [
+      "是否允許飼養寵物？若可以，有哪些限制（種類、數量、清潔費）？"
+    ]
+  },
+  {
+    "case_id": "R003",
+    "expected_types": ["inconsistency"],
+    "expected_fields": ["pet_policy"],
+    "verification_questions": [
+      "標題寫可養寵物，內文寫禁止犬貓，請確認實際是否可以養寵物？"
+    ]
+  },
+  {
+    "case_id": "R004",
+    "expected_types": ["inconsistency"],
+    "expected_fields": ["management_fee"],
+    "verification_questions": [
+      "內文寫租金已含管理費，但資料列管理費1500元，請確認管理費是否另收？"
+    ]
+  },
+  {
+    "case_id": "R005",
+    "expected_types": ["needs_confirmation"],
+    "expected_fields": ["rooftop_addition"],
+    "verification_questions": [
+      "此房源是否為頂樓加蓋？夏季隔熱與漏水狀況如何？"
+    ]
+  },
+  {
+    "case_id": "R006",
+    "expected_types": ["needs_confirmation"],
+    "expected_fields": ["window"],
+    "verification_questions": [
+      "房間是否有對外窗？通風與採光情況如何？"
+    ]
+  },
+  {
+    "case_id": "R007",
+    "expected_types": ["needs_confirmation"],
+    "expected_fields": ["sublease"],
+    "verification_questions": [
+      "出租人是否為屋主，或已取得屋主書面同意轉租？租約由誰簽訂？"
+    ]
+  },
+  {
+    "case_id": "R008",
+    "expected_types": ["missing_information"],
+    "expected_fields": ["electricity_fee"],
+    "verification_questions": [
+      "電費如何計價？每度多少元？"
+    ]
+  },
+  {
+    "case_id": "R009",
     "expected_types": [],
     "expected_fields": [],
     "verification_questions": []
+  },
+  {
+    "case_id": "R010",
+    "expected_types": ["missing_information"],
+    "expected_fields": ["deposit", "pet_policy"],
+    "verification_questions": [
+      "押金是幾個月租金？",
+      "是否可以飼養寵物？"
+    ]
   }
 ]

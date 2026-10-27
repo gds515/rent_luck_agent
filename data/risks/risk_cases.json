@@ -1,22 +1,115 @@
 [
   {
     "case_id": "R001",
-    "listing_id": "L001",
-    "title": "可養寵物的套房",
-    "raw_text": "本物件禁止飼養犬貓。",
+    "listing_id": "SYN-L101",
+    "title": "示範：政大旁採光套房",
+    "raw_text": "近政大套房，月租14000元，管理費800元，押金兩個月，禁止飼養寵物。",
     "fields": {
-      "pet_policy": "unknown",
-      "electricity_fee": null
+      "rent": 14000,
+      "management_fee": 800,
+      "deposit": 28000,
+      "electricity_fee": null,
+      "water_fee": null,
+      "pet_policy": "not_allowed"
     }
   },
   {
     "case_id": "R002",
-    "listing_id": "L002",
-    "title": "示範雅房",
-    "raw_text": "管理費0元，禁止寵物。",
+    "listing_id": "SYN-L102",
+    "title": "示範：萬興里獨立套房",
+    "raw_text": "月租13000元，電費每度5元，水費每月200元，寵物須議。",
     "fields": {
-      "pet_policy": "not_allowed",
-      "management_fee": 0
+      "rent": 13000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "negotiable"
+    }
+  },
+  {
+    "case_id": "R003",
+    "listing_id": "SYN-L103",
+    "title": "示範：可養寵物溫馨套房",
+    "raw_text": "房東住樓下，本物件禁止飼養犬貓。電費每度5元。",
+    "fields": {
+      "pet_policy": "unknown",
+      "electricity_fee": 5
+    }
+  },
+  {
+    "case_id": "R004",
+    "listing_id": "SYN-L104",
+    "title": "示範：指南路雅房",
+    "raw_text": "月租9000元，租金已含管理費，押金一個月。",
+    "fields": {
+      "rent": 9000,
+      "management_fee": 1500,
+      "deposit": 9000
+    }
+  },
+  {
+    "case_id": "R005",
+    "listing_id": "SYN-L105",
+    "title": "示範：景觀頂樓套房",
+    "raw_text": "頂樓加蓋套房，視野佳，月租11000元，電費每度5元。",
+    "fields": {
+      "rent": 11000,
+      "electricity_fee": 5
+    }
+  },
+  {
+    "case_id": "R006",
+    "listing_id": "SYN-L106",
+    "title": "示範：平價小套房",
+    "raw_text": "月租8500元，室內無對外窗，有抽風機。水費每月150元。",
+    "fields": {
+      "rent": 8500,
+      "water_fee": 150
+    }
+  },
+  {
+    "case_id": "R007",
+    "listing_id": "SYN-L107",
+    "title": "示範：三房分租雅房",
+    "raw_text": "本人為二房東，分租其中一間雅房，月租7000元，押金一個月。",
+    "fields": {
+      "rent": 7000,
+      "deposit": 7000
+    }
+  },
+  {
+    "case_id": "R008",
+    "listing_id": "SYN-L108",
+    "title": "示範：木柵路獨立套房",
+    "raw_text": "月租12000元，電費另計，水費包含在房租內。",
+    "fields": {
+      "rent": 12000,
+      "electricity_fee": null,
+      "water_fee": 0
+    }
+  },
+  {
+    "case_id": "R009",
+    "listing_id": "SYN-L109",
+    "title": "示範：資訊完整套房",
+    "raw_text": "月租15000元，免管理費，押金兩個月，電費每度5元，水費每月200元，禁止寵物。",
+    "fields": {
+      "rent": 15000,
+      "management_fee": 0,
+      "deposit": 30000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed"
+    }
+  },
+  {
+    "case_id": "R010",
+    "listing_id": "SYN-L110",
+    "title": "示範：興隆路套房",
+    "raw_text": null,
+    "fields": {
+      "rent": 13500,
+      "deposit": null,
+      "pet_policy": "unknown"
     }
   }
 ]

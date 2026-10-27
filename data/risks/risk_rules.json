@@ -14,5 +14,85 @@
     "type": "needs_confirmation",
     "severity": "medium",
     "message": "寵物須議，需向房東確認"
+  },
+  {
+    "rule_id": "RR003",
+    "field": "water_fee",
+    "condition": "is_null",
+    "type": "missing_information",
+    "severity": "medium",
+    "message": "未提供水費資訊"
+  },
+  {
+    "rule_id": "RR004",
+    "field": "rent",
+    "condition": "is_null",
+    "type": "missing_information",
+    "severity": "high",
+    "message": "未提供租金"
+  },
+  {
+    "rule_id": "RR005",
+    "field": "deposit",
+    "condition": "is_null",
+    "type": "missing_information",
+    "severity": "medium",
+    "message": "未提供押金資訊"
+  },
+  {
+    "rule_id": "RR006",
+    "field": "management_fee",
+    "condition": "is_null",
+    "type": "missing_information",
+    "severity": "medium",
+    "message": "未提供管理費資訊（0 元代表免收，不屬於缺漏）"
+  },
+  {
+    "rule_id": "RR007",
+    "field": "pet_policy",
+    "condition": "equals:unknown",
+    "type": "missing_information",
+    "severity": "medium",
+    "message": "未提供寵物規定"
+  },
+  {
+    "rule_id": "RR008",
+    "field": "rooftop_addition",
+    "condition": "text_contains:頂加|頂樓加蓋",
+    "type": "needs_confirmation",
+    "severity": "medium",
+    "message": "刊登文字提及頂樓加蓋，需確認居住條件"
+  },
+  {
+    "rule_id": "RR009",
+    "field": "window",
+    "condition": "text_contains:無窗|無對外窗",
+    "type": "needs_confirmation",
+    "severity": "medium",
+    "message": "刊登文字提及無對外窗，需確認通風與採光"
+  },
+  {
+    "rule_id": "RR010",
+    "field": "sublease",
+    "condition": "text_contains:二房東|轉租",
+    "type": "needs_confirmation",
+    "severity": "medium",
+    "message": "刊登文字提及二房東或轉租，需確認出租權限"
+  },
+  {
+    "rule_id": "RR011",
+    "field": "pet_policy",
+    "condition": "custom:pet_title_text_conflict",
+    "type": "inconsistency",
+    "severity": "high",
+    "message": "標題與內文對寵物規定的描述不一致"
+  },
+  {
+    "rule_id": "RR012",
+    "field": "management_fee",
+    "condition": "custom:fee_included_but_charged",
+    "type": "inconsistency",
+    "severity": "high",
+    "message": "內文稱租金含管理費，但管理費欄位大於 0"
   }
 ]
