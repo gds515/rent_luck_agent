@@ -18,5 +18,85 @@
     "queried_at": null,
     "provider": "google_routes",
     "notes": "起點缺失，不執行 API。"
+  },
+  {
+    "case_id": "T003",
+    "status": "not_queried",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "尚未實際呼叫 API；不得把示意值當成查詢結果。"
+  },
+  {
+    "case_id": "T004",
+    "status": "not_queried",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": true,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "尚未實際呼叫 API；不得把示意值當成查詢結果。"
+  },
+  {
+    "case_id": "T005",
+    "status": "insufficient_address",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "起點缺失，不執行 API。"
+  },
+  {
+    "case_id": "T006",
+    "status": "insufficient_address",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "只有行政區，無法查詢，不執行 API。"
+  },
+  {
+    "case_id": "T007",
+    "status": "not_queried",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "尚未實際呼叫 API；不得把示意值當成查詢結果。"
+  },
+  {
+    "case_id": "T008",
+    "status": "no_route",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "模擬情境：步行無可行路線，用來測 no_route 處理。"
+  },
+  {
+    "case_id": "T009",
+    "status": "failed",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "模擬情境：API 逾時，用來測 failed 處理與重試。"
+  },
+  {
+    "case_id": "T010",
+    "status": "not_queried",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "尚未實際呼叫 API；不得把示意值當成查詢結果。"
   }
 ]

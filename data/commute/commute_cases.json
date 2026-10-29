@@ -20,5 +20,93 @@
     "departure_time": "2026-10-26T08:00:00+08:00",
     "expected_status": "insufficient_address",
     "expected_is_approximate": false
+  },
+  {
+    "case_id": "T003",
+    "listing_id": "L003",
+    "origin": "臺北市文山區指南路二段64號",
+    "origin_precision": "exact",
+    "destination": "國立政治大學",
+    "mode": "walk",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "completed",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T004",
+    "listing_id": "L004",
+    "origin": "臺北市文山區木新路三段",
+    "origin_precision": "street",
+    "destination": "國立政治大學",
+    "mode": "transit",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "completed",
+    "expected_is_approximate": true
+  },
+  {
+    "case_id": "T005",
+    "listing_id": "L005",
+    "origin": null,
+    "origin_precision": "unknown",
+    "destination": "國立政治大學",
+    "mode": "transit",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "insufficient_address",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T006",
+    "listing_id": "L006",
+    "origin": "臺北市文山區",
+    "origin_precision": "district",
+    "destination": "國立政治大學",
+    "mode": "transit",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "insufficient_address",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T007",
+    "listing_id": "L007",
+    "origin": "臺北市文山區萬美街一段20號",
+    "origin_precision": "exact",
+    "destination": "國立政治大學",
+    "mode": "bicycle",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "completed",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T008",
+    "listing_id": "L008",
+    "origin": "新北市淡水區中正路100號",
+    "origin_precision": "exact",
+    "destination": "國立政治大學",
+    "mode": "walk",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "no_route",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T009",
+    "listing_id": "L009",
+    "origin": "臺北市文山區景隆街50號",
+    "origin_precision": "exact",
+    "destination": "國立政治大學",
+    "mode": "transit",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "failed",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T010",
+    "listing_id": "L010",
+    "origin": "臺北市文山區羅斯福路五段200號",
+    "origin_precision": "exact",
+    "destination": "國立政治大學",
+    "mode": "transit",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "completed",
+    "expected_is_approximate": false
   }
 ]
