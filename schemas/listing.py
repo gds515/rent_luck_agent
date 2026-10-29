@@ -26,7 +26,7 @@ class SampleListingsRecord(StrictModel):
     source_date: str
     availability_status: AvailabilityStatus
     location: Samplelistingsrecordlocation
-    rent: int | None = Field(ge=0)
+    rent: int | None = Field(ge=0) # None允許未知、ge=0若有金額須大於等於0
     management_fee: int | None = Field(ge=0)
     deposit: int | None = Field(ge=0)
     size_ping: float | None = Field(ge=0)
