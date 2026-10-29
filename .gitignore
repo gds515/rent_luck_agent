@@ -21,3 +21,8 @@ wheels/
 
 # 原始公開資料 CSV 太大，不上傳（見 docs/guides/03_資料與測試案例.md）
 data/listings/rental_data.csv
+
+# E3：原始下載資料與中間產物留在本機。
+# 標準化 JSON 樣本仍會納入版本控制。
+data/listings/raw/
+data/listings/processed/*.csv
