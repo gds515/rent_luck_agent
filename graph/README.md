@@ -27,3 +27,81 @@
 - 資料以 `listing_id` 串接；使用者修改需求時 `requirement_version` 加一。
 - Cost 和 Risk 同時完成時，各自寫入不同的 State key（`cost_results`、`risk_results`），不要互相覆蓋。
 - 其他組員不需要改這個資料夾。想改流程請找 E1。
+
+## E1 11/5 第一階段：Shared State 與最小 Graph
+
+### 本週目標
+
+完成可獨立執行的 LangGraph，驗證節點之間的資料傳遞，不依賴 Gemini API、SQLite 或其他組員尚未完成的 Agent。
+
+### 已規劃的最小流程
+
+```text
+START
+  ↓
+Supervisor Start
+  ↓
+Requirement（Mock）
+  ↓
+Discovery（Mock）
+  ↓
+Supervisor Finish
+  ↓
+END
+```
+
+### Shared State
+
+由 `graph/state.py` 的 `RentalState` 定義。
+
+State 使用 `TypedDict`，並沿用 `schemas/` 中已定義的 Pydantic 模型。
+
+主要欄位：
+
+- `execution_id`、`requirement_version`：執行識別與需求版本
+- `workflow_status`、`current_agent`：執行狀態
+- `raw_input`：使用者原始租屋需求
+- `requirement`：E2 需求解析結果
+- `listings`：E3 候選房源
+- `cost_results`、`commute_results`：E4 分析結果
+- `risk_results`：E5 風險結果
+- `comparison_result`：E6 比較結果
+- `completed_agents`、`pending_agents`、`errors`：E1 流程管理
+
+### 執行方式
+
+```bash
+uv run python -m graph.workflow
+```
+
+### 執行測試
+
+```bash
+uv run pytest tests/test_workflow.py -v
+uv run pytest -v
+```
+
+### 目前限制
+
+1. Requirement Node 只保留原始需求，尚未呼叫 Gemini 解析。
+2. Discovery Node 使用現有的 JSON 示意房源，不進行 SQLite 搜尋或真正的條件篩選。
+3. Cost & Commute、Risk、Comparison 尚未串接。
+4. Supervisor 目前僅初始化及彙整狀態，尚未實作條件路由、重試和錯誤恢復。
+5. `workflow_status = partial` 代表最小 Graph 已執行，但完整租屋決策流程尚未完成。
+6. 本階段不提供真實租屋推薦結果。
+
+### 後續整合規範
+
+- 各 Agent 使用 `schemas/` 中已定義的 Pydantic 模型。
+- 各 Agent 只更新自己負責的 State 欄位。
+- 各房源及分析結果使用 `listing_id` 關聯。
+- Cost 與 Risk 平行執行時應避免同時修改相同 State Key。
+- 共用 State 的結構變更須由 E1 與受影響組員確認。
+
+### 下一階段
+
+- 將 Mock Requirement 替換成 E2 真正的 Agent。
+- 將 Mock Discovery 替換成 E3 SQLite 查詢。
+- 加入資訊不足與無符合房源的條件分支。
+- 串接 E4、E5、E6。
+- 完成 Supervisor Agent、錯誤處理與 E2E 測試。
