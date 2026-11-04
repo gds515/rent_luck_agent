@@ -750,5 +750,191 @@
       "missing_required_fields": [],
       "clarification_questions": []
     }
+  },
+  {
+    "case_id": "Q041",
+    "expected": {
+      "rent_budget_max": 12000,
+      "total_monthly_budget_max": null,
+      "room_type": "independent_studio",
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "must_have": [],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q042",
+    "expected": {
+      "rent_budget_max": 15000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "must_have": [],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q043",
+    "expected": {
+      "rent_budget_max": 12500,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": "cats_allowed",
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "must_have": [
+        "cats_allowed"
+      ],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q044",
+    "expected": {
+      "rent_budget_max": 20000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "must_have": [
+        "air_conditioner"
+      ],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q045",
+    "expected": {
+      "rent_budget_max": 16000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "must_have": [],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q046",
+    "expected": {
+      "rent_budget_max": 18000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": 15,
+      "commute_is_hard_constraint": true,
+      "transport_mode": null,
+      "destination": "NCCU",
+      "must_have": [],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q047",
+    "expected": {
+      "rent_budget_max": 15000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": "cats_allowed",
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": "NCCU",
+      "must_have": [
+        "cats_allowed"
+      ],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q048",
+    "expected": {
+      "rent_budget_max": 13000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "must_have": [
+        "balcony"
+      ],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q049",
+    "expected": {
+      "rent_budget_max": 20000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": 60,
+      "commute_is_hard_constraint": false,
+      "transport_mode": "transit",
+      "destination": null,
+      "must_have": [],
+      "nice_to_have": [],
+      "missing_required_fields": [
+        "destination"
+      ],
+      "clarification_questions": [
+        "請問通勤的目的地是哪裡？"
+      ]
+    }
+  },
+  {
+    "case_id": "Q050",
+    "expected": {
+      "rent_budget_max": 14000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "must_have": [
+        "elevator"
+      ],
+      "nice_to_have": [
+        "cooking_allowed"
+      ],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
   }
 ]
