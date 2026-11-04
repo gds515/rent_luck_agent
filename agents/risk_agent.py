@@ -1,9 +1,3 @@
-"""risk_agent — E1-E6 implementation placeholder.
-
-Import input/output models from schemas; never duplicate contracts here.
-"""
-
-# TODO: Implement this agent and connect it in graph/workflow.py.
 """E5｜Rental Information Risk Agent
 
 這個檔案負責「整體流程」：
