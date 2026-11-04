@@ -1,8 +1,13 @@
 [
   {
     "case_id": "R001",
-    "expected_types": ["missing_information"],
-    "expected_fields": ["electricity_fee", "water_fee"],
+    "expected_types": [
+      "missing_information"
+    ],
+    "expected_fields": [
+      "electricity_fee",
+      "water_fee"
+    ],
     "verification_questions": [
       "電費如何計價？每度多少元？",
       "水費如何計算？"
@@ -10,56 +15,84 @@
   },
   {
     "case_id": "R002",
-    "expected_types": ["needs_confirmation"],
-    "expected_fields": ["pet_policy"],
+    "expected_types": [
+      "needs_confirmation"
+    ],
+    "expected_fields": [
+      "pet_policy"
+    ],
     "verification_questions": [
-      "是否允許飼養寵物？若可以，有哪些限制（種類、數量、清潔費）？"
+      "是否允許飼養寵物？若可以，有哪些限制？"
     ]
   },
   {
     "case_id": "R003",
-    "expected_types": ["inconsistency"],
-    "expected_fields": ["pet_policy"],
+    "expected_types": [
+      "inconsistency"
+    ],
+    "expected_fields": [
+      "pet_policy"
+    ],
     "verification_questions": [
-      "標題寫可養寵物，內文寫禁止犬貓，請確認實際是否可以養寵物？"
+      "標題寫可養寵物，內文寫禁止飼養犬貓，請確認實際是否可以養寵物？"
     ]
   },
   {
     "case_id": "R004",
-    "expected_types": ["inconsistency"],
-    "expected_fields": ["management_fee"],
+    "expected_types": [
+      "inconsistency"
+    ],
+    "expected_fields": [
+      "management_fee"
+    ],
     "verification_questions": [
-      "內文寫租金已含管理費，但資料列管理費1500元，請確認管理費是否另收？"
+      "內文寫租金已含管理費，但管理費欄位為1500元，請確認管理費是否另收？"
     ]
   },
   {
     "case_id": "R005",
-    "expected_types": ["needs_confirmation"],
-    "expected_fields": ["rooftop_addition"],
+    "expected_types": [
+      "needs_confirmation"
+    ],
+    "expected_fields": [
+      "rooftop_addition"
+    ],
     "verification_questions": [
       "此房源是否為頂樓加蓋？夏季隔熱與漏水狀況如何？"
     ]
   },
   {
     "case_id": "R006",
-    "expected_types": ["needs_confirmation"],
-    "expected_fields": ["window"],
+    "expected_types": [
+      "needs_confirmation"
+    ],
+    "expected_fields": [
+      "window"
+    ],
     "verification_questions": [
       "房間是否有對外窗？通風與採光情況如何？"
     ]
   },
   {
     "case_id": "R007",
-    "expected_types": ["needs_confirmation"],
-    "expected_fields": ["sublease"],
+    "expected_types": [
+      "needs_confirmation"
+    ],
+    "expected_fields": [
+      "sublease"
+    ],
     "verification_questions": [
-      "出租人是否為屋主，或已取得屋主書面同意轉租？租約由誰簽訂？"
+      "出租人是否為屋主，或已取得屋主書面同意轉租？"
     ]
   },
   {
     "case_id": "R008",
-    "expected_types": ["missing_information"],
-    "expected_fields": ["electricity_fee"],
+    "expected_types": [
+      "missing_information"
+    ],
+    "expected_fields": [
+      "electricity_fee"
+    ],
     "verification_questions": [
       "電費如何計價？每度多少元？"
     ]
@@ -72,11 +105,156 @@
   },
   {
     "case_id": "R010",
-    "expected_types": ["missing_information"],
-    "expected_fields": ["deposit", "pet_policy"],
+    "expected_types": [
+      "missing_information"
+    ],
+    "expected_fields": [
+      "deposit",
+      "pet_policy"
+    ],
     "verification_questions": [
       "押金是幾個月租金？",
       "是否可以飼養寵物？"
+    ]
+  },
+  {
+    "case_id": "R011",
+    "expected_types": [
+      "inconsistency"
+    ],
+    "expected_fields": [
+      "rent"
+    ],
+    "verification_questions": [
+      "內文寫月租14000元，但租金欄位為15000元，請確認實際租金？"
+    ]
+  },
+  {
+    "case_id": "R012",
+    "expected_types": [
+      "inconsistency"
+    ],
+    "expected_fields": [
+      "deposit"
+    ],
+    "verification_questions": [
+      "內文寫押金兩個月（24000元），但押金欄位為36000元，請確認實際押金？"
+    ]
+  },
+  {
+    "case_id": "R013",
+    "expected_types": [
+      "inconsistency"
+    ],
+    "expected_fields": [
+      "management_fee"
+    ],
+    "verification_questions": [
+      "內文寫管理費500元，但管理費欄位為1000元，請確認實際管理費？"
+    ]
+  },
+  {
+    "case_id": "R014",
+    "expected_types": [
+      "needs_confirmation"
+    ],
+    "expected_fields": [
+      "other_fees"
+    ],
+    "verification_questions": [
+      "刊登寫其他費用另計，請確認還有哪些費用（清潔費、網路費等）及金額？"
+    ]
+  },
+  {
+    "case_id": "R015",
+    "expected_types": [],
+    "expected_fields": [],
+    "verification_questions": []
+  },
+  {
+    "case_id": "R016",
+    "expected_types": [],
+    "expected_fields": [],
+    "verification_questions": []
+  },
+  {
+    "case_id": "R017",
+    "expected_types": [],
+    "expected_fields": [],
+    "verification_questions": []
+  },
+  {
+    "case_id": "R018",
+    "expected_types": [
+      "missing_information",
+      "needs_confirmation"
+    ],
+    "expected_fields": [
+      "rooftop_addition",
+      "pet_policy",
+      "electricity_fee",
+      "size_ping"
+    ],
+    "verification_questions": [
+      "此房源是否為頂樓加蓋？夏季隔熱與漏水狀況如何？",
+      "是否允許飼養寵物？若可以，有哪些限制？",
+      "電費如何計價？每度多少元？",
+      "房間坪數是多少？"
+    ]
+  },
+  {
+    "case_id": "R019",
+    "expected_types": [
+      "missing_information"
+    ],
+    "expected_fields": [
+      "pet_policy",
+      "size_ping",
+      "room_type"
+    ],
+    "verification_questions": [
+      "是否可以飼養寵物？",
+      "房間坪數是多少？",
+      "房型是套房還是雅房？"
+    ]
+  },
+  {
+    "case_id": "R020",
+    "expected_types": [
+      "inconsistency"
+    ],
+    "expected_fields": [
+      "pet_policy"
+    ],
+    "verification_questions": [
+      "寵物欄位標示可養，但內文寫禁止飼養寵物，請確認實際是否可以養寵物？"
+    ]
+  },
+  {
+    "case_id": "R021",
+    "expected_types": [
+      "needs_confirmation"
+    ],
+    "expected_fields": [
+      "shared_electricity"
+    ],
+    "verification_questions": [
+      "公共電費如何分攤？每月大約多少？"
+    ]
+  },
+  {
+    "case_id": "R022",
+    "expected_types": [
+      "missing_information",
+      "needs_confirmation"
+    ],
+    "expected_fields": [
+      "electricity_fee",
+      "shared_electricity"
+    ],
+    "verification_questions": [
+      "電費如何計價？每度多少元？",
+      "公共電費如何分攤？每月大約多少？"
     ]
   }
 ]
