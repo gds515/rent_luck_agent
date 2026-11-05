@@ -21,3 +21,97 @@ TODO:
 - 測試應使用 Mock Agent 與 Mock LLM，避免依賴真實 Gemini API。
 - 完整整合測試應另外確認各 Agent 能正常協作。
 """
+
+
+"""
+E1 - Minimal LangGraph Tests.
+
+本週先驗證最小 Graph 與 Shared State。
+完整 Multi-Agent 整合測試留待後續開發。
+"""
+
+import pytest
+
+from graph.workflow import build_graph
+from schemas.requirement import Requirement
+from schemas.listing import Listing
+
+
+@pytest.fixture
+def initial_state():
+    return {
+        "execution_id": "RUN001",
+        "requirement_version": 1,
+        "raw_input": "我想找政大附近月租10000元以下的套房",
+    }
+
+
+def test_graph_runs(initial_state):
+    """測試 Graph 能成功執行到 END。"""
+
+    graph = build_graph()
+    result = graph.invoke(initial_state)
+
+    assert result["workflow_status"] == "partial"
+
+
+def test_requirement_state(initial_state):
+    """測試 Requirement Node 正確寫入 State。"""
+
+    graph = build_graph()
+    result = graph.invoke(initial_state)
+
+    assert isinstance(result["requirement"], Requirement)
+    assert result["requirement"].raw_input == initial_state["raw_input"]
+
+
+def test_discovery_state(initial_state):
+    """測試 Discovery Node 正確傳遞房源資料。"""
+
+    graph = build_graph()
+    result = graph.invoke(initial_state)
+
+    assert len(result["listings"]) == 2
+    assert all(
+        isinstance(listing, Listing)
+        for listing in result["listings"]
+    )
+
+    assert all(
+        listing.listing_id
+        for listing in result["listings"]
+    )
+
+
+def test_supervisor_state(initial_state):
+    """測試 Supervisor 正確管理執行資訊。"""
+
+    graph = build_graph()
+    result = graph.invoke(initial_state)
+
+    assert result["execution_id"] == "RUN001"
+    assert result["requirement_version"] == 1
+
+    assert result["current_agent"] == "supervisor"
+
+    assert result["completed_agents"] == [
+        "requirement",
+        "discovery",
+    ]
+
+    assert "cost_commute" in result["pending_agents"]
+    assert "risk" in result["pending_agents"]
+    assert "comparison" in result["pending_agents"]
+
+
+def test_empty_input_raises_error():
+    """測試空白需求不會繼續執行。"""
+
+    graph = build_graph()
+
+    with pytest.raises(ValueError, match="raw_input"):
+        graph.invoke({
+            "execution_id": "RUN002",
+            "requirement_version": 1,
+            "raw_input": "",
+        })
