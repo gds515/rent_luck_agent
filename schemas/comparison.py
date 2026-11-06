@@ -40,3 +40,45 @@ class ComparisonResponse(BaseModel):
     requirement_id: str
     weights: ScoringWeights = ScoringWeights()
     results: List[ComparisonItemResult]
+
+
+# ============================================================
+# Comparison Dataset Validation Models
+# 用於驗證 data/comparison/ 中的 JSON 測試資料
+# ============================================================
+
+from schemas.base import StrictModel
+from schemas.nested import Scoringconfigconfigscorerange
+
+
+class ComparisonCasesRecord(StrictModel):
+    """E6 房源比較測試案例。"""
+
+    case_id: str
+    requirement_id: str
+    listing_ids: list[str]
+    weights: ScoringWeights
+    fixture_cost_result_ids: list[str]
+    fixture_risk_result_ids: list[str]
+
+
+class ComparisonGroundTruthRecord(StrictModel):
+    """E6 房源比較的人工標準答案。"""
+
+    case_id: str
+    expected_categories: dict[str, ListingCategory]
+    expected_hard_constraint_status: dict[
+        str, HardConstraintStatus
+    ]
+    expected_ranking: list[str]
+    notes: str
+
+
+class ScoringConfigConfig(StrictModel):
+    """E6 MCDA 評分設定。"""
+
+    weights: ScoringWeights
+    score_range: Scoringconfigconfigscorerange
+    unknown_policy: str
+    ranking_policy: str
+    notes: str
