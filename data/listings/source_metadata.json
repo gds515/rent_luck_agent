@@ -18,5 +18,15 @@
     "downloaded_at": null,
     "license": "not_applicable",
     "notes": "不得當作真實可租房源（第二筆為教學示例，需人工審核後才可當標準答案）"
+  },
+  {
+    "source_id": "SRC-OPEN-202609-DEDUP",
+    "source_name": "開放台灣民間租屋資料",
+    "source_type": "open_dataset",
+    "url": "https://rentalhouse.g0v.ddio.io/download/",
+    "dataset_period": "2026-09",
+    "downloaded_at": null,
+    "license": "CC0",
+    "notes": "資料集欄位版本 0.3；消除重複住宅 CSV：202609-deduplicated.csv。全臺 169425 筆，依縣市 17、鄉鎮市區 1709 篩出文山區 1290 筆，按房型及租金排序挑選 10 筆開發樣本。下載時間未記錄，保留 null，不使用轉換執行時間代填。source_record_id 使用去重群組的最大刊登編號，不保證網址仍有效或代表永久住宅識別碼。座標為約略位置；原始標題、完整地址、描述與水電月費未提供，展示名稱由程式產生。2026-09 設備欄位有已知品質限制；未列出的設備不代表確定沒有。歷史刊登資料不得宣稱為目前可租。"
   }
 ]

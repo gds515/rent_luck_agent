@@ -2,7 +2,7 @@
 from __future__ import annotations
 from typing import Any, Literal
 from pydantic import Field, model_validator
-from .base import StrictModel, AvailabilityStatus, PetPolicy, RoomType, SourceType
+from .base import StrictModel, AvailabilityStatus, PetPolicy, RoomType, SourceType, TitleOrigin
 from .nested import *
 
 class MarketReferenceRecord(StrictModel):
@@ -18,8 +18,11 @@ class MarketReferenceRecord(StrictModel):
 
 class SampleListingsRecord(StrictModel):
     listing_id: str
+    # 來源資料集的識別碼；舊樣本未提供時仍可驗證。
+    source_id: str | None = None
     source_record_id: str | None
     title: str
+    title_origin: TitleOrigin = "unknown"
     source_type: SourceType
     source_name: str
     source_url: str | None
@@ -51,8 +54,10 @@ class SourceMetadataRecord(StrictModel):
 
 class Listing(StrictModel):
     listing_id: str
+    source_id: str | None = None
     source_record_id: str | None = None
     title: str
+    title_origin: TitleOrigin = "unknown"
     source_type: SourceType
     source_name: str
     source_url: str | None = None

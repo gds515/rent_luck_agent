@@ -161,7 +161,7 @@
     "expected": {
       "rent_budget_max": 12000,
       "total_monthly_budget_max": null,
-      "room_type": "shared_suite",
+      "room_type": "private_room_shared_bathroom",
       "pet_requirement": null,
       "commute_max_minutes": null,
       "commute_is_hard_constraint": false,
