@@ -1,0 +1,7 @@
+# 固定版本的文字輸入檔，在各組員的工作目錄中須具有相同位元組內容。
+config/listing_datasets.json text eol=lf
+data/listings/source_metadata.json text eol=lf
+data/listings/processed/sample_listings_202609.json text eol=lf
+tests/test_discovery.py text eol=lf
+# 已發布的 CSV 保留 UTF-8 BOM 與原始換行，確保檔案檢查碼一致。
+data/listings/processed/clean_listings_202609.csv -text

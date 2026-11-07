@@ -1,7 +1,5 @@
-"""E3 房源契約：確認新舊資料都能跨 Agent 與 Shared State 傳遞。"""
+"""E3 房源契約：確認新舊資料都能在各 Agent 與共用狀態之間傳遞。"""
 import json
-from pathlib import Path
-
 import pytest
 from pydantic import ValidationError
 
@@ -10,10 +8,10 @@ from schemas.cost_commute import CommuteCasesRecord
 from schemas.listing import Listing, SampleListingsRecord, SourceMetadataRecord
 from schemas.nested import Sharedstateexampleconfiglistingsitem
 from schemas.requirement import Requirement
-from scripts.convert_listing_samples import SOURCE_ID, convert_row
+from scripts.convert_listing_samples import PROJECT_ROOT, SOURCE_ID, convert_row
 
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+DATA = PROJECT_ROOT / "data"
 MODELS = [SampleListingsRecord, Listing, Sharedstateexampleconfiglistingsitem]
 PRIVATE_ROOM = "private_room_shared_bathroom"
 
@@ -51,7 +49,7 @@ def test_unrecognized_title_origin_is_rejected(model):
 
 
 def test_new_listings_round_trip_through_shared_state():
-    """完整傳遞十筆新版房源，避免單筆通過但 Shared State 拒絕欄位。"""
+    """完整傳遞十筆新版房源，確認單筆模型與共用狀態皆接受相同欄位。"""
     samples = read_json("listings/processed/sample_listings_202609.json")
     state = read_json("evaluation/shared_state_example.json")
     state["listings"] = samples
