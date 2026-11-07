@@ -26,3 +26,6 @@ data/listings/rental_data.csv
 # 標準化 JSON 樣本仍會納入版本控制。
 data/listings/raw/
 data/listings/processed/*.csv
+# Service account keys
+*.json.key
+vertex*.json
