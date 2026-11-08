@@ -6,4 +6,4 @@
 
 **注意**：合成案例只是格式和開發樣本，不是真實租屋資料，也不代表已完成正確性評估。`None` 為未知、`0` 為已知零。跨 Agent 靠 listing_id、execution_id、requirement_version 串接。修改契約須 PR 檢查影響。
 
-2026-11-07 房源契約擴充：雅房使用 `private_room_shared_bathroom`、約略定位使用 `approximate`；三種房源模型同步支援可選的 `source_id` 與 `title_origin`，舊資料省略時預設為 `None`、`unknown`。詳細對照、遷移及各 Agent 的配合事項見 [房源資料契約補充](../docs/schemas.md)。
+2026-11-07 房源契約擴充：雅房使用 `private_room_shared_bathroom`、約略定位使用 `approximate`；三種房源模型同步支援可選的 `source_id` 與 `title_origin`，舊資料省略時預設為 `None`、`unknown`。

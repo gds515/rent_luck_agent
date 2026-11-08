@@ -1,0 +1,108 @@
+{
+  "manifest_version": 1,
+  "datasets": {
+    "sample_202609": {
+      "data_version": "2026-09-sample-v1",
+      "input_format": "json",
+      "input_file": "data/listings/processed/sample_listings_202609.json",
+      "input_sha256": "ed65a5ef4a1d6219fd371f3b30342ea81c7fa6658f5170bb66d9f784529a19b7",
+      "sources_file": "data/listings/source_metadata.json",
+      "sources_sha256": "287b4646ce6f976b46bac13650c00d2dad157d6490849e416430e78601875d27",
+      "expected_count": 10,
+      "expected_content_sha256": "bc2319bd9c02961e621fc4067f453c90e92d539c5241d7885498fbff03144b7b",
+      "discovery_checks": [
+        {
+          "name": "independent_studio_under_15000",
+          "requirement": {
+            "requirement_id": "BUILD-QUERY-001",
+            "raw_input": "文山區獨立套房，月租一萬五以下",
+            "rent_budget_max": 15000,
+            "room_type": "independent_studio"
+          },
+          "expected_count": 2,
+          "expected_ids": [
+            "OPEN-202609-21756608",
+            "OPEN-202609-22048281"
+          ]
+        },
+        {
+          "name": "no_match_under_1",
+          "requirement": {
+            "requirement_id": "BUILD-QUERY-002",
+            "raw_input": "月租一元以下",
+            "rent_budget_max": 1,
+            "room_type": "independent_studio"
+          },
+          "expected_count": 0,
+          "expected_ids": []
+        }
+      ]
+    },
+    "wenshan_202609": {
+      "data_version": "2026-09-wenshan-v1",
+      "input_format": "raw_csv",
+      "input_file": "data/listings/raw/2026-09/tw-rental-data/202609-deduplicated.csv",
+      "input_sha256": "c11deb644487fbeec37a1f939d6d69ab893a1745d972be3fa8252f395bd3bc9b",
+      "sources_file": "data/listings/source_metadata.json",
+      "sources_sha256": "287b4646ce6f976b46bac13650c00d2dad157d6490849e416430e78601875d27",
+      "expected_count": 1290,
+      "expected_content_sha256": "61273241d959cc49eb83505f1e905390c9425a0fc27f4f0fe615edba307174c0",
+      "discovery_checks": [
+        {
+          "name": "independent_studio_under_15000",
+          "requirement": {
+            "requirement_id": "BUILD-QUERY-001",
+            "raw_input": "文山區獨立套房，月租一萬五以下",
+            "rent_budget_max": 15000,
+            "room_type": "independent_studio"
+          },
+          "expected_count": 271
+        },
+        {
+          "name": "no_match_under_1",
+          "requirement": {
+            "requirement_id": "BUILD-QUERY-002",
+            "raw_input": "月租一元以下",
+            "rent_budget_max": 1,
+            "room_type": "independent_studio"
+          },
+          "expected_count": 0,
+          "expected_ids": []
+        }
+      ]
+    },
+    "wenshan_clean_202609": {
+      "data_version": "2026-09-wenshan-v1",
+      "input_format": "clean_csv",
+      "input_file": "data/listings/processed/clean_listings_202609.csv",
+      "input_sha256": "b6354841d9abc1ee6f1ad716cd4e08f502a96a14e06d63e066b556e6f954976c",
+      "sources_file": "data/listings/source_metadata.json",
+      "sources_sha256": "287b4646ce6f976b46bac13650c00d2dad157d6490849e416430e78601875d27",
+      "expected_count": 1290,
+      "expected_content_sha256": "61273241d959cc49eb83505f1e905390c9425a0fc27f4f0fe615edba307174c0",
+      "discovery_checks": [
+        {
+          "name": "independent_studio_under_15000",
+          "requirement": {
+            "requirement_id": "BUILD-QUERY-001",
+            "raw_input": "文山區獨立套房，月租一萬五以下",
+            "rent_budget_max": 15000,
+            "room_type": "independent_studio"
+          },
+          "expected_count": 271
+        },
+        {
+          "name": "no_match_under_1",
+          "requirement": {
+            "requirement_id": "BUILD-QUERY-002",
+            "raw_input": "月租一元以下",
+            "rent_budget_max": 1,
+            "room_type": "independent_studio"
+          },
+          "expected_count": 0,
+          "expected_ids": []
+        }
+      ]
+    }
+  }
+}
