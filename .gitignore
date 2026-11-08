@@ -45,3 +45,6 @@ data/listings/.*-build-*/
 *.sqlite3-wal
 *.sqlite3-shm
 *.sqlite3-journal
+# Service account keys
+*.json.key
+vertex*.json
