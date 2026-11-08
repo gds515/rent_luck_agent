@@ -1,8 +1,10 @@
 [
   {
     "listing_id": "OPEN-202609-21850658",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21850658",
     "title": "文山區整層住家｜歷史資料 21850658",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -14,7 +16,7 @@
       "address": null,
       "latitude": 24.9936158,
       "longitude": 121.5619652,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 25000,
     "management_fee": 167,
@@ -38,8 +40,10 @@
   },
   {
     "listing_id": "OPEN-202609-21966294",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21966294",
     "title": "文山區整層住家｜歷史資料 21966294",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -51,7 +55,7 @@
       "address": null,
       "latitude": 24.993633,
       "longitude": 121.540523,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 38000,
     "management_fee": 3900,
@@ -79,8 +83,10 @@
   },
   {
     "listing_id": "OPEN-202609-21756608",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21756608",
     "title": "文山區獨立套房｜歷史資料 21756608",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -92,7 +98,7 @@
       "address": null,
       "latitude": 24.990934,
       "longitude": 121.541874,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 10000,
     "management_fee": 0,
@@ -128,8 +134,10 @@
   },
   {
     "listing_id": "OPEN-202609-22048281",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "22048281",
     "title": "文山區獨立套房｜歷史資料 22048281",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -141,7 +149,7 @@
       "address": null,
       "latitude": 24.9942849,
       "longitude": 121.5384114,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 12499,
     "management_fee": null,
@@ -176,8 +184,10 @@
   },
   {
     "listing_id": "OPEN-202609-21768333",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21768333",
     "title": "文山區獨立套房｜歷史資料 21768333",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -189,7 +199,7 @@
       "address": null,
       "latitude": 24.9946954,
       "longitude": 121.5611883,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 16000,
     "management_fee": null,
@@ -213,8 +223,10 @@
   },
   {
     "listing_id": "OPEN-202609-21827452",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21827452",
     "title": "文山區分租套房｜歷史資料 21827452",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -226,7 +238,7 @@
       "address": null,
       "latitude": 25.0002286,
       "longitude": 121.5567187,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 8900,
     "management_fee": 0,
@@ -250,8 +262,10 @@
   },
   {
     "listing_id": "OPEN-202609-21993495",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21993495",
     "title": "文山區分租套房｜歷史資料 21993495",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -263,7 +277,7 @@
       "address": null,
       "latitude": 24.9949008,
       "longitude": 121.5416101,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 10500,
     "management_fee": null,
@@ -300,8 +314,10 @@
   },
   {
     "listing_id": "OPEN-202609-21900313",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21900313",
     "title": "文山區分租套房｜歷史資料 21900313",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -313,7 +329,7 @@
       "address": null,
       "latitude": 24.9986142,
       "longitude": 121.5536852,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 13000,
     "management_fee": 0,
@@ -336,8 +352,10 @@
   },
   {
     "listing_id": "OPEN-202609-21930308",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21930308",
     "title": "文山區雅房｜歷史資料 21930308",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -349,13 +367,13 @@
       "address": null,
       "latitude": 24.9992359,
       "longitude": 121.555886,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 6600,
     "management_fee": 0,
     "deposit": null,
     "size_ping": 4.0,
-    "room_type": "other",
+    "room_type": "private_room_shared_bathroom",
     "pet_policy": "unknown",
     "equipment": [
       "bed",
@@ -386,8 +404,10 @@
   },
   {
     "listing_id": "OPEN-202609-21995766",
+    "source_id": "SRC-OPEN-202609-DEDUP",
     "source_record_id": "21995766",
     "title": "文山區雅房｜歷史資料 21995766",
+    "title_origin": "generated",
     "source_type": "open_dataset",
     "source_name": "開放台灣民間租屋資料",
     "source_url": null,
@@ -399,13 +419,13 @@
       "address": null,
       "latitude": 24.985748,
       "longitude": 121.581707,
-      "location_precision": "unknown"
+      "location_precision": "approximate"
     },
     "rent": 9000,
     "management_fee": null,
     "deposit": 18000,
     "size_ping": 7.0,
-    "room_type": "other",
+    "room_type": "private_room_shared_bathroom",
     "pet_policy": "unknown",
     "equipment": [
       "bed",

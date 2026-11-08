@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any
 from pydantic import Field
 from .base import (
-    StrictModel, AvailabilityStatus, LocationPrecision, PetPolicy, PetRequirement, RoomType, SourceType, TransportMode,
+    StrictModel, AvailabilityStatus, LocationPrecision, PetPolicy, PetRequirement, RoomType, SourceType, TitleOrigin, TransportMode,
 )
 
 class Requirementgroundtruthrecordexpected(StrictModel):
@@ -70,8 +70,10 @@ class Sharedstateexampleconfigrequirement(StrictModel):
 
 class Sharedstateexampleconfiglistingsitem(StrictModel):
     listing_id: str
+    source_id: str | None = None
     source_record_id: str | None
     title: str
+    title_origin: TitleOrigin = "unknown"
     source_type: SourceType
     source_name: str
     source_url: str | None
