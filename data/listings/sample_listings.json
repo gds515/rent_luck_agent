@@ -32,7 +32,9 @@
       "location.address",
       "electricity_fee",
       "water_fee"
-    ]
+    ],
+    "source_id": "SRC001",
+    "title_origin": "generated"
   },
   {
     "listing_id": "L002",
@@ -55,7 +57,7 @@
     "management_fee": 0,
     "deposit": 24000,
     "size_ping": 6.0,
-    "room_type": "shared_suite",
+    "room_type": "private_room_shared_bathroom",
     "pet_policy": "not_allowed",
     "equipment": [],
     "electricity_fee": 800,
@@ -63,6 +65,8 @@
     "raw_text": "雅房12000，管理費0，禁止寵物。",
     "missing_fields": [
       "location.address"
-    ]
+    ],
+    "source_id": "SRC001",
+    "title_origin": "generated"
   }
 ]
