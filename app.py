@@ -26,7 +26,11 @@ st.caption("E6 Comparison Agent & UI Lead | 即時多屬性決策分析 (MCDA)")
 # 側邊欄控制項
 st.sidebar.header("🔍 篩選與偏好設定")
 data_source = st.sidebar.radio("資料來源", ["SQLite 真實資料庫 (1290 筆)", "第一週 10 筆標準樣本 (Mock)"])
-budget_max = float(st.sidebar.slider("最高預算上限 (NTD)", min_value=5000, max_value=40000, value=20000, step=1000))
+budget_max = float(st.sidebar.slider("最高預算上限 (NTD)", min_value=5000, max_value=100000, value=30000, step=1000))
+
+# 通勤設定（模擬 E4 Agent 注入）
+enable_commute = st.sidebar.checkbox("模擬 E4 通勤模組計算結果", value=True)
+commute_mins = st.sidebar.slider("預估目標通勤時間 (分鐘)", 5, 60, 20) if enable_commute else None
 
 st.sidebar.subheader("⚖️ MCDA 權重配置")
 w_cost = st.sidebar.slider("費用權重", 0.0, 1.0, 0.35, 0.05)
