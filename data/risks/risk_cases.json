@@ -63,7 +63,7 @@
       "water_fee": 150,
       "pet_policy": "not_allowed",
       "size_ping": 4,
-      "room_type": "shared_suite",
+      "room_type": "private_room_shared_bathroom",
       "address": "台北市文山區指南路三段"
     }
   },
@@ -114,7 +114,7 @@
       "water_fee": 100,
       "pet_policy": "not_allowed",
       "size_ping": 4.5,
-      "room_type": "shared_suite",
+      "room_type": "private_room_shared_bathroom",
       "address": "台北市文山區萬芳路"
     }
   },
@@ -301,7 +301,7 @@
       "water_fee": 100,
       "pet_policy": "negotiable",
       "size_ping": null,
-      "room_type": "shared_suite",
+      "room_type": "private_room_shared_bathroom",
       "address": "台北市文山區萬芳路"
     }
   },
@@ -352,7 +352,7 @@
       "water_fee": 100,
       "pet_policy": "not_allowed",
       "size_ping": 4.5,
-      "room_type": "shared_suite",
+      "room_type": "private_room_shared_bathroom",
       "address": "台北市文山區萬壽路"
     }
   },
@@ -371,6 +371,57 @@
       "size_ping": 5,
       "room_type": "independent_studio",
       "address": "台北市文山區興隆路二段"
+    }
+  },
+  {
+    "case_id": "R023",
+    "listing_id": "OPEN-202609-21930308",
+    "title": "文山區雅房｜歷史資料 21930308",
+    "raw_text": null,
+    "fields": {
+      "rent": 6600,
+      "management_fee": 0,
+      "deposit": null,
+      "electricity_fee": null,
+      "water_fee": null,
+      "pet_policy": "unknown",
+      "size_ping": 4.0,
+      "room_type": "private_room_shared_bathroom",
+      "address": null
+    }
+  },
+  {
+    "case_id": "R024",
+    "listing_id": "OPEN-202609-21850658",
+    "title": "文山區整層住家｜歷史資料 21850658",
+    "raw_text": null,
+    "fields": {
+      "rent": 25000,
+      "management_fee": 167,
+      "deposit": 50000,
+      "electricity_fee": null,
+      "water_fee": null,
+      "pet_policy": "unknown",
+      "size_ping": 24.7,
+      "room_type": "entire_home",
+      "address": null
+    }
+  },
+  {
+    "case_id": "R025",
+    "listing_id": "OPEN-202609-22048281",
+    "title": "文山區獨立套房｜歷史資料 22048281",
+    "raw_text": null,
+    "fields": {
+      "rent": 12499,
+      "management_fee": null,
+      "deposit": 24998,
+      "electricity_fee": null,
+      "water_fee": null,
+      "pet_policy": "allowed",
+      "size_ping": 5.0,
+      "room_type": "independent_studio",
+      "address": null
     }
   }
 ]

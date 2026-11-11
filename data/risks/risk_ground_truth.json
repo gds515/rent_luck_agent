@@ -256,5 +256,53 @@
       "電費如何計價？每度多少元？",
       "公共電費如何分攤？每月大約多少？"
     ]
+  },
+  {
+    "case_id": "R023",
+    "expected_types": [
+      "missing_information"
+    ],
+    "expected_fields": [
+      "electricity_fee",
+      "water_fee",
+      "pet_policy",
+      "deposit"
+    ],
+    "verification_questions": [
+      "電費如何計價？每度多少元？",
+      "水費如何計算？",
+      "是否可以飼養寵物？",
+      "押金是幾個月租金？"
+    ]
+  },
+  {
+    "case_id": "R024",
+    "expected_types": [
+      "missing_information"
+    ],
+    "expected_fields": [
+      "electricity_fee",
+      "water_fee",
+      "pet_policy"
+    ],
+    "verification_questions": [
+      "電費如何計價？每度多少元？",
+      "水費如何計算？",
+      "是否可以飼養寵物？"
+    ]
+  },
+  {
+    "case_id": "R025",
+    "expected_types": [
+      "missing_information"
+    ],
+    "expected_fields": [
+      "electricity_fee",
+      "water_fee"
+    ],
+    "verification_questions": [
+      "電費如何計價？每度多少元？",
+      "水費如何計算？"
+    ]
   }
 ]
