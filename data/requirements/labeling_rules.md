@@ -73,11 +73,12 @@
 | 使用者說法 | `room_type` |
 | --- | --- |
 | 套房、獨立套房 | `independent_studio` |
-| 雅房 | `shared_suite` |
+| 分租套房 | `shared_suite` |
+| 雅房（獨立臥室、共用衛浴） | `private_room_shared_bathroom` |
 | 整層、整層住家 | `entire_home` |
 | 好幾種都可以（Q036「套房雅房都可以」） | `null` |
 
-房型用詞之後可能配合 E3 的真實資料調整。
+房型與 E3 公開房源使用相同允許值；2026-11-07 起雅房不再與分租套房共用分類。
 
 ## 8. 追問
 

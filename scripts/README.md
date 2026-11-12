@@ -1,26 +1,26 @@
-# scripts/｜資料處理腳本（E3）
+# scripts/｜E3 資料處理與 SQLite
 
-把公開租屋資料變成 SQLite 資料庫的步驟。照順序執行：
+組員放置 CSV、重建本機資料庫、驗證結果、查閱報告，以及資料來源與欄位說明，統一見 [組員重建 SQLite 操作指南](../docs/e3_sqlite_runbook.md)。
 
-| 順序 | 檔案 | 做什麼 |
-| --- | --- | --- |
-| 1 | `init_db.py` | 建立 SQLite 資料庫和資料表（例如 `listings`） |
-| 2 | `clean_listings.py` | 用 pandas 讀原始 CSV，篩選文山區、檢查缺失值、去重、統一欄位名稱 |
-| 3 | `import_listings.py` | 清理後的資料經 Pydantic 驗證後匯入 SQLite |
-
-## 執行方式
-
-在專案最外層執行（不要 `cd` 進 scripts）：
+完整清理後 CSV 備齊後，在專案根目錄執行：
 
 ```bash
-uv run python -m scripts.init_db
-uv run python -m scripts.clean_listings
-uv run python -m scripts.import_listings
+uv run --frozen python -m scripts.build_listings_db \
+  --dataset wenshan_clean_202609 --db data/listings/listings.db
 ```
 
-## 規則
+## 模組索引
 
-- **可重現**：任何組員 clone 專案後，照上面三行就能建出一樣的資料庫。
-- 原始 CSV（`data/listings/rental_data.csv`）太大不上傳，已在 `.gitignore`。下載位置、資料日期、授權寫在 `docs/data_sources.md`。
-- 欄位缺值保留 `null`，不要猜。
-- 資料來源見 [專案總規劃 6.1](../docs/planning/租事大吉_00_專案總規劃.md)。
+| 檔案 | 用途 |
+| --- | --- |
+| `build_listings_db.py` | 單一入口：版本核對、匯入、驗證、替換與報告 |
+| `init_db.py` | 建立 SQLite 資料庫與資料表 |
+| `clean_listings.py` | 原始 CSV 篩選、轉換、去重並輸出標準 CSV |
+| `import_listings.py` | 標準 CSV 或 JSON 經驗證後，以交易 UPSERT 匯入 |
+| `verify_listings.py` | 唯讀檢查資料庫、來源、筆數、搜尋欄位及內容檢查碼 |
+| `listing_fingerprints.py` | 輸入檔與標準資料內容的 SHA-256 |
+| `inspect_listings.py` | 第一週原始欄位盤點與文山區資料另存 |
+| `prepare_listing_samples.py` | 挑選十筆起始樣本 |
+| `convert_listing_samples.py` | 原始列轉換共用邏輯與十筆 JSON 樣本產生入口 |
+
+入口預設不帶 `--dataset` 時仍使用十筆開發樣本；團隊統一完整資料請使用上述指令。

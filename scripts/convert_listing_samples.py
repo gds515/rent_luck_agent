@@ -16,14 +16,16 @@ OUTPUT_FILE = PROCESSED_FOLDER / "sample_listings_202609.json"
 
 # 這是資料涵蓋月份，不是今天的下載或處理日期。
 SOURCE_PERIOD = "2026-09"
+# 連結 source_metadata.json，與單筆刊登編號分開。
+SOURCE_ID = "SRC-OPEN-202609-DEDUP"
 
 # 原始房型代碼 → 中文展示名稱、專案房型。
-# 雅房暫列 other，避免直接與分租套房混為同一類。
+# 雅房與分租套房分開，供需求解析與房源比較使用。
 ROOM_TYPES = {
     "0": ("整層住家", "entire_home"),
     "1": ("獨立套房", "independent_studio"),
     "2": ("分租套房", "shared_suite"),
-    "3": ("雅房", "other"),
+    "3": ("雅房", "private_room_shared_bathroom"),
 }
 
 # 原始設備名稱 → 專案使用的英文名稱。
@@ -68,14 +70,14 @@ def parse_number(value, *, integer=False):
 
 def convert_row(row):
     """把一筆原始 CSV 資料轉成專案的標準房源格式。"""
-    source_id = row["最大物件編號"].strip()
+    source_record_id = row["最大物件編號"].strip()
 
-    if source_id in {"", "-"}:
+    if source_record_id in {"", "-"}:
         raise ValueError("缺少來源物件編號")
 
     # 再次確認這筆確實屬於臺北市文山區。
     if row["縣市"].strip() != "17" or row["鄉鎮市區"].strip() != "1709":
-        raise ValueError(f"{source_id} 不屬於臺北市文山區")
+        raise ValueError(f"{source_record_id} 不屬於臺北市文山區")
 
     room_name, room_type = ROOM_TYPES[row["物件類型"].strip()]
 
@@ -84,9 +86,16 @@ def convert_row(row):
     longitude = parse_number(row.get("常見約略地點_y", "-"))
 
     if latitude is not None and not -90 <= latitude <= 90:
-        raise ValueError(f"{source_id} 緯度超出範圍")
+        raise ValueError(f"{source_record_id} 緯度超出範圍")
     if longitude is not None and not -180 <= longitude <= 180:
-        raise ValueError(f"{source_id} 經度超出範圍")
+        raise ValueError(f"{source_record_id} 經度超出範圍")
+
+    # 兩個座標都有有效值才表示約略定位，否則以已確認的行政區表示。
+    location_precision = (
+        "approximate"
+        if latitude is not None and longitude is not None
+        else "district"
+    )
 
     # 只收錄原始資料明確記為 T 的設備。
     # 沒列入清單不代表已確認沒有該設備。
@@ -105,11 +114,13 @@ def convert_row(row):
 
     listing = {
         # 月份＋來源編號構成固定 ID，重跑不會重新編號。
-        "listing_id": f"OPEN-202609-{source_id}",
-        "source_record_id": source_id,
+        "listing_id": f"OPEN-202609-{source_record_id}",
+        "source_id": SOURCE_ID,
+        "source_record_id": source_record_id,
 
         # 這是系統產生的展示名稱，不是房東原始標題。
-        "title": f"文山區{room_name}｜歷史資料 {source_id}",
+        "title": f"文山區{room_name}｜歷史資料 {source_record_id}",
+        "title_origin": "generated",
         "source_type": "open_dataset",
         "source_name": "開放台灣民間租屋資料",
         "source_url": None,
@@ -124,8 +135,7 @@ def convert_row(row):
             "address": None,
             "latitude": latitude,
             "longitude": longitude,
-            # 現有 Schema 沒有 approximate，因此不標成精確定位。
-            "location_precision": "unknown",
+            "location_precision": location_precision,
         },
 
         "rent": parse_number(row["月租金"], integer=True),

@@ -1,0 +1,62 @@
+# 組員重建 SQLite 資料庫
+
+以下操作都在專案根目錄執行。
+
+## 1. 檔案放哪裡
+
+取得同一版專案，將完整清理後的 CSV 放在：
+
+```text
+data/listings/processed/clean_listings_202609.csv
+```
+
+專案內還需要有這兩份檔案：
+
+```text
+config/listing_datasets.json
+data/listings/source_metadata.json
+```
+
+## 2. 執行哪些指令
+
+先關閉正在使用這份資料庫的程式，再執行：
+
+```bash
+uv sync --locked
+
+uv run --frozen python -m scripts.build_listings_db \
+  --dataset wenshan_clean_202609 \
+  --db data/listings/listings.db
+```
+
+成功後，資料存放在：
+
+```text
+data/listings/listings.db
+```
+
+此指令會重建並替換這個路徑的資料庫。
+
+## 3. 看到什麼代表成功
+
+建庫輸出包含以下內容，代表成功：
+
+```json
+{
+  "status": "passed",
+  "dataset": "wenshan_clean_202609",
+  "database_replaced": true,
+  "errors": []
+}
+```
+
+輸出的 `report_path` 是本次驗證報告的位置。
+
+再執行一次唯讀驗證：
+
+```bash
+uv run --frozen python -m scripts.verify_listings \
+  --db data/listings/listings.db --expected-count 1290
+```
+
+看到 `status` 為 `passed`、`listing_count` 為 `1290`，且 `checks` 全部為 `true`，即完成。

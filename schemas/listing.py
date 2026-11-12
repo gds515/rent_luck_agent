@@ -1,8 +1,8 @@
-"""Typed data contracts; centralized, do not redefine fields in agents."""
+"""集中定義房源與來源資料模型，各 Agent 統一沿用此處的欄位規格。"""
 from __future__ import annotations
 from typing import Any, Literal
 from pydantic import Field, model_validator
-from .base import StrictModel, AvailabilityStatus, PetPolicy, RoomType, SourceType
+from .base import StrictModel, AvailabilityStatus, PetPolicy, RoomType, SourceType, TitleOrigin
 from .nested import *
 
 class MarketReferenceRecord(StrictModel):
@@ -18,15 +18,18 @@ class MarketReferenceRecord(StrictModel):
 
 class SampleListingsRecord(StrictModel):
     listing_id: str
+    # 來源資料集的識別碼；舊樣本未提供時仍可驗證。
+    source_id: str | None = None
     source_record_id: str | None
     title: str
+    title_origin: TitleOrigin = "unknown"
     source_type: SourceType
     source_name: str
     source_url: str | None
     source_date: str
     availability_status: AvailabilityStatus
     location: Samplelistingsrecordlocation
-    rent: int | None = Field(ge=0) # None允許未知、ge=0若有金額須大於等於0
+    rent: int | None = Field(ge=0) # None 表示未知；已知金額須大於等於 0。
     management_fee: int | None = Field(ge=0)
     deposit: int | None = Field(ge=0)
     size_ping: float | None = Field(ge=0)
@@ -51,8 +54,10 @@ class SourceMetadataRecord(StrictModel):
 
 class Listing(StrictModel):
     listing_id: str
+    source_id: str | None = None
     source_record_id: str | None = None
     title: str
+    title_origin: TitleOrigin = "unknown"
     source_type: SourceType
     source_name: str
     source_url: str | None = None

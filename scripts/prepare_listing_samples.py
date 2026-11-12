@@ -1,5 +1,5 @@
 """
-本檔案主要用於
+依房型與租金排序，從文山區資料挑選十筆候選房源。
 """
 from pathlib import Path
 import pandas as pd
@@ -7,7 +7,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-# 讀取在inspect_list.py中已經篩選、另存的文山區資料。
+# 讀取 inspect_listings.py 已篩選並另存的文山區資料。
 INPUT_FILE = (
     PROJECT_ROOT
     / "data"
