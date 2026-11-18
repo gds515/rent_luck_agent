@@ -52,6 +52,12 @@ GROUND_TRUTH = {g["case_id"]: g for g in _load("risk_ground_truth.json")}
 RULES = load_rules()
 
 
+@pytest.fixture(autouse=True)
+def no_real_gemini(monkeypatch):
+    """確保測試不會呼叫真正的 Gemini（risk_node 預設會使用 Gemini）。"""
+    monkeypatch.setenv("RISK_AGENT_USE_LLM", "0")
+
+
 def _listing(raw_text, **fields):
     """測試用：建立一筆欄位完整、沒有風險的房源，再用 fields 覆蓋要測的欄位。"""
     base = {
