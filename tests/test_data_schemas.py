@@ -64,7 +64,7 @@ def test_fixtures_match_agent_models():
 @pytest.mark.parametrize("field, bad_value", [
     ("expected_status", "ok"),
     ("mode", "bus"),
-    ("origin_precision", "approximate"),
+    ("origin_precision", "invalid_precision"),
 ])
 def test_commute_case_rejects_unknown_values(field, bad_value):
     """

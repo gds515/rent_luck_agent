@@ -21,3 +21,30 @@ wheels/
 
 # 原始公開資料 CSV 太大，不上傳（見 docs/guides/03_資料與測試案例.md）
 data/listings/rental_data.csv
+
+# E3：原始下載資料與中間產物留在本機。
+# 標準化 JSON 樣本與指定發布的完整 CSV 納入版本控制。
+data/listings/raw/
+data/listings/processed/*.csv
+!data/listings/processed/clean_listings_202609.csv
+
+vertex.json
+
+# E3 可重現建庫：本機報告、暫存目錄與建置鎖。
+logs/
+*.db.build.lock
+*.sqlite.build.lock
+*.sqlite3.build.lock
+data/listings/.*-build-*/
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+# Service account keys
+*.json.key
+vertex*.json

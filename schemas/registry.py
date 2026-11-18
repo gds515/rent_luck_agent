@@ -11,6 +11,8 @@ FIXTURE_MODELS = {
     'requirements/requirement_ground_truth.json': RequirementGroundTruthRecord,
     'listings/market_reference.json': MarketReferenceRecord,
     'listings/sample_listings.json': SampleListingsRecord,
+    # E3 的 2026-09 真實房源樣本，沿用既有格式驗證。
+    'listings/processed/sample_listings_202609.json': SampleListingsRecord,
     'listings/source_metadata.json': SourceMetadataRecord,
     'costs/cost_cases.json': CostCasesRecord,
     'costs/cost_ground_truth.json': CostGroundTruthRecord,

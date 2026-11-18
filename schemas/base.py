@@ -12,12 +12,20 @@ WorkflowStatus = Literal["running", "completed", "partial", "needs_input", "fail
 
 PetRequirement = Literal["cats_allowed", "pets_allowed", "none", "unknown"]
 TransportMode = Literal["transit", "walk", "drive", "bicycle"]
-RoomType = Literal["independent_studio", "shared_suite", "entire_home", "other", "unknown"]
+RoomType = Literal[
+    "independent_studio",
+    "shared_suite",
+    "private_room_shared_bathroom",  # 雅房：獨立臥室、共用衛浴。
+    "entire_home",
+    "other",
+    "unknown",
+]
 
 SourceType = Literal["open_dataset", "synthetic"]
+TitleOrigin = Literal["original", "generated", "unknown"]
 AvailabilityStatus = Literal["unknown", "confirmed_available", "confirmed_unavailable"]
 PetPolicy = Literal["allowed", "not_allowed", "negotiable", "unknown"]
-LocationPrecision = Literal["exact", "street", "district", "unknown"]
+LocationPrecision = Literal["exact", "approximate", "street", "district", "unknown"]
 
 CommuteStatus = Literal["completed", "failed", "not_queried", "no_route", "insufficient_address"]
 
