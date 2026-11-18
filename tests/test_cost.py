@@ -37,15 +37,20 @@ ROUTE = {"routes": [{"duration": "754s", "distanceMeters": 3200}]}
 
 @pytest.fixture
 def mock_routes(monkeypatch):
-    """以假的 Routes API 回應取代網路呼叫，並記錄呼叫次數。"""
+    """以假的 Routes API 回應取代網路呼叫，並記錄呼叫次數。
+
+    傳入 list 時依序回應，用來模擬「第一次失敗、重試成功」。
+    """
     calls = []
+    monkeypatch.setattr(routes_tool, "RETRY_DELAY", 0)
 
     def use(response):
         def fake_post(url, body, headers, timeout):
             calls.append(body)
-            if isinstance(response, Exception):
-                raise response
-            return response
+            current = response.pop(0) if isinstance(response, list) else response
+            if isinstance(current, Exception):
+                raise current
+            return current
         monkeypatch.setattr(routes_tool, "_post", fake_post)
         return calls
     return use
@@ -136,6 +141,36 @@ def test_failure_message_says_whether_retry_helps(mock_routes, error, hint):
     )
     assert result.status == "failed"
     assert errors[0].startswith("L1 ") and hint in errors[0]
+
+
+HTTP_503 = urllib.error.HTTPError(routes_tool.ROUTES_URL, 503, "Unavailable", None, None)
+HTTP_403 = urllib.error.HTTPError(routes_tool.ROUTES_URL, 403, "Forbidden", None, None)
+
+
+@pytest.mark.parametrize("first_error", [HTTP_503, urllib.error.URLError("timeout"), TimeoutError()])
+def test_transient_error_retries_once_and_succeeds(mock_routes, first_error):
+    calls = mock_routes([first_error, ROUTE])
+    errors = []
+    result = routes_tool.query_commute(
+        "L1", address="臺北市文山區指南路二段64號", precision="exact", api_key="test-key", errors=errors,
+    )
+    assert result.status == "completed" and len(calls) == 2 and errors == []
+
+
+def test_transient_error_gives_up_after_one_retry(mock_routes):
+    calls = mock_routes([HTTP_503, HTTP_503, ROUTE])
+    result = routes_tool.query_commute(
+        "L1", address="臺北市文山區指南路二段64號", precision="exact", api_key="test-key",
+    )
+    assert result.status == "failed" and len(calls) == 2
+
+
+def test_client_error_is_not_retried(mock_routes):
+    calls = mock_routes([HTTP_403, ROUTE])
+    result = routes_tool.query_commute(
+        "L1", address="臺北市文山區指南路二段64號", precision="exact", api_key="test-key",
+    )
+    assert result.status == "failed" and len(calls) == 1
 
 
 @pytest.mark.parametrize("now, expected", [

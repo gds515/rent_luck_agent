@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import math
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -22,6 +23,7 @@ TRAVEL_MODES = {"transit": "TRANSIT", "walk": "WALK", "drive": "DRIVE", "bicycle
 # 可查詢的定位精度 → 結果是否為近似值；district／unknown 不足以查詢。
 QUERYABLE_PRECISION = {"exact": False, "approximate": True, "street": True}
 TAIPEI = timezone(timedelta(hours=8))
+RETRY_DELAY = 1.0  # 暫時性錯誤重試前等待的秒數
 
 
 def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
@@ -30,6 +32,19 @@ def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
+
+
+def _post_with_retry(url: str, body: dict, headers: dict, timeout: float) -> dict:
+    """5xx、連線失敗或逾時重試一次；4xx 為金鑰或請求錯誤，重試無效，直接拋出。"""
+    try:
+        return _post(url, body, headers, timeout)
+    except urllib.error.HTTPError as error:
+        if error.code < 500:
+            raise
+    except (urllib.error.URLError, TimeoutError):
+        pass
+    time.sleep(RETRY_DELAY)
+    return _post(url, body, headers, timeout)
 
 
 def next_weekday_morning(now: datetime | None = None) -> datetime:
@@ -112,13 +127,13 @@ def query_commute(
         "X-Goog-FieldMask": "routes.duration,routes.distanceMeters",
     }
     try:
-        data = _post(ROUTES_URL, body, headers, timeout)
+        data = _post_with_retry(ROUTES_URL, body, headers, timeout)
     except urllib.error.HTTPError as error:
         if error.code < 500:
             return fail(f"HTTP {error.code}，請檢查 GOOGLE_MAPS_API_KEY 及 Routes API 是否啟用（重試無效）")
-        return fail(f"HTTP {error.code}，Google 端暫時性錯誤，可稍後重試")
+        return fail(f"HTTP {error.code}，Google 端暫時性錯誤，已自動重試一次，可稍後重試")
     except (urllib.error.URLError, TimeoutError) as error:
-        return fail(f"連線失敗或逾時（{error}），可稍後重試")
+        return fail(f"連線失敗或逾時（{error}），已自動重試一次，可稍後重試")
     except ValueError:
         return fail("回應不是有效的 JSON")
 
