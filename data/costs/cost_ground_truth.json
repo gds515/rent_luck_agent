@@ -79,5 +79,51 @@
     "unknown_cost_items": [
       "water_fee"
     ]
+  },
+  {
+    "case_id": "C011",
+    "known_monthly_cost": 8000,
+    "move_in_funds_known": 24000,
+    "unknown_cost_items": []
+  },
+  {
+    "case_id": "C012",
+    "known_monthly_cost": 12380,
+    "move_in_funds_known": 12380,
+    "unknown_cost_items": [
+      "electricity_fee",
+      "water_fee"
+    ]
+  },
+  {
+    "case_id": "C013",
+    "known_monthly_cost": 26800,
+    "move_in_funds_known": 70800,
+    "unknown_cost_items": [
+      "transportation_cost"
+    ]
+  },
+  {
+    "case_id": "C014",
+    "known_monthly_cost": 6900,
+    "move_in_funds_known": 19900,
+    "unknown_cost_items": [
+      "electricity_fee"
+    ]
+  },
+  {
+    "case_id": "C015",
+    "known_monthly_cost": 42880,
+    "move_in_funds_known": 147880,
+    "unknown_cost_items": []
+  },
+  {
+    "case_id": "C016",
+    "known_monthly_cost": 13450,
+    "move_in_funds_known": 39050,
+    "unknown_cost_items": [
+      "water_fee",
+      "transportation_cost"
+    ]
   }
 ]

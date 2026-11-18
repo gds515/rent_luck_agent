@@ -24,7 +24,7 @@
   {
     "case_id": "T003",
     "listing_id": "L003",
-    "origin": "臺北市文山區指南路二段64號",
+    "origin": "臺北市文山區木柵路三段220號",
     "origin_precision": "exact",
     "destination": "國立政治大學",
     "mode": "walk",
@@ -68,7 +68,7 @@
   {
     "case_id": "T007",
     "listing_id": "L007",
-    "origin": "臺北市文山區萬美街一段20號",
+    "origin": "臺北市文山區興隆路三段111號",
     "origin_precision": "exact",
     "destination": "國立政治大學",
     "mode": "bicycle",
@@ -101,12 +101,56 @@
   {
     "case_id": "T010",
     "listing_id": "L010",
-    "origin": "臺北市文山區羅斯福路五段200號",
+    "origin": "臺北市文山區木柵路一段17巷1號",
     "origin_precision": "exact",
     "destination": "國立政治大學",
     "mode": "transit",
     "departure_time": "2026-10-26T08:00:00+08:00",
     "expected_status": "completed",
     "expected_is_approximate": false
+  },
+  {
+    "case_id": "T011",
+    "listing_id": "L011",
+    "origin": "臺北市文山區新光路二段32號",
+    "origin_precision": "exact",
+    "destination": "國立政治大學",
+    "mode": "walk",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "completed",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T012",
+    "listing_id": "L012",
+    "origin": "臺北市文山區萬壽路115號",
+    "origin_precision": "exact",
+    "destination": "國立政治大學",
+    "mode": "transit",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "completed",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T013",
+    "listing_id": "L013",
+    "origin": "臺北市文山區興隆路三段111號",
+    "origin_precision": "exact",
+    "destination": "國立政治大學",
+    "mode": "drive",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "completed",
+    "expected_is_approximate": false
+  },
+  {
+    "case_id": "T014",
+    "listing_id": "L014",
+    "origin": "臺北市文山區景美街",
+    "origin_precision": "street",
+    "destination": "國立政治大學",
+    "mode": "transit",
+    "departure_time": "2026-10-26T08:00:00+08:00",
+    "expected_status": "completed",
+    "expected_is_approximate": true
   }
 ]
