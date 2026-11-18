@@ -10,6 +10,7 @@ E4 - Cost & Commute Agent Tests
 
 Routes API 一律使用 Mock，測試不會發出真實 API 請求。
 """
+from datetime import datetime, timedelta
 import json
 from pathlib import Path
 import urllib.error
@@ -112,6 +113,56 @@ def test_missing_api_key_is_not_queried(mock_routes, monkeypatch):
     assert calls == []
 
 
+def test_missing_duration_is_failed_not_zero(mock_routes):
+    mock_routes({"routes": [{"distanceMeters": 3200}]})
+    errors = []
+    result = routes_tool.query_commute(
+        "L1", address="臺北市文山區指南路二段64號", precision="exact", api_key="test-key", errors=errors,
+    )
+    assert result.status == "failed" and result.duration_minutes is None
+    assert "缺少通勤時間" in errors[0]
+
+
+@pytest.mark.parametrize("error, hint", [
+    (urllib.error.HTTPError(routes_tool.ROUTES_URL, 403, "Forbidden", None, None), "重試無效"),
+    (urllib.error.HTTPError(routes_tool.ROUTES_URL, 503, "Unavailable", None, None), "可稍後重試"),
+    (urllib.error.URLError("timeout"), "可稍後重試"),
+])
+def test_failure_message_says_whether_retry_helps(mock_routes, error, hint):
+    mock_routes(error)
+    errors = []
+    result = routes_tool.query_commute(
+        "L1", address="臺北市文山區指南路二段64號", precision="exact", api_key="test-key", errors=errors,
+    )
+    assert result.status == "failed"
+    assert errors[0].startswith("L1 ") and hint in errors[0]
+
+
+@pytest.mark.parametrize("now, expected", [
+    ("2026-11-19T07:00:00+08:00", "2026-11-19T08:00:00+08:00"),  # 週四 8 點前 → 當天
+    ("2026-11-19T09:00:00+08:00", "2026-11-20T08:00:00+08:00"),  # 週四 8 點後 → 隔天
+    ("2026-11-20T09:00:00+08:00", "2026-11-23T08:00:00+08:00"),  # 週五 8 點後 → 下週一
+    ("2026-11-21T07:00:00+08:00", "2026-11-23T08:00:00+08:00"),  # 週六 → 下週一
+])
+def test_next_weekday_morning(now, expected):
+    result = routes_tool.next_weekday_morning(datetime.fromisoformat(now))
+    assert result.isoformat() == expected
+
+
+def test_transit_uses_fixed_morning_unless_future_time_given(mock_routes):
+    calls = mock_routes(ROUTE)
+    future = (datetime.now(routes_tool.TAIPEI) + timedelta(days=3)).isoformat()
+    for departure in (None, "2026-10-26T08:00:00+08:00", future):
+        routes_tool.query_commute(
+            "L1", address="臺北市文山區指南路二段64號", precision="exact",
+            departure_time=departure, api_key="test-key",
+        )
+    default = routes_tool.next_weekday_morning().isoformat()
+    assert [call["departureTime"] for call in calls] == [default, default, future]
+    routes_tool.query_commute("L1", address="臺北市", precision="street", mode="walk", api_key="test-key")
+    assert "departureTime" not in calls[-1]
+
+
 def test_agent_outputs_valid_results_and_skips_bad_listing(mock_routes):
     mock_routes(ROUTE)
     listings = load("listings/processed/sample_listings_202609.json")[:3]
@@ -124,8 +175,22 @@ def test_agent_outputs_valid_results_and_skips_bad_listing(mock_routes):
     assert any("BAD" in error for error in envelope.errors)
     for cost in envelope.result["cost_results"]:
         CostResult.model_validate(cost)
-    for commute in envelope.result["commute_results"]:
-        assert CommuteResult.model_validate(commute).status == "completed"
+    commutes = [CommuteResult.model_validate(c) for c in envelope.result["commute_results"]]
+    # 未指定交通方式：每間房源四種交通方式各一筆
+    assert len(commutes) == 3 * 4
+    assert {c.mode for c in commutes} == {"transit", "walk", "drive", "bicycle"}
+    assert all(c.status == "completed" for c in commutes)
+    assert not any(field.endswith(".commute") for field in envelope.missing_fields)
+
+
+def test_agent_queries_only_requested_mode(mock_routes):
+    calls = mock_routes(ROUTE)
+    listings = load("listings/processed/sample_listings_202609.json")[:2]
+    envelope = analyze_cost_commute(
+        listings, execution_id="RUN001", requirement_version=1, mode="walk", api_key="test-key",
+    )
+    assert [c["mode"] for c in envelope.result["commute_results"]] == ["walk", "walk"]
+    assert [call["travelMode"] for call in calls] == ["WALK", "WALK"]
 
 
 def test_node_updates_state(mock_routes, monkeypatch):
@@ -138,5 +203,6 @@ def test_node_updates_state(mock_routes, monkeypatch):
     })
     assert updates["current_agent"] == "cost_commute"
     assert all(isinstance(c, CostResult) for c in updates["cost_results"])
-    assert [c.status for c in updates["commute_results"]] == ["failed", "failed"]
-    assert updates["errors"][0] == "既有錯誤" and len(updates["errors"]) == 3
+    # 沒有需求資料時視為未指定交通方式：2 間 × 4 種
+    assert [c.status for c in updates["commute_results"]] == ["failed"] * 8
+    assert updates["errors"][0] == "既有錯誤" and len(updates["errors"]) == 1 + 8
