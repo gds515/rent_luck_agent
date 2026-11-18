@@ -10,6 +10,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": "transit",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [
         "cats_allowed"
       ],
@@ -31,6 +32,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -48,6 +50,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -65,6 +68,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -82,6 +86,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -99,6 +104,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -116,6 +122,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -133,6 +140,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -150,6 +158,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -167,6 +176,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -184,6 +194,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "cats_allowed"
       ],
@@ -203,6 +214,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [
         "cats_allowed"
@@ -222,6 +234,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "pets_allowed"
       ],
@@ -241,6 +254,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -258,6 +272,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -275,6 +290,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "washing_machine",
         "air_conditioner"
@@ -295,6 +311,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [
         "refrigerator",
@@ -315,6 +332,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "air_conditioner"
       ],
@@ -336,6 +354,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "cooking_allowed"
       ],
@@ -357,6 +376,7 @@
       "commute_is_hard_constraint": true,
       "transport_mode": "transit",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -374,6 +394,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": "walk",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -391,6 +412,7 @@
       "commute_is_hard_constraint": true,
       "transport_mode": "bicycle",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -408,6 +430,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": "transit",
       "destination": "台北車站",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -425,6 +448,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -441,15 +465,12 @@
       "commute_max_minutes": 25,
       "commute_is_hard_constraint": false,
       "transport_mode": null,
-      "destination": null,
+      "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
-      "missing_required_fields": [
-        "destination"
-      ],
-      "clarification_questions": [
-        "請問通勤的目的地是哪裡？"
-      ]
+      "missing_required_fields": [],
+      "clarification_questions": []
     }
   },
   {
@@ -463,6 +484,7 @@
       "commute_is_hard_constraint": true,
       "transport_mode": "drive",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -480,6 +502,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -497,6 +520,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -514,6 +538,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [
@@ -535,6 +560,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [
         "cats_allowed"
       ],
@@ -558,6 +584,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "washing_machine"
       ],
@@ -581,6 +608,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [
@@ -602,6 +630,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [
@@ -624,6 +653,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": "transit",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [
         "cats_allowed"
       ],
@@ -645,6 +675,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": "transit",
       "destination": "信義區",
+      "preferred_areas": [],
       "must_have": [
         "air_conditioner",
         "refrigerator"
@@ -667,6 +698,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -684,6 +716,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": "transit",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [
         "air_conditioner"
       ],
@@ -705,6 +738,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": "walk",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -722,6 +756,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "cats_allowed"
       ],
@@ -741,6 +776,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "washing_machine"
       ],
@@ -762,6 +798,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -779,6 +816,9 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [
+        "木柵站"
+      ],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -796,6 +836,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "cats_allowed"
       ],
@@ -815,6 +856,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "air_conditioner"
       ],
@@ -834,7 +876,10 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
-      "must_have": [],
+      "preferred_areas": [],
+      "must_have": [
+        "internet"
+      ],
       "nice_to_have": [],
       "missing_required_fields": [],
       "clarification_questions": []
@@ -849,8 +894,9 @@
       "pet_requirement": null,
       "commute_max_minutes": 15,
       "commute_is_hard_constraint": true,
-      "transport_mode": null,
+      "transport_mode": "scooter",
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
       "missing_required_fields": [],
@@ -868,6 +914,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [
         "cats_allowed"
       ],
@@ -887,6 +934,7 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "balcony"
       ],
@@ -905,15 +953,12 @@
       "commute_max_minutes": 60,
       "commute_is_hard_constraint": false,
       "transport_mode": "transit",
-      "destination": null,
+      "destination": "NCCU",
+      "preferred_areas": [],
       "must_have": [],
       "nice_to_have": [],
-      "missing_required_fields": [
-        "destination"
-      ],
-      "clarification_questions": [
-        "請問通勤的目的地是哪裡？"
-      ]
+      "missing_required_fields": [],
+      "clarification_questions": []
     }
   },
   {
@@ -927,12 +972,76 @@
       "commute_is_hard_constraint": false,
       "transport_mode": null,
       "destination": null,
+      "preferred_areas": [],
       "must_have": [
         "elevator"
       ],
       "nice_to_have": [
         "cooking_allowed"
       ],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q051",
+    "expected": {
+      "rent_budget_max": 20000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": "cats_allowed",
+      "commute_max_minutes": 20,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": "NCCU",
+      "preferred_areas": [],
+      "must_have": [
+        "cats_allowed"
+      ],
+      "nice_to_have": [
+        "washing_machine"
+      ],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q052",
+    "expected": {
+      "rent_budget_max": 16000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "preferred_areas": [
+        "木柵站",
+        "萬芳社區站",
+        "萬芳醫院站",
+        "景美站"
+      ],
+      "must_have": [],
+      "nice_to_have": [],
+      "missing_required_fields": [],
+      "clarification_questions": []
+    }
+  },
+  {
+    "case_id": "Q053",
+    "expected": {
+      "rent_budget_max": 15000,
+      "total_monthly_budget_max": null,
+      "room_type": null,
+      "pet_requirement": null,
+      "commute_max_minutes": null,
+      "commute_is_hard_constraint": false,
+      "transport_mode": null,
+      "destination": null,
+      "preferred_areas": [],
+      "must_have": [],
+      "nice_to_have": [],
       "missing_required_fields": [],
       "clarification_questions": []
     }

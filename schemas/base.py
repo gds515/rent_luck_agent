@@ -11,7 +11,7 @@ AgentStatus = Literal["completed", "partial", "needs_input", "failed"]
 WorkflowStatus = Literal["running", "completed", "partial", "needs_input", "failed"]
 
 PetRequirement = Literal["cats_allowed", "pets_allowed", "none", "unknown"]
-TransportMode = Literal["transit", "walk", "drive", "bicycle"]
+TransportMode = Literal["transit", "walk", "drive", "bicycle", "scooter"]
 RoomType = Literal[
     "independent_studio",
     "shared_suite",
