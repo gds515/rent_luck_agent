@@ -1,22 +1,427 @@
 [
   {
     "case_id": "R001",
-    "listing_id": "L001",
-    "title": "可養寵物的套房",
-    "raw_text": "本物件禁止飼養犬貓。",
+    "listing_id": "SYN-L101",
+    "title": "示範：政大旁採光套房",
+    "raw_text": "近政大套房，月租14000元，管理費800元，押金兩個月，禁止飼養寵物。",
     "fields": {
-      "pet_policy": "unknown",
-      "electricity_fee": null
+      "rent": 14000,
+      "management_fee": 800,
+      "deposit": 28000,
+      "electricity_fee": null,
+      "water_fee": null,
+      "pet_policy": "not_allowed",
+      "size_ping": 7,
+      "room_type": "independent_studio",
+      "address": "台北市文山區指南路二段"
     }
   },
   {
     "case_id": "R002",
-    "listing_id": "L002",
-    "title": "示範雅房",
-    "raw_text": "管理費0元，禁止寵物。",
+    "listing_id": "SYN-L102",
+    "title": "示範：萬興里獨立套房",
+    "raw_text": "月租13000元，電費每度5元，水費每月200元，寵物須議。",
     "fields": {
+      "rent": 13000,
+      "management_fee": 0,
+      "deposit": 26000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "negotiable",
+      "size_ping": 8,
+      "room_type": "independent_studio",
+      "address": "台北市文山區萬壽路"
+    }
+  },
+  {
+    "case_id": "R003",
+    "listing_id": "SYN-L103",
+    "title": "示範：可養寵物溫馨套房",
+    "raw_text": "房東住樓下，本物件禁止飼養犬貓。電費每度5元。",
+    "fields": {
+      "rent": 12000,
+      "management_fee": 500,
+      "deposit": 24000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "unknown",
+      "size_ping": 6.5,
+      "room_type": "independent_studio",
+      "address": "台北市文山區秀明路一段"
+    }
+  },
+  {
+    "case_id": "R004",
+    "listing_id": "SYN-L104",
+    "title": "示範：指南路雅房",
+    "raw_text": "月租9000元，租金已含管理費，押金一個月。",
+    "fields": {
+      "rent": 9000,
+      "management_fee": 1500,
+      "deposit": 9000,
+      "electricity_fee": 5,
+      "water_fee": 150,
       "pet_policy": "not_allowed",
-      "management_fee": 0
+      "size_ping": 4,
+      "room_type": "private_room_shared_bathroom",
+      "address": "台北市文山區指南路三段"
+    }
+  },
+  {
+    "case_id": "R005",
+    "listing_id": "SYN-L105",
+    "title": "示範：景觀頂樓套房",
+    "raw_text": "頂樓加蓋套房，視野佳，月租11000元，電費每度5元。",
+    "fields": {
+      "rent": 11000,
+      "management_fee": 0,
+      "deposit": 22000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed",
+      "size_ping": 7,
+      "room_type": "independent_studio",
+      "address": "台北市文山區木柵路三段"
+    }
+  },
+  {
+    "case_id": "R006",
+    "listing_id": "SYN-L106",
+    "title": "示範：平價小套房",
+    "raw_text": "月租8500元，室內無對外窗，有抽風機。水費每月150元。",
+    "fields": {
+      "rent": 8500,
+      "management_fee": 0,
+      "deposit": 17000,
+      "electricity_fee": 5,
+      "water_fee": 150,
+      "pet_policy": "not_allowed",
+      "size_ping": 5,
+      "room_type": "independent_studio",
+      "address": "台北市文山區興隆路四段"
+    }
+  },
+  {
+    "case_id": "R007",
+    "listing_id": "SYN-L107",
+    "title": "示範：三房分租雅房",
+    "raw_text": "本人為二房東，分租其中一間雅房，月租7000元，押金一個月。",
+    "fields": {
+      "rent": 7000,
+      "management_fee": 0,
+      "deposit": 7000,
+      "electricity_fee": 5,
+      "water_fee": 100,
+      "pet_policy": "not_allowed",
+      "size_ping": 4.5,
+      "room_type": "private_room_shared_bathroom",
+      "address": "台北市文山區萬芳路"
+    }
+  },
+  {
+    "case_id": "R008",
+    "listing_id": "SYN-L108",
+    "title": "示範：木柵路獨立套房",
+    "raw_text": "月租12000元，電費另計，水費包含在房租內。",
+    "fields": {
+      "rent": 12000,
+      "management_fee": 600,
+      "deposit": 24000,
+      "electricity_fee": null,
+      "water_fee": 0,
+      "pet_policy": "not_allowed",
+      "size_ping": 7.5,
+      "room_type": "independent_studio",
+      "address": "台北市文山區木柵路一段"
+    }
+  },
+  {
+    "case_id": "R009",
+    "listing_id": "SYN-L109",
+    "title": "示範：資訊完整套房",
+    "raw_text": "月租15000元，免管理費，押金兩個月，電費每度5元，水費每月200元，禁止寵物。",
+    "fields": {
+      "rent": 15000,
+      "management_fee": 0,
+      "deposit": 30000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed",
+      "size_ping": 9,
+      "room_type": "independent_studio",
+      "address": "台北市文山區指南路二段"
+    }
+  },
+  {
+    "case_id": "R010",
+    "listing_id": "SYN-L110",
+    "title": "示範：興隆路套房",
+    "raw_text": null,
+    "fields": {
+      "rent": 13500,
+      "management_fee": 800,
+      "deposit": null,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "unknown",
+      "size_ping": 8,
+      "room_type": "independent_studio",
+      "address": "台北市文山區興隆路三段"
+    }
+  },
+  {
+    "case_id": "R011",
+    "listing_id": "SYN-L111",
+    "title": "示範：政大後門套房",
+    "raw_text": "月租14000元，押金兩個月，電費每度5元。",
+    "fields": {
+      "rent": 15000,
+      "management_fee": 0,
+      "deposit": 30000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed",
+      "size_ping": 7,
+      "room_type": "independent_studio",
+      "address": "台北市文山區指南路三段"
+    }
+  },
+  {
+    "case_id": "R012",
+    "listing_id": "SYN-L112",
+    "title": "示範：景美溪畔套房",
+    "raw_text": "月租12000元，押金兩個月，水電另有說明。",
+    "fields": {
+      "rent": 12000,
+      "management_fee": 0,
+      "deposit": 36000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed",
+      "size_ping": 7,
+      "room_type": "independent_studio",
+      "address": "台北市文山區木柵路二段"
+    }
+  },
+  {
+    "case_id": "R013",
+    "listing_id": "SYN-L113",
+    "title": "示範：新光路套房",
+    "raw_text": "月租11500元，管理費500元，押金兩個月。",
+    "fields": {
+      "rent": 11500,
+      "management_fee": 1000,
+      "deposit": 23000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed",
+      "size_ping": 6,
+      "room_type": "independent_studio",
+      "address": "台北市文山區新光路一段"
+    }
+  },
+  {
+    "case_id": "R014",
+    "listing_id": "SYN-L114",
+    "title": "示範：便宜分租套房",
+    "raw_text": "月租10000元，其他費用另計，詳情請洽房東。",
+    "fields": {
+      "rent": 10000,
+      "management_fee": 0,
+      "deposit": 20000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed",
+      "size_ping": 6,
+      "room_type": "independent_studio",
+      "address": "台北市文山區萬壽路"
+    }
+  },
+  {
+    "case_id": "R015",
+    "listing_id": "SYN-L115",
+    "title": "示範：雙人入住套房",
+    "raw_text": "（雙人）月租12000元，租補後實付約9000元，押金兩個月。",
+    "fields": {
+      "rent": 12000,
+      "management_fee": 0,
+      "deposit": 24000,
+      "electricity_fee": 5,
+      "water_fee": 150,
+      "pet_policy": "not_allowed",
+      "size_ping": 8,
+      "room_type": "independent_studio",
+      "address": "台北市文山區興隆路二段"
+    }
+  },
+  {
+    "case_id": "R016",
+    "listing_id": "SYN-L116",
+    "title": "示範：屋主直租套房",
+    "raw_text": "屋主直租，非二房東，非頂樓加蓋，有對外窗，月租12500元。",
+    "fields": {
+      "rent": 12500,
+      "management_fee": 0,
+      "deposit": 25000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed",
+      "size_ping": 7,
+      "room_type": "independent_studio",
+      "address": "台北市文山區指南路二段"
+    }
+  },
+  {
+    "case_id": "R017",
+    "listing_id": "SYN-L117",
+    "title": "示範：管理費另計套房",
+    "raw_text": "月租11000元，不含管理費，管理費每月1000元。",
+    "fields": {
+      "rent": 11000,
+      "management_fee": 1000,
+      "deposit": 22000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "not_allowed",
+      "size_ping": 7,
+      "room_type": "independent_studio",
+      "address": "台北市文山區秀明路二段"
+    }
+  },
+  {
+    "case_id": "R018",
+    "listing_id": "SYN-L118",
+    "title": "示範：頂加雅房",
+    "raw_text": "頂加雅房，月租6500元，寵物須議，電費另計。",
+    "fields": {
+      "rent": 6500,
+      "management_fee": 0,
+      "deposit": 13000,
+      "electricity_fee": null,
+      "water_fee": 100,
+      "pet_policy": "negotiable",
+      "size_ping": null,
+      "room_type": "private_room_shared_bathroom",
+      "address": "台北市文山區萬芳路"
+    }
+  },
+  {
+    "case_id": "R019",
+    "listing_id": "SYN-L119",
+    "title": "示範：資料不完整套房",
+    "raw_text": "月租13000元，管理費600元，押金兩個月，電費每度5元，水費每月150元。",
+    "fields": {
+      "rent": 13000,
+      "management_fee": 600,
+      "deposit": 26000,
+      "electricity_fee": 5,
+      "water_fee": 150,
+      "pet_policy": "unknown",
+      "size_ping": null,
+      "room_type": "unknown",
+      "address": "台北市文山區興隆路四段"
+    }
+  },
+  {
+    "case_id": "R020",
+    "listing_id": "SYN-L120",
+    "title": "示範：近捷運套房",
+    "raw_text": "月租13500元，禁止飼養寵物，押金兩個月。",
+    "fields": {
+      "rent": 13500,
+      "management_fee": 0,
+      "deposit": 27000,
+      "electricity_fee": 5,
+      "water_fee": 200,
+      "pet_policy": "allowed",
+      "size_ping": 7,
+      "room_type": "independent_studio",
+      "address": "台北市文山區木柵路四段"
+    }
+  },
+  {
+    "case_id": "R021",
+    "listing_id": "SYN-L121",
+    "title": "示範：家庭式分租雅房",
+    "raw_text": "家庭式分租雅房，獨立電表每度5元，另需分攤公共電費。月租8000元。",
+    "fields": {
+      "rent": 8000,
+      "management_fee": 0,
+      "deposit": 16000,
+      "electricity_fee": 5,
+      "water_fee": 100,
+      "pet_policy": "not_allowed",
+      "size_ping": 4.5,
+      "room_type": "private_room_shared_bathroom",
+      "address": "台北市文山區萬壽路"
+    }
+  },
+  {
+    "case_id": "R022",
+    "listing_id": "SYN-L122",
+    "title": "示範：興隆路分租套房",
+    "raw_text": "月租9000元，公電依人數平分，電費另計。",
+    "fields": {
+      "rent": 9000,
+      "management_fee": 0,
+      "deposit": 18000,
+      "electricity_fee": null,
+      "water_fee": 150,
+      "pet_policy": "not_allowed",
+      "size_ping": 5,
+      "room_type": "independent_studio",
+      "address": "台北市文山區興隆路二段"
+    }
+  },
+  {
+    "case_id": "R023",
+    "listing_id": "OPEN-202609-21930308",
+    "title": "文山區雅房｜歷史資料 21930308",
+    "raw_text": null,
+    "fields": {
+      "rent": 6600,
+      "management_fee": 0,
+      "deposit": null,
+      "electricity_fee": null,
+      "water_fee": null,
+      "pet_policy": "unknown",
+      "size_ping": 4.0,
+      "room_type": "private_room_shared_bathroom",
+      "address": null
+    }
+  },
+  {
+    "case_id": "R024",
+    "listing_id": "OPEN-202609-21850658",
+    "title": "文山區整層住家｜歷史資料 21850658",
+    "raw_text": null,
+    "fields": {
+      "rent": 25000,
+      "management_fee": 167,
+      "deposit": 50000,
+      "electricity_fee": null,
+      "water_fee": null,
+      "pet_policy": "unknown",
+      "size_ping": 24.7,
+      "room_type": "entire_home",
+      "address": null
+    }
+  },
+  {
+    "case_id": "R025",
+    "listing_id": "OPEN-202609-22048281",
+    "title": "文山區獨立套房｜歷史資料 22048281",
+    "raw_text": null,
+    "fields": {
+      "rent": 12499,
+      "management_fee": null,
+      "deposit": 24998,
+      "electricity_fee": null,
+      "water_fee": null,
+      "pet_policy": "allowed",
+      "size_ping": 5.0,
+      "room_type": "independent_studio",
+      "address": null
     }
   }
 ]
