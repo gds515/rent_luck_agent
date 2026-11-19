@@ -25,6 +25,7 @@ class Requirement(StrictModel):
     commute_is_hard_constraint: bool = False
     transport_mode: TransportMode | None = None
     destination: str | None = None
+    preferred_areas: list[str] = Field(default_factory=list)
     must_have: list[str] = Field(default_factory=list)
     nice_to_have: list[str] = Field(default_factory=list)
     missing_required_fields: list[str] = Field(default_factory=list)
