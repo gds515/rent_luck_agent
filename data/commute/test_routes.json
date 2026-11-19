@@ -1,13 +1,13 @@
 [
   {
     "case_id": "T001",
-    "status": "not_queried",
-    "duration_minutes": null,
-    "distance_meters": null,
+    "status": "completed",
+    "duration_minutes": 10,
+    "distance_meters": 1432,
     "is_approximate": true,
-    "queried_at": null,
+    "queried_at": "2026-11-19T02:12:02+08:00",
     "provider": "google_routes",
-    "notes": "尚未實際呼叫 API；不得把示意值當成查詢結果。"
+    "notes": "實際查詢 Google Routes API；出發時間 2026-11-19T08:00:00+08:00（平日早上 8:00）"
   },
   {
     "case_id": "T002",
@@ -18,5 +18,125 @@
     "queried_at": null,
     "provider": "google_routes",
     "notes": "起點缺失，不執行 API。"
+  },
+  {
+    "case_id": "T003",
+    "status": "completed",
+    "duration_minutes": 15,
+    "distance_meters": 1062,
+    "is_approximate": false,
+    "queried_at": "2026-11-19T02:12:02+08:00",
+    "provider": "google_routes",
+    "notes": "實際查詢 Google Routes API；非大眾運輸，不受出發時段影響"
+  },
+  {
+    "case_id": "T004",
+    "status": "completed",
+    "duration_minutes": 13,
+    "distance_meters": 2349,
+    "is_approximate": true,
+    "queried_at": "2026-11-19T02:12:02+08:00",
+    "provider": "google_routes",
+    "notes": "實際查詢 Google Routes API；出發時間 2026-11-19T08:00:00+08:00（平日早上 8:00）"
+  },
+  {
+    "case_id": "T005",
+    "status": "insufficient_address",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "起點缺失，不執行 API。"
+  },
+  {
+    "case_id": "T006",
+    "status": "insufficient_address",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "只有行政區，無法查詢，不執行 API。"
+  },
+  {
+    "case_id": "T007",
+    "status": "completed",
+    "duration_minutes": 16,
+    "distance_meters": 4328,
+    "is_approximate": false,
+    "queried_at": "2026-11-19T02:12:02+08:00",
+    "provider": "google_routes",
+    "notes": "實際查詢 Google Routes API；非大眾運輸，不受出發時段影響"
+  },
+  {
+    "case_id": "T008",
+    "status": "no_route",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "模擬情境：步行無可行路線，用來測 no_route 處理。"
+  },
+  {
+    "case_id": "T009",
+    "status": "failed",
+    "duration_minutes": null,
+    "distance_meters": null,
+    "is_approximate": false,
+    "queried_at": null,
+    "provider": "google_routes",
+    "notes": "模擬情境：API 逾時，用來測 failed 處理與重試。"
+  },
+  {
+    "case_id": "T010",
+    "status": "completed",
+    "duration_minutes": 22,
+    "distance_meters": 4123,
+    "is_approximate": false,
+    "queried_at": "2026-11-19T02:12:02+08:00",
+    "provider": "google_routes",
+    "notes": "實際查詢 Google Routes API；出發時間 2026-11-19T08:00:00+08:00（平日早上 8:00）"
+  },
+  {
+    "case_id": "T011",
+    "status": "completed",
+    "duration_minutes": 27,
+    "distance_meters": 1922,
+    "is_approximate": false,
+    "queried_at": "2026-11-19T02:12:02+08:00",
+    "provider": "google_routes",
+    "notes": "實際查詢 Google Routes API；非大眾運輸，不受出發時段影響"
+  },
+  {
+    "case_id": "T012",
+    "status": "completed",
+    "duration_minutes": 30,
+    "distance_meters": 1683,
+    "is_approximate": false,
+    "queried_at": "2026-11-19T02:12:03+08:00",
+    "provider": "google_routes",
+    "notes": "實際查詢 Google Routes API；出發時間 2026-11-19T08:00:00+08:00（平日早上 8:00）"
+  },
+  {
+    "case_id": "T013",
+    "status": "completed",
+    "duration_minutes": 15,
+    "distance_meters": 4478,
+    "is_approximate": false,
+    "queried_at": "2026-11-19T02:12:03+08:00",
+    "provider": "google_routes",
+    "notes": "實際查詢 Google Routes API；非大眾運輸，不受出發時段影響"
+  },
+  {
+    "case_id": "T014",
+    "status": "completed",
+    "duration_minutes": 27,
+    "distance_meters": 5194,
+    "is_approximate": true,
+    "queried_at": "2026-11-19T02:12:03+08:00",
+    "provider": "google_routes",
+    "notes": "實際查詢 Google Routes API；出發時間 2026-11-19T08:00:00+08:00（平日早上 8:00）"
   }
 ]
