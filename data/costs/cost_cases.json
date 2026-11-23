@@ -18,5 +18,145 @@
     "electricity_fee": 800,
     "water_fee": 200,
     "transportation_cost": null
+  },
+  {
+    "case_id": "C003",
+    "listing_id": "L003",
+    "rent": 18000,
+    "management_fee": 1500,
+    "deposit": 36000,
+    "electricity_fee": 600,
+    "water_fee": 150,
+    "transportation_cost": 400
+  },
+  {
+    "case_id": "C004",
+    "listing_id": "L004",
+    "rent": 9500,
+    "management_fee": 0,
+    "deposit": 19000,
+    "electricity_fee": null,
+    "water_fee": null,
+    "transportation_cost": null
+  },
+  {
+    "case_id": "C005",
+    "listing_id": "L005",
+    "rent": 28000,
+    "management_fee": 2500,
+    "deposit": 56000,
+    "electricity_fee": 900,
+    "water_fee": 200,
+    "transportation_cost": 0
+  },
+  {
+    "case_id": "C006",
+    "listing_id": "L006",
+    "rent": 11000,
+    "management_fee": 800,
+    "deposit": 11000,
+    "electricity_fee": 500,
+    "water_fee": null,
+    "transportation_cost": 300
+  },
+  {
+    "case_id": "C007",
+    "listing_id": "L007",
+    "rent": 14000,
+    "management_fee": 500,
+    "deposit": 28000,
+    "electricity_fee": null,
+    "water_fee": 180,
+    "transportation_cost": null
+  },
+  {
+    "case_id": "C008",
+    "listing_id": "L008",
+    "rent": 7500,
+    "management_fee": 0,
+    "deposit": 15000,
+    "electricity_fee": 450,
+    "water_fee": 120,
+    "transportation_cost": 200
+  },
+  {
+    "case_id": "C009",
+    "listing_id": "L009",
+    "rent": 16000,
+    "management_fee": 1000,
+    "deposit": 48000,
+    "electricity_fee": null,
+    "water_fee": null,
+    "transportation_cost": null
+  },
+  {
+    "case_id": "C010",
+    "listing_id": "L010",
+    "rent": 13500,
+    "management_fee": 1200,
+    "deposit": 27000,
+    "electricity_fee": 700,
+    "water_fee": null,
+    "transportation_cost": 600
+  },
+  {
+    "case_id": "C011",
+    "listing_id": "L011",
+    "rent": 8000,
+    "management_fee": 0,
+    "deposit": 16000,
+    "electricity_fee": 0,
+    "water_fee": 0,
+    "transportation_cost": 0
+  },
+  {
+    "case_id": "C012",
+    "listing_id": "L012",
+    "rent": 10500,
+    "management_fee": 600,
+    "deposit": 0,
+    "electricity_fee": null,
+    "water_fee": null,
+    "transportation_cost": 1280
+  },
+  {
+    "case_id": "C013",
+    "listing_id": "L013",
+    "rent": 22000,
+    "management_fee": 3000,
+    "deposit": 44000,
+    "electricity_fee": 1500,
+    "water_fee": 300,
+    "transportation_cost": null
+  },
+  {
+    "case_id": "C014",
+    "listing_id": "L014",
+    "rent": 6500,
+    "management_fee": 300,
+    "deposit": 13000,
+    "electricity_fee": null,
+    "water_fee": 100,
+    "transportation_cost": 0
+  },
+  {
+    "case_id": "C015",
+    "listing_id": "L015",
+    "rent": 35000,
+    "management_fee": 4200,
+    "deposit": 105000,
+    "electricity_fee": 2000,
+    "water_fee": 400,
+    "transportation_cost": 1280
+  },
+  {
+    "case_id": "C016",
+    "listing_id": "L016",
+    "rent": 12800,
+    "management_fee": 0,
+    "deposit": 25600,
+    "electricity_fee": 650,
+    "water_fee": null,
+    "transportation_cost": null
   }
 ]

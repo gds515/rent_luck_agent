@@ -57,3 +57,4 @@ class CommuteResult(StrictModel):
     distance_meters: int | None = Field(default=None, ge=0)
     is_approximate: bool = False
     provider: str | None = None
+    mode: TransportMode | None = None

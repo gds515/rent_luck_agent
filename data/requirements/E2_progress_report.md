@@ -1,64 +1,102 @@
 # E2 Requirement 進度報告
 
-2026-10-26
+2026-11-18（W3＋W4）
 
-E2 已完成 40 題需求案例與人工標準答案（Q001–Q040），全部通過 Pydantic 格式驗證，標註規則 v1 也已訂好；下一步是實作 Requirement Agent。
+W3 的核心功能、pytest，和 W4 的 Gemini 串接、缺漏處理、例外狀態都做完了。實際呼叫 Gemini 跑全部 53 題，結果是 **53/53（100%）**。成功案例和失敗案例都實際跑過，整理在下面。E2 的單元測試 175 個全部通過。
 
-## 完成項目
+## Requirement Agent 怎麼運作
 
-| 項目 | 狀態 | 說明 |
+Gemini 負責讀懂使用者的話，填進 Requirement 的欄位；Python 負責照標註規則整理和檢查，結果固定，不靠 Gemini。
+
+```
+句子 → Python 檢查句子 ─(沒給、空白、超過 1000 字)→ needs_input
+          ↓
+        Gemini 填格式 ─(沒回答：額度、逾時、憑證…)→ Python 判斷錯誤種類 → failed
+          ↓
+        Python 照規則整理＋留警告（用詞、目的地、地區）
+          ↓
+        缺預算？ ─(有缺)→ needs_input＋追問
+          ↓ (沒缺)
+        completed
+          ↓
+     包成 AgentEnvelope 交回給 E1，由 E1 決定下一步
+```
+
+| `status` | 什麼時候 | `result` |
 | --- | --- | --- |
-| 需求案例 | 完成 | 40 題（總規劃目標 30–50 題） |
-| 人工標準答案 | 完成 | 40 題，每題對應一筆 |
-| 格式驗證 | 通過 | `validate_examples.py`：20 個檔案、0 個失敗 |
-| 標註規則 v1 | 完成 | 放在 `data/requirements/` |
-| Requirement Agent | 未開始 | W2 開始 |
-| 自動測試 | 未開始 | W3 完成 |
+| `completed` | 資料完整。`errors` 可能有警告，例如條件對不上，但不影響流程 | `Requirement` |
+| `needs_input` | 缺預算（`missing_fields: ["rent_budget_max"]`，追問在 `result.clarification_questions`） | `Requirement` |
+| `needs_input` | 沒給句子，或句子超過 1000 字（`missing_fields: ["raw_input"]`） | `null` |
+| `failed` | Gemini 出錯，種類見下表 | `null` |
 
-## 案例涵蓋範圍
+## 例外狀態
 
-| 類別 | 題號 | 題數 | 測什麼 |
-| --- | --- | --- | --- |
-| 原始示範 | Q001–Q002 | 2 | 總規劃裡的範例 |
-| 預算 | Q003–Q010 | 8 | 房租和總支出分開、「左右」、範圍、2w / 1.2萬 / 萬五等寫法 |
-| 寵物 | Q011–Q015 | 5 | 必要／偏好、貓狗、沒養、不確定 |
-| 設備 | Q016–Q019 | 4 | 必要和偏好混在同一句 |
-| 通勤 | Q020–Q026 | 7 | 硬條件與否、四種交通方式、沒說目的地 |
-| 房型 | Q027–Q028 | 2 | 套房、整層合租 |
-| 缺漏與矛盾 | Q029–Q033 | 5 | 沒給預算、上下限矛盾、寵物矛盾 |
-| 綜合長句 | Q034–Q040 | 7 | 口語、多條件的真實寫法 |
+Gemini 出錯時不會讓流程停下來，外殼會回傳 `status: "failed"`，`errors` 只有一行，格式是：
 
-## 標註規則重點
+```
+需求解析失敗（種類）：給人看的說明。原始錯誤：Gemini 的錯誤訊息（GCP 專案 ID 已遮掉）
+```
 
-完整規則見 `data/requirements/` 的標註說明，這裡列大家最常會碰到的：
+| 種類 | 什麼時候 | 稍後重試有沒有用 |
+| --- | --- | --- |
+| `quota` | 額度用完（429） | 有 |
+| `unavailable` | 伺服器忙碌（500、503） | 有 |
+| `timeout` | 超過 60 秒沒回應 | 有 |
+| `auth` | 金鑰或憑證有問題（401、403、`vertex.json` 壞掉） | 沒有，要修設定 |
+| `not_found` | 模型名稱打錯（404） | 沒有，要修設定 |
+| `bad_output` | Gemini 有回應，但沒有填出正確格式 | 可能有 |
+| `unknown` | 其他 | 不一定 |
 
-- **必要 vs 偏好**：「一定、必須、必備、要」→ `must_have`；「最好、希望、有更好、不行也沒關係」→ `nice_to_have`。
-- **預算**：「房租、租金、預算」→ `rent_budget_max`；「全部加起來、含水電、總支出」→ `total_monthly_budget_max`；範圍取上限。
-- **必填**：房租預算或總支出預算至少一個，都沒有就追問。
-- **寵物**：`pet_requirement` 只記養什麼，硬不硬看在 `must_have` 還是 `nice_to_have`。
-- **目的地**：政大一律寫 `"NCCU"`；沒提交通方式時 `transport_mode` 是 `null`。
-- **沒提到、或前後矛盾**：填 `null`，矛盾時另外追問。
+`gemini_client` 預設會試 6 次，額度用完時要等很久才回報，所以 E2 呼叫時自己改成最多 3 次、每次 60 秒。這是在 E2 的程式裡設定的，沒有改 `services/gemini_client.py`。
+
+## 實測結果（實際呼叫 Gemini）
+
+模型：`gemini-3.5-flash`（`gemini_client` 的預設），透過 Vertex AI。Q001–Q053 全部和標準答案一致，**53/53（100%）**。「一致」是指全部欄位都對：must/nice 不看順序，追問只看有沒有產生，不比文字。
+
+### 成功案例
+
+| 輸入 | `status` | 重點 |
+| --- | --- | --- |
+| 房租一萬五以下，一定要有冷氣，最好可以養貓，騎車到政大二十分鐘內 | `completed` | 15000、冷氣必要、養貓偏好、機車 20 分鐘到 `NCCU` |
+| 想找木柵附近的套房，要有洗衣機 | `needs_input` | 缺預算，追問「請問每月房租預算上限是多少？」；地區記成 `木柵站` |
+| 租金一萬六以下，要有電梯和停車位，想住興隆路那邊 | `completed` | 電梯照記並警告「房源資料沒有電梯的資訊」；停車位、興隆路對不上，略過並警告 |
+
+### 失敗案例
+
+| 情境 | 怎麼測 | 結果 |
+| --- | --- | --- |
+| 模型名稱打錯 | 實際呼叫，`GEMINI_MODEL=gemini-not-a-model` | `failed`，`not_found` |
+| 憑證錯誤 | 實際呼叫，憑證指向壞掉的檔案 | `failed`，`auth` |
+| 句子超過 1000 字 | 實際執行，不會呼叫 Gemini | `needs_input`，「需求文字太長（1400 字）…」 |
+| 額度用完、伺服器忙碌、逾時 | pytest 模擬（實際很難故意觸發） | `failed`，`quota`／`unavailable`／`timeout` |
+| Gemini 回傳空的或格式不對 | pytest 模擬 | `failed`，`bad_output` |
+| 沒給句子、只有空白 | pytest | `needs_input`，`missing_fields: ["raw_input"]` |
+
+## 怎麼跑
+
+```bash
+uv run python -m agents.requirement_agent "房租一萬五以下，一定要有冷氣，最好可以養貓"
+uv run python -m agents.requirement_agent --eval                       # 全部案例和標準答案比對
+uv run python -m agents.requirement_agent --eval --output 某個資料夾      # 另外存 .md／.json 結果檔
+uv run pytest tests/test_requirement.py                                 # 單元測試，不呼叫 Gemini
+RUN_LLM_TESTS=1 EVAL_DELAY=0 uv run pytest tests/test_requirement.py -k llm_accuracy -s   # 實際呼叫 Gemini
+```
 
 ## 需要各位知道的事
 
 | 對象 | 內容 |
 | --- | --- |
-| E1 | `missing_required_fields` 有值時代表要追問使用者；必填規則是「房租或總支出預算至少一個」。 |
-| E3、E6 | 有些需求只有總支出預算、沒有房租預算（如 Q004），篩選時要決定用什麼當上限。 |
-| E6 | 判斷硬條件請看 `must_have`，不要看 `pet_requirement`（Q012「最好可以養貓」只是偏好）。 |
-| E4 | `transport_mode` 可能是 `null`；`destination` 用 `"NCCU"`，目前 `commute_cases` 寫的是「國立政治大學」。 |
-| E3 | 設備（洗衣機、冷氣…）和房型（套房、雅房）的用詞，等真實資料下載後想一起對一下。 |
+| 全組 | 動到 3 個共用 schema 檔：`schemas/base.py` 的 `TransportMode` 加 `scooter`；`schemas/requirement.py` 和 `schemas/nested.py` 加 `preferred_areas: list[str]`。 |
+| 全組 | 合併 main 後全組 pytest 有 1 個失敗：`data/sample_comparison_cases.json`（PR #7）在 `validate_examples.py` 沒有對應的格式，main 上本來就會失敗，和 E2 無關。 |
+| E1 | 用 `to_state_update(envelope)` 可以轉成 state 的 `requirement`、`clarification_questions`。`needs_input` 時追問使用者；`failed` 時看錯誤種類，`quota`／`unavailable`／`timeout` 可以稍後重試。 |
+| E1、E6 | `completed` 時 `errors` 也可能有警告（條件對不上、目的地預設政大…），建議顯示給使用者看。 |
+| E3、E6 | `preferred_areas` 存捷運站名（例：`["萬芳社區站", "萬芳醫院站"]`），只是偏好，要用房源經緯度和捷運站的距離來比對，距離還沒定。 |
+| E3、E6 | `must_have`／`nice_to_have` 的設備詞和 `discovery_agent.py` 的 `EQUIPMENT` 一致，另外多了 `elevator`、`balcony`、`cooking_allowed`（房源沒有這些資料）。 |
+| E3、E6 | 有些需求只有總支出預算、沒有房租預算，篩選時要決定用什麼當上限。 |
+| E6 | 硬條件看 `must_have`，不要看 `pet_requirement`。 |
+| E4 | `transport_mode` 可能是 `scooter`（Routes 的 TWO_WHEELER）或 `null`；`destination` 用 `"NCCU"`。 |
 
-## E2 還在定的規則
+## 還沒做
 
-| 情況 | 目前做法 | 可能調整 |
-| --- | --- | --- |
-| 有通勤時間、沒說目的地（Q025） | 追問目的地 | 直接預設政大 |
-| 目的地不是政大（Q023、Q035） | 照原文記錄 | 追問或說明 MVP 只支援政大 |
-| 提案示範句「可以養貓」 | 尚未收錄 | 加成一題，決定算必要還是偏好 |
-
-## 下一步
-
-- [ ] Requirement Agent 第一版（W2，10/30–11/5）：先在 E2 自己的程式裡寫暫時的 Gemini 呼叫，E1 的 `gemini_client` 好了再換。
-- [ ] `tests/test_requirement.py` 用 40 題比對標準答案（W3，11/12 前）。
-- [ ] 定案上表三條規則，補上示範句案例。
+- [ ] 請沒看過標註規則的人寫幾句需求，當作真正沒看過的驗收題。
+- [ ] W5 和 E1 一起把 `graph/workflow.py` 的 `requirement_node` 從假資料換成 E2。

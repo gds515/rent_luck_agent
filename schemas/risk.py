@@ -9,7 +9,7 @@ class RiskCasesRecord(StrictModel):
     case_id: str
     listing_id: str
     title: str
-    raw_text: str
+    raw_text: str | None = None
     fields: dict[str, Any]
 
 class RiskGroundTruthRecord(StrictModel):
@@ -37,5 +37,7 @@ class RiskFinding(StrictModel):
 
 class RiskResult(StrictModel):
     listing_id: str
+    risk_level: Severity  # 整體風險等級（low / medium / high），給使用者看
+    risk_score: int = Field(ge=0)  # 風險總分：high 3、medium 2、low 1 加總，越高風險越多；供 E6 換算資訊完整度
     findings: list[RiskFinding] = Field(default_factory=list)
     verification_questions: list[str] = Field(default_factory=list)

@@ -15,6 +15,7 @@ class Requirementgroundtruthrecordexpected(StrictModel):
     commute_is_hard_constraint: bool
     transport_mode: TransportMode | None
     destination: str | None
+    preferred_areas: list[str]
     must_have: list[str]
     nice_to_have: list[str]
     missing_required_fields: list[str]
