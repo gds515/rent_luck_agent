@@ -12,7 +12,135 @@
     "field": "pet_policy",
     "condition": "equals:negotiable",
     "type": "needs_confirmation",
-    "severity": "medium",
+    "severity": "low",
     "message": "寵物須議，需向房東確認"
+  },
+  {
+    "rule_id": "RR003",
+    "field": "water_fee",
+    "condition": "is_null",
+    "type": "missing_information",
+    "severity": "medium",
+    "message": "未提供水費資訊"
+  },
+  {
+    "rule_id": "RR004",
+    "field": "rent",
+    "condition": "is_null",
+    "type": "missing_information",
+    "severity": "high",
+    "message": "未提供租金"
+  },
+  {
+    "rule_id": "RR005",
+    "field": "deposit",
+    "condition": "is_null",
+    "type": "missing_information",
+    "severity": "medium",
+    "message": "未提供押金資訊"
+  },
+  {
+    "rule_id": "RR006",
+    "field": "pet_policy",
+    "condition": "equals:unknown",
+    "type": "missing_information",
+    "severity": "low",
+    "message": "未提供寵物規定"
+  },
+  {
+    "rule_id": "RR007",
+    "field": "rooftop_addition",
+    "condition": "text_contains:頂加|頂樓加蓋",
+    "type": "needs_confirmation",
+    "severity": "medium",
+    "message": "刊登文字提及頂樓加蓋，需確認居住條件"
+  },
+  {
+    "rule_id": "RR008",
+    "field": "window",
+    "condition": "text_contains:無窗|無對外窗",
+    "type": "needs_confirmation",
+    "severity": "medium",
+    "message": "刊登文字提及無對外窗，需確認通風與採光"
+  },
+  {
+    "rule_id": "RR009",
+    "field": "sublease",
+    "condition": "text_contains:二房東|轉租",
+    "type": "needs_confirmation",
+    "severity": "medium",
+    "message": "刊登文字提及二房東或轉租，需確認出租權限"
+  },
+  {
+    "rule_id": "RR010",
+    "field": "pet_policy",
+    "condition": "custom:pet_policy_conflict",
+    "type": "inconsistency",
+    "severity": "high",
+    "message": "標題、內文或寵物欄位對寵物規定的描述不一致"
+  },
+  {
+    "rule_id": "RR011",
+    "field": "management_fee",
+    "condition": "custom:fee_included_but_charged",
+    "type": "inconsistency",
+    "severity": "high",
+    "message": "內文稱租金含管理費，但管理費欄位大於 0"
+  },
+  {
+    "rule_id": "RR012",
+    "field": "size_ping",
+    "condition": "is_null",
+    "type": "missing_information",
+    "severity": "low",
+    "message": "未提供坪數"
+  },
+  {
+    "rule_id": "RR013",
+    "field": "room_type",
+    "condition": "equals:unknown",
+    "type": "missing_information",
+    "severity": "low",
+    "message": "未提供房型"
+  },
+  {
+    "rule_id": "RR014",
+    "field": "rent",
+    "condition": "custom:rent_text_mismatch",
+    "type": "inconsistency",
+    "severity": "high",
+    "message": "內文寫的租金與租金欄位不一致"
+  },
+  {
+    "rule_id": "RR015",
+    "field": "deposit",
+    "condition": "custom:deposit_text_mismatch",
+    "type": "inconsistency",
+    "severity": "high",
+    "message": "內文寫的押金與押金欄位不一致"
+  },
+  {
+    "rule_id": "RR016",
+    "field": "management_fee",
+    "condition": "custom:management_fee_text_mismatch",
+    "type": "inconsistency",
+    "severity": "high",
+    "message": "內文寫的管理費與管理費欄位不一致"
+  },
+  {
+    "rule_id": "RR017",
+    "field": "other_fees",
+    "condition": "text_contains:費用另計|雜費另計|清潔費另計|網路費另計|費用詳洽|價格詳洽",
+    "type": "needs_confirmation",
+    "severity": "medium",
+    "message": "刊登文字提及費用另計或未說明金額，需確認實際費用"
+  },
+  {
+    "rule_id": "RR018",
+    "field": "shared_electricity",
+    "condition": "text_contains:公電|公共電費|公共區域電費|電費分攤",
+    "type": "needs_confirmation",
+    "severity": "medium",
+    "message": "刊登文字提及公共電費分攤，實際電費不易估算，需確認分攤方式"
   }
 ]

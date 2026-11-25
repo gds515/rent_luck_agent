@@ -1,13 +1,27 @@
-"""E5 價格比較：匹配同來源、期間、地區、房型與坪數的歷史行情。"""
-from __future__ import annotations
 
-import json
-from math import isfinite
-from pathlib import Path
 
-from schemas.listing import Listing, MarketReferenceRecord
-from schemas.risk import PriceAnomalyPolicy, RiskFinding, RiskResult
+def apply_all_rules(
+    listing: dict[str, Any], rules: list[RiskRulesRecord] | None = None
+) -> list[RiskFinding]:
+    """用所有規則檢查一筆房源，回傳去重後的風險清單。"""
+    if rules is None:
+        rules = load_rules()
 
+    best_by_field: dict[str, RiskFinding] = {}
+    for rule in rules:
+        finding = apply_rule(rule, listing)
+        if finding is None:
+            continue
+        current = best_by_field.get(finding.field)
+        if current is None or TYPE_PRIORITY[finding.type] > TYPE_PRIORITY[current.type]:
+            best_by_field[finding.field] = finding
+
+    return list(best_by_field.values())
+
+
+# ---------------------------------------------------------------------------
+# 6. 歷史租金行情比較（E3）
+# ---------------------------------------------------------------------------
 DEFAULT_MARKET_PATH = Path(__file__).resolve().parents[1] / "data/listings/market_reference.json"
 
 
@@ -40,7 +54,7 @@ def assess_price(
     policy: PriceAnomalyPolicy | None = None,
 ) -> RiskResult:
     policy = policy or PriceAnomalyPolicy()
-    result = RiskResult(listing_id=listing.listing_id)
+    result = RiskResult(listing_id=listing.listing_id, risk_level="low", risk_score=0)
 
     def pending(field: str, message: str) -> RiskResult:
         result.findings.append(RiskFinding(
@@ -48,6 +62,7 @@ def assess_price(
             evidence=f"listing_id={listing.listing_id}",
         ))
         result.verification_questions.append(message)
+        result.risk_score = 1
         return result
 
     if listing.size_ping is None or not isfinite(listing.size_ping) or listing.size_ping <= 0:
@@ -88,4 +103,5 @@ def assess_price(
                       f"low_ratio={policy.low_ratio}; high_ratio={policy.high_ratio}"),
         ))
         result.verification_questions.append("請確認租金是否另計管理費、其他費用，或有特殊承租條件？")
+        result.risk_score = 2
     return result

@@ -1,0 +1,182 @@
+[
+  {
+    "listing_id": "591_zhinan_16k",
+    "title": "指南路二段政大校門採光分租套房",
+    "hard_constraint_status": "pass",
+    "unconfirmed_constraints": [],
+    "scores": {
+      "cost": 68.0,
+      "commute": 95.0,
+      "preferences": 85.0,
+      "information_quality": 88.0
+    },
+    "total_score": 83.5,
+    "rank": 1,
+    "category": "recommended",
+    "advantages": ["步行至政大校門僅需 3-5 分鐘", "租金含水費", "採光佳"],
+    "disadvantages": ["公寓無電梯需走樓梯"],
+    "recommendation_reason": "核心校園生活圈，超低通勤成本且租金符合預算。"
+  },
+  {
+    "listing_id": "591_muxin_pet_15k",
+    "title": "木新路二段採光套房（獨洗・可寵）",
+    "hard_constraint_status": "pass",
+    "unconfirmed_constraints": [],
+    "scores": {
+      "cost": 70.0,
+      "commute": 82.0,
+      "preferences": 92.0,
+      "information_quality": 85.0
+    },
+    "total_score": 80.9,
+    "rank": 2,
+    "category": "recommended",
+    "advantages": ["明文可養寵物（貓咪友善）", "附獨立洗衣機", "公車多班直達校門"],
+    "disadvantages": ["電費非台電計算（一度5.5元）"],
+    "recommendation_reason": "生活機能優異且完全符合寵物需求，性價比極高。"
+  },
+  {
+    "listing_id": "591_zhengda1_villa_19k",
+    "title": "政大一街清幽別墅大套房（費用全包）",
+    "hard_constraint_status": "pass",
+    "unconfirmed_constraints": [],
+    "scores": {
+      "cost": 62.0,
+      "commute": 78.0,
+      "preferences": 95.0,
+      "information_quality": 90.0
+    },
+    "total_score": 77.6,
+    "rank": 3,
+    "category": "recommended",
+    "advantages": ["12坪超大空間", "水電管理費全包", "有廚房客廳可使用"],
+    "disadvantages": ["租金 19,000 接近預算上限 NT$ 20,000"],
+    "recommendation_reason": "高居住品質首選，費用全包免去額外開銷隱憂。"
+  },
+  {
+    "listing_id": "591_shiyuan_budget_6k",
+    "title": "試院路近世新政大小資經濟套房",
+    "hard_constraint_status": "pass",
+    "unconfirmed_constraints": [],
+    "scores": {
+      "cost": 86.8,
+      "commute": 72.0,
+      "preferences": 65.0,
+      "information_quality": 75.0
+    },
+    "total_score": 76.23,
+    "rank": 4,
+    "category": "recommended",
+    "advantages": ["月租僅 6,600 元極具價格優勢", "可申請租金補貼"],
+    "disadvantages": ["坪數較小（6坪）", "需轉乘公車到校"],
+    "recommendation_reason": "預算大幅盈餘，適合追求最高經濟效益之學生。"
+  },
+  {
+    "listing_id": "591_zhinan3_13k_missing_addr",
+    "title": "指南路三段山景獨立套房（門牌未詳）",
+    "hard_constraint_status": "pending",
+    "unconfirmed_constraints": ["確切門牌號未標示，大眾運輸通勤時間無法估算"],
+    "scores": {
+      "cost": 73.0,
+      "commute": null,
+      "preferences": 80.0,
+      "information_quality": 50.0
+    },
+    "total_score": null,
+    "rank": null,
+    "category": "needs_confirmation",
+    "advantages": ["山景清幽空氣好", "裝潢齊全附水費"],
+    "disadvantages": ["公車通勤時間不明"],
+    "recommendation_reason": "環境優良但需先向房東確認具體公車站牌以核算早八通勤時間。"
+  },
+  {
+    "listing_id": "591_muzha3_missing_cost",
+    "title": "木柵路三段市場旁大套房（租金水電待議）",
+    "hard_constraint_status": "pending",
+    "unconfirmed_constraints": ["刊登租金需面議", "水電台度計費標準未知"],
+    "scores": {
+      "cost": null,
+      "commute": 80.0,
+      "preferences": 75.0,
+      "information_quality": 45.0
+    },
+    "total_score": null,
+    "rank": null,
+    "category": "needs_confirmation",
+    "advantages": ["鄰近木柵市場生活採買極便利"],
+    "disadvantages": ["費用透明度不足"],
+    "recommendation_reason": "生活圈理想，但需先確認每月具體租金與分攤費用以防超標。"
+  },
+  {
+    "listing_id": "591_zhinan2_pet_pending",
+    "title": "指南路二段近政大公寓（限身分可寵需議）",
+    "hard_constraint_status": "pending",
+    "unconfirmed_constraints": ["備註可養貓但限特定條件，寵物清潔押金未知"],
+    "scores": {
+      "cost": 61.0,
+      "commute": 90.0,
+      "preferences": 85.0,
+      "information_quality": 60.0
+    },
+    "total_score": null,
+    "rank": null,
+    "category": "needs_confirmation",
+    "advantages": ["步行即達政大", "空間寬敞"],
+    "disadvantages": ["寵物條款限制較嚴苛"],
+    "recommendation_reason": "位置極佳，但飼養寵物之具體附加合約條款需房東進一步書面確認。"
+  },
+  {
+    "listing_id": "591_muzha4_over_budget_38k",
+    "title": "木柵路四段峇里島Villa景觀宅",
+    "hard_constraint_status": "fail",
+    "unconfirmed_constraints": [],
+    "scores": {
+      "cost": 0.0,
+      "commute": 65.0,
+      "preferences": 95.0,
+      "information_quality": 90.0
+    },
+    "total_score": null,
+    "rank": null,
+    "category": "excluded",
+    "advantages": ["近捷運木柵站", "樹海景觀公設齊全"],
+    "disadvantages": ["月租 NT$ 38,000 遠超 NT$ 20,000 預算上限"],
+    "recommendation_reason": "月租金顯著超出設定預算，硬條件判定不符直接排除。"
+  },
+  {
+    "listing_id": "591_roosevelt5_shared_room",
+    "title": "羅斯福路五段捷運萬隆站微型雅房",
+    "hard_constraint_status": "fail",
+    "unconfirmed_constraints": [],
+    "scores": {
+      "cost": 78.4,
+      "commute": 60.0,
+      "preferences": 40.0,
+      "information_quality": 80.0
+    },
+    "total_score": null,
+    "rank": null,
+    "category": "excluded",
+    "advantages": ["距捷運萬隆站僅 162 公尺", "含管理費"],
+    "disadvantages": ["僅 2.8 坪雅房需共用衛浴", "不可養寵物"],
+    "recommendation_reason": "格局為雅房且空間過小，且不符可養寵物之必要約束條件。"
+  },
+  {
+    "listing_id": "591_xiuming2_over_budget_27k",
+    "title": "秀明路二段政大商圈精緻美寓",
+    "hard_constraint_status": "fail",
+    "unconfirmed_constraints": [],
+    "scores": {
+      "cost": 0.0,
+      "commute": 85.0,
+      "preferences": 85.0,
+      "information_quality": 85.0
+    },
+    "total_score": null,
+    "rank": null,
+    "category": "excluded",
+    "advantages": ["鄰近政大校門生活商圈", "精緻裝潢"],
+    "disadvantages": ["月租 NT$ 27,000 超過預算上限"],
+    "recommendation_reason": "整層住家租金超出學生個人套房預算上限，予以排除。"
+  }
+]

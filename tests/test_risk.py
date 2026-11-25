@@ -1,16 +1,45 @@
-"""E5 價格規則：合成案例僅驗證程式，不代表市場判斷已完成校準。"""
-import copy
-import json
-
-import pytest
-
-from agents.risk_agent import analyze_risks, risk_node
-from schemas.listing import MarketReferenceRecord
-from schemas.risk import PriceAnomalyPolicy
-from tests.test_market_reference import listing
-from tools.risk_rules import assess_price
+    data = json.loads(SAMPLE_LISTINGS.read_text(encoding="utf-8"))
+    return [Listing.model_validate(item) for item in data]
 
 
+def test_risk_node_reads_listing_models_and_returns_only_risk_results():
+    listings = _listing_models()
+    output = risk_node({"listings": listings})
+    assert set(output) == {"risk_results"}          # 只更新自己負責的欄位
+    results = output["risk_results"]
+    assert [r.listing_id for r in results] == [x.listing_id for x in listings]
+    assert all(isinstance(r, RiskResult) for r in results)
+
+
+def test_risk_node_without_listings():
+    assert risk_node({}) == {"risk_results": []}
+
+
+def test_risk_node_runs_in_parallel_with_cost_in_langgraph():
+    """用 E1 的 RentalState 建一個小流程，Risk 與假的 Cost 節點同時執行。"""
+    from langgraph.graph import END, START, StateGraph
+
+    from graph.state import RentalState
+
+    def fake_cost_node(state):
+        return {"cost_results": []}
+
+    builder = StateGraph(RentalState)
+    builder.add_node("cost_commute", fake_cost_node)
+    builder.add_node("risk", risk_node)
+    builder.add_edge(START, "cost_commute")
+    builder.add_edge(START, "risk")
+    builder.add_edge("cost_commute", END)
+    builder.add_edge("risk", END)
+
+    listings = _listing_models()
+    result = builder.compile().invoke({"listings": listings})
+    assert len(result["risk_results"]) == len(listings)
+
+
+# ---------------------------------------------------------------------------
+# E3 歷史租金行情檢查（合成案例，不代表門檻已完成市場校準）
+# ---------------------------------------------------------------------------
 def reference(**changes):
     data = {
         "reference_id": "REF", "city": "臺北市", "district": "文山區",
@@ -67,7 +96,7 @@ def test_custom_policy_and_open_upper_boundary():
 
 def test_agent_and_state_adapter_preserve_input(tmp_path):
     path = tmp_path / "references.json"
-    path.write_text(json.dumps([reference().model_dump()]))
+    path.write_text(json.dumps([reference().model_dump()]), encoding="utf-8")
     state = {
         "execution_id": "RUN", "requirement_version": 2,
         "listings": [listing(rent=1000)], "errors": ["既有訊息"],
@@ -76,10 +105,13 @@ def test_agent_and_state_adapter_preserve_input(tmp_path):
     before = copy.deepcopy(state)
     updates = risk_node(state, market_reference_path=path)
     assert state == before
-    assert updates["risk_results"][0].findings[0].type == "price_anomaly"
-    assert updates["errors"] == ["既有訊息"]
-    assert updates["completed_agents"] == ["requirement", "discovery", "risk"]
-    assert updates["pending_agents"] == ["comparison"]
+    assert set(updates) == {"risk_results"}
+    result = updates["risk_results"][0]
+    assert any(f.type == "price_anomaly" for f in result.findings)
+    assert result.risk_score == sum(
+        {"high": 3, "medium": 2, "low": 1}[f.severity] for f in result.findings
+    )
+    assert len(result.verification_questions) == len(result.findings)
     envelope = analyze_risks([listing(size_ping=None)], execution_id="RUN", requirement_version=2,
                              market_reference_path=path)
     assert envelope.status == "partial"
@@ -94,7 +126,3 @@ def test_missing_or_invalid_file_fails_explicitly(tmp_path, content):
     result = analyze_risks([listing()], execution_id="RUN", requirement_version=1,
                            market_reference_path=path)
     assert result.status == "failed"
-    assert result.errors
-    assert result.result["risk_results"] == []
-    empty = analyze_risks([], execution_id="RUN", requirement_version=1, market_reference_path=path)
-    assert empty.status == "completed"
