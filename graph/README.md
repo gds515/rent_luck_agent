@@ -1,5 +1,11 @@
 # graph/｜LangGraph 工作流程（E1）
 
+## 目前可執行的整合流程
+
+`start → requirement → discovery → [cost_commute ∥ risk] → comparison → finish`。需求不足或解析失敗時回傳追問或錯誤；查無房源時正常結束。成本與風險分支寫入不同狀態欄位，兩者結束後才比較。
+
+執行前請依根目錄 README 設定 Gemini 憑證並建立 SQLite；無 Routes 金鑰或地址精度不足時通勤維持未知。前端修改並重新提交需求時，需求版本遞增並重新執行流程。以下「第一階段」內容保留為開發紀錄。
+
 決定六個 Agent 的執行順序，以及它們之間共用的資料。
 
 | 檔案 | 做什麼 |

@@ -61,16 +61,22 @@ def _evaluate_single_item(
     elif listing.rent is not None:
         known_cost = float(listing.rent)
 
+    constraint_cost = (known_cost if requirement and requirement.total_monthly_budget_max is not None
+                       else listing.rent)
+    if requirement and requirement.total_monthly_budget_max is not None and cost_res and cost_res.unknown_cost_items:
+        if status != HardConstraintStatus.FAIL:
+            status = HardConstraintStatus.PENDING
+        unconfirmed.append("總月支出尚有未知項目，無法確認是否符合總預算")
     if budget is not None:
-        if known_cost is None:
+        if constraint_cost is None:
             if status != HardConstraintStatus.FAIL:
                 status = HardConstraintStatus.PENDING
             unconfirmed.append("月租金/總月支出未提供，需向房東確認")
-        elif known_cost > budget:
+        elif constraint_cost > budget:
             status = HardConstraintStatus.FAIL
-            disadvantages.append(f"月支出 NT${int(known_cost):,} 超出預算上限 NT${int(budget):,}")
+            disadvantages.append(f"費用 NT${int(constraint_cost):,} 超出預算上限 NT${int(budget):,}")
         else:
-            advantages.append(f"月支出 NT${int(known_cost):,} 符合預算上限")
+            advantages.append(f"費用 NT${int(constraint_cost):,} 符合預算上限")
 
     cost_score = normalize_cost(known_cost, budget) if budget is not None else (
         80.0 if known_cost is not None else None
@@ -116,7 +122,8 @@ def _evaluate_single_item(
         else:
             advantages.append(f"房型符合需求（{req_rt_label}）")
 
-    if requirement and requirement.pet_requirement in ("pets_allowed", "cats_allowed"):
+    if (requirement and requirement.pet_requirement in ("pets_allowed", "cats_allowed")
+            and not ({"pets_allowed", "cats_allowed"} & set(requirement.nice_to_have))):
         pet_policy = getattr(listing, "pet_policy", "unknown")
         if pet_policy == "not_allowed":
             status = HardConstraintStatus.FAIL
@@ -154,8 +161,12 @@ def _evaluate_single_item(
         for q in risk_res.verification_questions:
             if q not in unconfirmed:
                 unconfirmed.append(q)
+    else:
+        unconfirmed.append("風險分析結果缺失，需確認房源資訊")
+        if status != HardConstraintStatus.FAIL:
+            status = HardConstraintStatus.PENDING
 
-    info_score = round(max(10.0, min(100.0, info_score)), 2)
+    info_score = round(max(10.0, min(100.0, info_score)), 2) if risk_res is not None else None
 
     scores = DimensionScores(
         cost=cost_score,
@@ -200,7 +211,12 @@ def run_comparison(
 ) -> ComparisonResponse:
     """執行批次房源比價與排序，產出標準 ComparisonResponse。"""
     cost_map: Dict[str, CostResult] = {c.listing_id: c for c in (cost_results or [])}
-    commute_map: Dict[str, CommuteResult] = {c.listing_id: c for c in (commute_results or [])}
+    commute_map: Dict[str, CommuteResult] = {}
+    for commute in commute_results or []:
+        previous = commute_map.get(commute.listing_id)
+        if previous is None or (commute.duration_minutes is not None and
+                (previous.duration_minutes is None or commute.duration_minutes < previous.duration_minutes)):
+            commute_map[commute.listing_id] = commute
     risk_map: Dict[str, RiskResult] = {r.listing_id: r for r in (risk_results or [])}
 
     evaluated: List[ComparisonItemResult] = []

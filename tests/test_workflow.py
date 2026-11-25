@@ -1,117 +1,94 @@
-"""
-E1 - Supervisor & LangGraph Workflow Tests
-
-測試項目：
-1. 測試 LangGraph 是否能正確啟動完整的 Multi-Agent 流程。
-2. 測試 Supervisor 是否能依照流程正確調用各 Agent。
-3. 測試 Requirement Agent 的輸出是否正確傳遞給 Discovery Agent。
-4. 測試房源搜尋結果是否正確傳遞給 Cost、Risk Agent。
-5. 測試 Cost、Risk 結果是否正確傳遞給 Comparison Agent。
-6. 測試各 Agent 之間的資料是否符合統一的 Pydantic Schemas。
-7. 測試正常租屋需求是否能完成完整推薦流程。
-8. 測試使用者需求資訊不足時，是否能正確進入澄清流程。
-9. 測試沒有符合條件的房源時，是否能正確結束流程。
-10. 測試單一 Agent 執行失敗時，Supervisor 是否能妥善處理。
-11. 測試 Gemini API 發生錯誤或逾時時的處理方式。
-12. 測試完整流程是否能產生符合格式的最終推薦結果。
-13. 使用 data/ 中的 E2E 測試案例，驗證完整系統輸出。
-
-TODO:
-- E1 完成 LangGraph 與 Supervisor 整合後補上 pytest 測試。
-- 測試應使用 Mock Agent 與 Mock LLM，避免依賴真實 Gemini API。
-- 完整整合測試應另外確認各 Agent 能正常協作。
-"""
-
-
-"""
-E1 - Minimal LangGraph Tests.
-
-本週先驗證最小 Graph 與 Shared State。
-完整 Multi-Agent 整合測試留待後續開發。
-"""
-
+﻿"""End-to-end workflow tests using real agents and an isolated SQLite database."""
+import json
+from pathlib import Path
 import pytest
-
 from graph.workflow import build_graph
-from schemas.requirement import Requirement
+from schemas.nested import Requirementgroundtruthrecordexpected
 from schemas.listing import Listing
+from services.database import initialize_database, upsert_listings
 
+ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
-def initial_state():
-    return {
-        "execution_id": "RUN001",
-        "requirement_version": 1,
-        "raw_input": "我想找政大附近月租10000元以下的套房",
-    }
+def extracted():
+    data = json.loads((ROOT / 'data/requirements/requirement_ground_truth.json').read_text(encoding='utf-8'))[0]['expected']
+    data.update(rent_budget_max=15000, total_monthly_budget_max=None, room_type='independent_studio',
+                pet_requirement=None, commute_is_hard_constraint=False, preferred_areas=[], must_have=[], nice_to_have=[], clarification_questions=[])
+    return Requirementgroundtruthrecordexpected.model_validate(data)
 
+@pytest.fixture
+def db(tmp_path):
+    path = tmp_path / 'listings.db'
+    initialize_database(path)
+    raw = json.loads((ROOT / 'data/listings/processed/sample_listings_202609.json').read_text(encoding='utf-8'))
+    sources = json.loads((ROOT / 'data/listings/source_metadata.json').read_text(encoding='utf-8'))
+    upsert_listings([Listing.model_validate(x) for x in raw], sources, db_path=path)
+    return path
 
-def test_graph_runs(initial_state):
-    """測試 Graph 能成功執行到 END。"""
+@pytest.fixture
+def initial():
+    return {'execution_id': 'test', 'requirement_version': 1, 'raw_input': '月租 15000 以下獨立套房'}
 
-    graph = build_graph()
-    result = graph.invoke(initial_state)
+def test_full_workflow(db, extracted, initial, monkeypatch):
+    monkeypatch.setenv('RISK_AGENT_USE_LLM', '0')
+    monkeypatch.delenv('GOOGLE_MAPS_API_KEY', raising=False)
+    result = build_graph(db_path=db, extractor=lambda _: extracted).invoke(initial)
+    assert result['workflow_status'] in ('completed', 'partial')
+    assert set(result['completed_agents']) == {'requirement', 'discovery', 'cost_commute', 'risk', 'comparison'}
+    ids = {x.listing_id for x in result['listings']}
+    assert ids and ids == {x.listing_id for x in result['cost_results']} == {x.listing_id for x in result['risk_results']}
+    assert ids == {x.listing_id for x in result['comparison_result'].results}
+    assert all(x.total_score is None for x in result['comparison_result'].results)
+    assert result['decision_report']['listing_count'] == len(ids)
 
-    assert result["workflow_status"] == "partial"
+def test_missing_budget_asks_before_search(db, extracted, initial):
+    extracted.rent_budget_max = None
+    result = build_graph(db_path=db, extractor=lambda _: extracted).invoke(initial)
+    assert result['workflow_status'] == 'needs_input'
+    assert result['clarification_questions'] and not result['listings']
 
+def test_missing_database_reports_failure(tmp_path, extracted, initial):
+    result = build_graph(db_path=tmp_path / 'missing.db', extractor=lambda _: extracted).invoke(initial)
+    assert result['workflow_status'] == 'failed' and result['errors']
+    assert 'comparison' in result['pending_agents']
 
-def test_requirement_state(initial_state):
-    """測試 Requirement Node 正確寫入 State。"""
+def test_no_matches_ends_normally(db, extracted, initial):
+    extracted.rent_budget_max = 1
+    result = build_graph(db_path=db, extractor=lambda _: extracted).invoke(initial)
+    assert not result['listings'] and result['comparison_result'] is None
+    assert result['workflow_status'] == 'completed'
 
-    graph = build_graph()
-    result = graph.invoke(initial_state)
+def test_gemini_failure_is_reported(db, initial):
+    def fail(_):
+        raise RuntimeError('model unavailable')
+    result = build_graph(db_path=db, extractor=fail).invoke(initial)
+    assert result['workflow_status'] == 'failed' and result['errors']
 
-    assert isinstance(result["requirement"], Requirement)
-    assert result["requirement"].raw_input == initial_state["raw_input"]
+def test_empty_input_raises(initial):
+    initial['raw_input'] = ''
+    with pytest.raises(ValueError, match='raw_input'):
+        build_graph().invoke(initial)
 
+def test_risk_failure_keeps_results_pending(db, extracted, initial, monkeypatch):
+    monkeypatch.setenv('RISK_AGENT_USE_LLM', '0')
+    def fail(*args, **kwargs):
+        raise RuntimeError('risk unavailable')
+    monkeypatch.setattr('agents.risk_agent.run_risk_agent', fail)
+    result = build_graph(db_path=db, extractor=lambda _: extracted).invoke(initial)
+    assert result['workflow_status'] == 'partial'
+    assert result['errors'] and result['comparison_result']
+    assert all(x.category.value != 'recommended' for x in result['comparison_result'].results)
 
-def test_discovery_state(initial_state):
-    """測試 Discovery Node 正確傳遞房源資料。"""
-
-    graph = build_graph()
-    result = graph.invoke(initial_state)
-
-    assert len(result["listings"]) == 2
-    assert all(
-        isinstance(listing, Listing)
-        for listing in result["listings"]
-    )
-
-    assert all(
-        listing.listing_id
-        for listing in result["listings"]
-    )
-
-
-def test_supervisor_state(initial_state):
-    """測試 Supervisor 正確管理執行資訊。"""
-
-    graph = build_graph()
-    result = graph.invoke(initial_state)
-
-    assert result["execution_id"] == "RUN001"
-    assert result["requirement_version"] == 1
-
-    assert result["current_agent"] == "supervisor"
-
-    assert result["completed_agents"] == [
-        "requirement",
-        "discovery",
-    ]
-
-    assert "cost_commute" in result["pending_agents"]
-    assert "risk" in result["pending_agents"]
-    assert "comparison" in result["pending_agents"]
-
-
-def test_empty_input_raises_error():
-    """測試空白需求不會繼續執行。"""
-
-    graph = build_graph()
-
-    with pytest.raises(ValueError, match="raw_input"):
-        graph.invoke({
-            "execution_id": "RUN002",
-            "requirement_version": 1,
-            "raw_input": "",
-        })
+def test_streamlit_submission_runs_workflow(db, extracted, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    import graph.workflow as workflow
+    monkeypatch.setenv('RISK_AGENT_USE_LLM', '0')
+    monkeypatch.delenv('GOOGLE_MAPS_API_KEY', raising=False)
+    original = workflow.build_graph
+    monkeypatch.setattr(workflow, 'build_graph', lambda: original(db_path=db, extractor=lambda _: extracted))
+    app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30).run()
+    app.text_area[0].input('月租 15000 以下獨立套房')
+    app.button[0].click().run()
+    assert not app.exception
+    assert len(app.tabs) == 4
+    assert any('分析狀態' in heading.value for heading in app.subheader)

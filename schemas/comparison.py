@@ -42,6 +42,10 @@ class ComparisonResponse(BaseModel):
     results: List[ComparisonItemResult]
 
 
+class SampleComparisonItem(ComparisonItemResult):
+    title: str
+
+
 # ============================================================
 # Comparison Dataset Validation Models
 # 用於驗證 data/comparison/ 中的 JSON 測試資料

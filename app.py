@@ -1,110 +1,90 @@
-        if len(picked_labels) < 2:
-            st.warning("請至少選擇 2 間房源進行並排比較。")
-        else:
-            picked_items = [option_map[lbl] for lbl in picked_labels]
-            comp_rows = {
-                "房源編號": [it.get("id") for it in picked_items],
-                "分類狀態": [
-                    "🟢 推薦" if it.get("category") == "recommended" else "🟡 待核實"
-                    for it in picked_items
-                ],
-                "MCDA 綜合評分": [
-                    f"{it['mcda_score']:.1f} 分" if it.get("mcda_score") is not None else "待補齊維度 (Null)"
-                    for it in picked_items
-                ],
-                "月租金 (NTD)": [
-                    f"NT$ {it['rent']:,}" if it.get("rent") is not None else "未提供"
-                    for it in picked_items
-                ],
-                "坪數 (坪)": [
-                    f"{it['size_ping']} 坪" if it.get("size_ping") is not None else "未詳"
-                    for it in picked_items
-                ],
-                "單坪租金": [
-                    f"NT$ {int(it['rent'] / it['size_ping']):,}/坪"
-                    if (it.get("rent") and it.get("size_ping") and it["size_ping"] > 0)
-                    else "—"
-                    for it in picked_items
-                ],
-                "費用維度得分": [str((it.get("scores") or {}).get("cost") or "—") for it in picked_items],
-                "通勤維度得分": [str((it.get("scores") or {}).get("commute") or "—") for it in picked_items],
-                "偏好維度得分": [str((it.get("scores") or {}).get("preferences") or "—") for it in picked_items],
-                "資訊完整度得分": [str((it.get("scores") or {}).get("information_quality") or "—") for it in picked_items],
-                "地址位置": [it.get("address") or "臺北市文山區" for it in picked_items],
-                "待確認提醒事項": [
-                    "；".join(it.get("pending_checks") or ["無缺漏"])
-                    for it in picked_items
-                ],
-            }
-            col_names = [f"選項 {i+1}: {it.get('title', '')[:16]}..." for i, it in enumerate(picked_items)]
-            df_comp = pd.DataFrame(comp_rows, index=col_names).T
-            st.dataframe(df_comp, use_container_width=True)
+﻿"""租事大吉：以 LangGraph 執行租屋分析並顯示決策報告。"""
+import uuid
+from pathlib import Path
 
-with tab3:
-    if not conf_list:
-        st.info("目前無待確認房源。")
-    st.caption("依據嚴格 Null Defense 原則，關鍵欄位缺失之房源不強制補零，全數歸入待核實清單供看屋前確認。")
-    for item in conf_list[:display_limit]:
-        rent_str = f"NT$ {item.get('rent'):,}" if item.get("rent") else "面議 / 未提供"
-        ping_str = f"{item.get('size_ping')} 坪" if item.get("size_ping") else "未詳"
-        st.markdown(f"""
-        <div class="mag-card">
-            <div class="mag-top">
-                <span class="pill-amber">⚠️ 資訊待核實 (Null Defense)</span>
-                <span style="font-size:0.95rem; color:#64748b; font-weight:600;">ID: {item.get('id')}</span>
-            </div>
-            <div class="mag-title">{item.get('title')}</div>
-            <div class="highlight-metrics">
-                <div>
-                    <span class="hm-item-label">申報月租金</span>
-                    <span class="hm-item-val">{rent_str}</span>
-                </div>
-                <div>
-                    <span class="hm-item-label">申報坪數</span>
-                    <span class="hm-item-val">{ping_str}</span>
-                </div>
-                <div>
-                    <span class="hm-item-label">所在位置</span>
-                    <span class="hm-item-val" style="font-size:1.15rem;">{item.get('address') or '臺北市文山區'}</span>
-                </div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-        checks = item.get("pending_checks") or ["需致電房東確認詳細細節"]
-        with st.expander(f"📞 展開看屋前確認清單 ({item.get('id')})", expanded=False):
-            for check in checks:
-                st.write(f"- [ ] {check}")
-    if len(conf_list) > display_limit:
-        st.info(f"尚有 {len(conf_list) - display_limit} 筆待核實房源未展開。")
+import pandas as pd
+import streamlit as st
 
-with tab4:
-    if not excl_list:
-        st.info("目前無排除房源。")
-    for item in excl_list[:display_limit]:
-        rent_str = f"NT$ {item.get('rent'):,}" if item.get("rent") else "未提供"
-        st.markdown(f"""
-        <div class="mag-card">
-            <div class="mag-top">
-                <span class="pill-red">⛔ 硬約束排除</span>
-                <span style="font-size:0.95rem; color:#64748b; font-weight:600;">ID: {item.get('id')}</span>
-            </div>
-            <div class="mag-title">{item.get('title')}</div>
-            <div class="highlight-metrics">
-                <div>
-                    <span class="hm-item-label">申報月租金</span>
-                    <span class="hm-item-val">{rent_str}</span>
-                </div>
-                <div>
-                    <span class="hm-item-label">排除原因</span>
-                    <span class="hm-item-val" style="font-size:1.15rem; color:#b91c1c !important;">{', '.join(item.get('exclusion_reasons', ['未符條件']))}</span>
-                </div>
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+from graph.workflow import build_graph
+from services.database import DEFAULT_DB_PATH
 
-st.markdown("""
-<div class="brand-footer">
-    <div><strong>RentLuck 租事大吉</strong> · 多代理人智慧租屋決策系統 (Multi-Agent MCDA Engine)</div>
-    <div>E6 Comparison &amp; Decision UI · Powered by LangGraph &amp; SQLite</div>
-</div>
-""", unsafe_allow_html=True)
+st.set_page_config(page_title="租事大吉", page_icon="🏠", layout="wide")
+st.title("🏠 租事大吉")
+st.caption("房源為歷史資料，非即時空房；費用與通勤未知時請向房東確認。")
+
+if not Path(DEFAULT_DB_PATH).exists():
+    st.warning("尚未建立房源資料庫。請先執行：python -m scripts.build_listings_db")
+
+st.subheader("告訴我們你的租屋需求")
+st.caption("例如：政大附近，月租 15000 元以下的獨立套房，搭公車通勤 30 分鐘內。")
+with st.form("search"):
+    raw_input = st.text_area("租屋需求", value=st.session_state.get("previous_input", ""), height=120)
+    submitted = st.form_submit_button("開始分析", type="primary")
+
+if submitted:
+    if not raw_input.strip():
+        st.error("請先輸入租屋需求。")
+    else:
+        version = st.session_state.get("requirement_version", 0) + 1
+        st.session_state["requirement_version"] = version
+        st.session_state["previous_input"] = raw_input
+        try:
+            with st.spinner("正在解析需求並分析房源…"):
+                st.session_state["result"] = build_graph().invoke({"execution_id": uuid.uuid4().hex,
+                    "requirement_version": version, "raw_input": raw_input})
+        except Exception as error:
+            st.session_state.pop("result", None)
+            st.error(f"執行流程時發生錯誤：{error}")
+
+result = st.session_state.get("result")
+if result:
+    labels = {"completed": "完成", "partial": "部分完成", "needs_input": "需要補充需求", "failed": "執行失敗"}
+    st.subheader(f"分析狀態：{labels.get(result['workflow_status'], result['workflow_status'])}")
+    if result.get("clarification_questions"):
+        st.info("請在上方需求中補充以下資訊後重新分析：\n\n" + "\n".join(f"- {q}" for q in result["clarification_questions"]))
+    for error in result.get("errors", []):
+        st.warning(error)
+    requirement = result.get("requirement")
+    if requirement:
+        with st.expander("查看解析後的需求"):
+            st.json(requirement.model_dump(mode="json"))
+    comparison = result.get("comparison_result")
+    if comparison:
+        listings = {x.listing_id: x for x in result.get("listings", [])}
+        costs = {x.listing_id: x for x in result.get("cost_results", [])}
+        commutes = {}
+        for item in result.get("commute_results", []):
+            commutes.setdefault(item.listing_id, []).append(item)
+        risks = {x.listing_id: x for x in result.get("risk_results", [])}
+        categories = [("recommended", "推薦"), ("needs_confirmation", "待確認"), ("excluded", "排除")]
+        tabs = st.tabs([f"{label}（{sum(x.category.value == key for x in comparison.results)}）" for key, label in categories] + ["比較表"])
+        rows = []
+        for item in comparison.results:
+            listing = listings[item.listing_id]
+            cost = costs.get(item.listing_id)
+            available = [c for c in commutes.get(item.listing_id, []) if c.duration_minutes is not None]
+            duration = min((c.duration_minutes for c in available), default=None)
+            rows.append({"房源": listing.title, "編號": listing.listing_id, "分類": item.category.value,
+                "排名": item.rank, "分數": item.total_score, "租金": listing.rent,
+                "已知月支出": cost.known_monthly_cost if cost else None, "通勤分鐘": duration})
+            index = next(i for i, (key, _) in enumerate(categories) if item.category.value == key)
+            with tabs[index]:
+                with st.container(border=True):
+                    st.markdown(f"### {listing.title} · {listing.listing_id}")
+                    st.write(f"租金：{'未提供' if listing.rent is None else f'NT$ {listing.rent:,}'}　｜　坪數：{listing.size_ping if listing.size_ping is not None else '未提供'}　｜　排名：{item.rank or '—'}")
+                    st.write(item.recommendation_reason)
+                    if cost:
+                        st.write(f"已知每月支出：NT$ {cost.known_monthly_cost:,}；已知入住資金：NT$ {cost.move_in_funds_known:,}")
+                    for commute in commutes.get(item.listing_id, []):
+                        st.write(f"通勤（{commute.mode}）：{str(commute.duration_minutes) + ' 分鐘' if commute.duration_minutes is not None else '未知'}（{commute.status}）")
+                    for text in item.advantages + item.disadvantages + item.unconfirmed_constraints:
+                        st.write(f"- {text}")
+                    if listing.source_url:
+                        st.link_button("查看資料來源", listing.source_url)
+        with tabs[3]:
+            if rows:
+                st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+            else:
+                st.info("沒有符合初步條件的房源。")
+    elif result["workflow_status"] == "completed" and not result.get("listings"):
+        st.info("查無符合初步條件的房源，請調整需求後再試。")

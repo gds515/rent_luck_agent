@@ -1512,6 +1512,7 @@ name = "rent-luck-agent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "google-auth" },
     { name = "langchain-google-genai" },
     { name = "langgraph" },
     { name = "pandas" },
@@ -1527,6 +1528,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "google-auth", specifier = ">=2.62.0" },
     { name = "langchain-google-genai", specifier = ">=4.4.2" },
     { name = "langgraph", specifier = ">=1.2.16" },
     { name = "pandas", specifier = ">=3.0.6" },
