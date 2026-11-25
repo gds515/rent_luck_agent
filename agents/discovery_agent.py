@@ -170,7 +170,7 @@ def discover_listings(
         envelope.errors = [f"Discovery 查詢失敗：{error}"]
         if isinstance(error, (OSError, sqlite3.Error)):
             path = Path(db_path).resolve()
-            envelope.errors.append(
+            envelope.errors[0] += (
                 f"資料庫路徑：{path}；檔案{'存在' if path.is_file() else '不存在'}。"
                 "請檢查啟動的專案位置與檔案讀取權限。"
             )
