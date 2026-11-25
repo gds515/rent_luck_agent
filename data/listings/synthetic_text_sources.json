@@ -1,0 +1,12 @@
+[
+  {
+    "source_id": "SRC-E3-SYN-TEXT-202611",
+    "source_name": "E3 自行設計房源文字測試資料",
+    "source_type": "synthetic",
+    "url": null,
+    "dataset_period": "2026-11",
+    "downloaded_at": null,
+    "license": "not_applicable",
+    "notes": "E3 為文字處理與介接測試自行設計的30筆房源；非原始公開刊登、非真實可租物件，無個人聯絡資料或精確地址。情境名稱僅為設計索引，未經E5人工審核，不是風險ground truth。僅匯入獨立測試資料庫，不混入1290筆公開房源或行情統計。 僅屬測試素材，不代表已完成真實房源敘述蒐集或真實資料workflow驗證。"
+  }
+]

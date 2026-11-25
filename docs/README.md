@@ -27,6 +27,8 @@
 | --- | --- |
 | [組員重建 SQLite 操作指南](e3_sqlite_runbook.md) | 完整 CSV 放置、單一入口建庫、驗證報告、來源授權與欄位對照 |
 | [E3 行情與 E5 價格檢查操作指南](market_reference_runbook.md) | 坪數分組、真實行情、統計重現、判斷門檻、E3→E5 串接與修改清單 |
+| [E3 房源欄位對照](e3_listing_field_mapping.md) | 原始CSV→Listing的完整對應、房型設備代碼與未知資訊規則 |
+| [E3 W5 測試素材與進度](e3_w5_handoff.md) | 30筆合成測試素材、介面驗證、真實敘述待補與後續流程接入方式 |
 
 ## 之後要寫的技術文件
 

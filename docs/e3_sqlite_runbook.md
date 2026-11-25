@@ -60,3 +60,10 @@ uv run --frozen python -m scripts.verify_listings \
 ```
 
 看到 `status` 為 `passed`、`listing_count` 為 `1290`，且 `checks` 全部為 `true`，即完成。
+
+## 4. 欄位與文字資料交付
+
+- [原始欄位 → 標準房源欄位對照](e3_listing_field_mapping.md)：來源代碼、金額、座標、房型、設備與缺值規則。
+- [E3 W5 交付與文字案例](e3_w5_handoff.md)：30筆合成描述、獨立驗收指令、介面與後續整合分工。
+
+文字案例請使用獨立測試DB，勿匯入上述固定版本的正式房源DB，避免影響1290筆版本驗證與行情。
