@@ -39,3 +39,10 @@ class RiskResult(StrictModel):
     listing_id: str
     findings: list[RiskFinding] = Field(default_factory=list)
     verification_questions: list[str] = Field(default_factory=list)
+
+
+class PriceAnomalyPolicy(StrictModel):
+    """可調整的初始啟發式門檻，並非已校準的市場標準。"""
+    min_sample_size: int = Field(default=20, ge=1)
+    low_ratio: float = Field(default=0.6, gt=0, lt=1, allow_inf_nan=False)
+    high_ratio: float = Field(default=1.6, gt=1, allow_inf_nan=False)
