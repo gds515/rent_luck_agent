@@ -15,6 +15,7 @@ uv run --frozen python -m scripts.build_listings_db \
 | --- | --- |
 | `build_listings_db.py` | 單一入口：版本核對、匯入、驗證、替換與報告 |
 | `build_market_reference.py` | 唯讀完整版本 DB，分組統計歷史行情並輸出 JSON |
+| `verify_e3_handoff.py` | 用30筆合成測試素材及暫存SQLite驗證E3介面，無須其他Agent |
 | `init_db.py` | 建立 SQLite 資料庫與資料表 |
 | `clean_listings.py` | 原始 CSV 篩選、轉換、去重並輸出標準 CSV |
 | `import_listings.py` | 標準 CSV 或 JSON 經驗證後，以交易 UPSERT 匯入 |
@@ -36,3 +37,11 @@ uv run --frozen python -m scripts.build_market_reference \
 ```
 
 產出 `data/listings/market_reference.json`，與 Schema、統計程式一起提交 Git。行情程式預設核對完整版本，僅唯讀 SQLite。分組、門檻、E5 呼叫與更新方式見 [行情操作指南](../docs/market_reference_runbook.md)。
+
+## E3 獨立交付驗收
+
+```bash
+uv run --frozen python -m scripts.verify_e3_handoff
+```
+
+使用獨立的暫存資料庫，驗證30筆合成測試素材完整保存、9種搜尋與例外情境，輸出JSON報告。報告明示真實敘述蒐集與完整流程驗證仍待完成。所有案例通過時退出碼為0，不需要API金鑰或其他Agent，不變更既有SQLite。詳見 [W5測試素材與進度文件](../docs/e3_w5_handoff.md)。
