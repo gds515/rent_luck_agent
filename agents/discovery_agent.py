@@ -53,8 +53,10 @@ def check_constraints(
             return "fail", []
 
     must_have = set(requirement.must_have)
-    needs_pet = requirement.pet_requirement in ("cats_allowed", "pets_allowed")
-    needs_pet = needs_pet or bool(must_have & {"cats_allowed", "pets_allowed"})
+    pet_terms = {"cats_allowed", "pets_allowed"}
+    needs_pet = bool(must_have & pet_terms) or (
+        requirement.pet_requirement in pet_terms and not (set(requirement.nice_to_have) & pet_terms)
+    )
     if needs_pet:
         if listing.pet_policy == "not_allowed":
             return "fail", []
@@ -166,6 +168,12 @@ def discover_listings(
     except (OSError, sqlite3.Error, ValueError) as error:
         envelope.status = "failed"
         envelope.errors = [f"Discovery 查詢失敗：{error}"]
+        if isinstance(error, (OSError, sqlite3.Error)):
+            path = Path(db_path).resolve()
+            envelope.errors.append(
+                f"資料庫路徑：{path}；檔案{'存在' if path.is_file() else '不存在'}。"
+                "請檢查啟動的專案位置與檔案讀取權限。"
+            )
         result["message"] = "無法完成房源查詢，請檢查需求及 SQLite 初始化／匯入結果。"
     return envelope
 

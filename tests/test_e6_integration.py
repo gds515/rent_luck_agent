@@ -73,6 +73,7 @@ def test_comparison_node_end_to_end_with_null_defense():
         "risk_results": [
             RiskResult(
                 listing_id="L1",
+                risk_level="low", risk_score=1,
                 findings=[RiskFinding(type="needs_confirmation", severity="low", field="electricity", message="電費計價未明")],
                 verification_questions=["請確認一度電多少錢？"],
             )

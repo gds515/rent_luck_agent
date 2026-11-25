@@ -1,6 +1,17 @@
+
 # graph/｜LangGraph 工作流程（E1）
 
-2026-11-12 新增 `build_database_graph(db_path=...)`：接收結構化 Requirement，執行真正的 SQLite E3 搜尋與 E5 歷史價格檢查，包含需求不足、搜尋失敗、行情失敗與空結果分支。E4/E6 尚未完成，因此結果仍為 partial。原本 `build_graph()` 與以下最小 Mock 示範保留；完整範例見 [行情操作指南](../docs/market_reference_runbook.md)。
+## 目前可執行的整合流程
+
+`start → requirement → discovery → [cost_commute ∥ risk] → comparison → finish`。
+
+需求不足或解析失敗時回傳追問或錯誤；查無房源時正常結束。成本與風險分支寫入不同狀態欄位，兩者結束後才比較。
+
+執行前請依根目錄 README 設定 Gemini 憑證並建立 SQLite；無 Routes 金鑰或地址精度不足時通勤維持未知。前端修改並重新提交需求時，需求版本遞增並重新執行流程。
+
+以下各階段內容保留為開發紀錄。
+
+## 模組說明
 
 決定六個 Agent 的執行順序，以及它們之間共用的資料。
 
@@ -30,7 +41,22 @@
 - Cost 和 Risk 同時完成時，各自寫入不同的 State key（`cost_results`、`risk_results`），不要互相覆蓋。
 - 其他組員不需要改這個資料夾。想改流程請找 E1。
 
-## E1 11/5 第一階段：Shared State 與最小 Graph
+## 2026-11-12：SQLite 與歷史行情整合（開發紀錄）
+
+新增 `build_database_graph(db_path=...)`：
+
+- 接收結構化 Requirement。
+- 執行真正的 SQLite E3 搜尋。
+- 執行 E5 歷史價格檢查。
+- 包含需求不足、搜尋失敗、行情失敗與空結果分支。
+
+此階段 E4/E6 尚未完成，因此當時的結果仍為 partial。
+
+此階段保留原本的 `build_graph()` 與最小 Mock 示範。
+
+完整範例見 [行情操作指南](../docs/market_reference_runbook.md)。
+
+## E1 11/5 第一階段：Shared State 與最小 Graph（開發紀錄）
 
 ### 本週目標
 
@@ -83,7 +109,7 @@ uv run pytest tests/test_workflow.py -v
 uv run pytest -v
 ```
 
-### 目前限制
+### 第一階段限制
 
 1. Requirement Node 只保留原始需求，尚未呼叫 Gemini 解析。
 2. Discovery Node 使用現有的 JSON 示意房源，不進行 SQLite 搜尋或真正的條件篩選。
@@ -100,7 +126,7 @@ uv run pytest -v
 - Cost 與 Risk 平行執行時應避免同時修改相同 State Key。
 - 共用 State 的結構變更須由 E1 與受影響組員確認。
 
-### 下一階段
+### 下一階段（第一階段規劃）
 
 - 將 Mock Requirement 替換成 E2 真正的 Agent。
 - 將 Mock Discovery 替換成 E3 SQLite 查詢。

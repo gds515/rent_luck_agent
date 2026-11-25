@@ -2,14 +2,19 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 import json
 import math
 import os
+from pathlib import Path
+from threading import Lock
 import time
 import urllib.error
 import urllib.request
 
 from dotenv import load_dotenv
+from google.auth.transport.requests import Request
+from google.oauth2 import service_account
 
 from schemas.base import LocationPrecision, TransportMode
 from schemas.cost_commute import CommuteResult
@@ -24,6 +29,26 @@ TRAVEL_MODES = {"transit": "TRANSIT", "walk": "WALK", "drive": "DRIVE", "bicycle
 QUERYABLE_PRECISION = {"exact": False, "approximate": True, "street": True}
 TAIPEI = timezone(timedelta(hours=8))
 RETRY_DELAY = 1.0  # 暫時性錯誤重試前等待的秒數
+VERTEX_CREDENTIALS_PATH = Path(__file__).resolve().parent.parent / "vertex.json"
+OAUTH_SCOPE = "https://www.googleapis.com/auth/cloud-platform"
+_credentials_lock = Lock()
+
+
+@lru_cache(maxsize=1)
+def _service_credentials(path: str):
+    return service_account.Credentials.from_service_account_file(path, scopes=[OAUTH_SCOPE])
+
+
+def _vertex_headers() -> dict[str, str]:
+    """使用專案服務帳戶取得 OAuth token；不回傳或記錄憑證內容。"""
+    with _credentials_lock:
+        credentials = _service_credentials(str(VERTEX_CREDENTIALS_PATH))
+        if not credentials.valid:
+            credentials.refresh(Request())
+        project = credentials.quota_project_id or credentials.project_id
+        if not credentials.token or not project:
+            raise ValueError("服務帳戶缺少 token 或專案 ID")
+        return {"Authorization": f"Bearer {credentials.token}", "X-Goog-User-Project": project}
 
 
 def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
@@ -86,7 +111,7 @@ def query_commute(
     """
     查詢房源到政大的通勤時間。
 
-    地址不足時不呼叫 API；沒有金鑰時回報 not_queried；
+    地址不足時不呼叫 API；沒有金鑰或服務帳戶憑證時回報 not_queried；
     API 錯誤、逾時或回應不完整回報 failed；查無路線回報 no_route。
     失敗原因會加入 errors（若有提供）。
     """
@@ -109,8 +134,16 @@ def query_commute(
     is_approximate = QUERYABLE_PRECISION[precision]
 
     api_key = api_key or os.getenv("GOOGLE_MAPS_API_KEY")
-    if not api_key:
+    if not api_key and not VERTEX_CREDENTIALS_PATH.is_file():
         return result("not_queried", is_approximate=is_approximate)
+
+    if api_key:
+        auth_headers = {"X-Goog-Api-Key": api_key}
+    else:
+        try:
+            auth_headers = _vertex_headers()
+        except Exception:
+            return fail("無法使用 vertex.json 取得存取權杖，請檢查服務帳戶憑證、網路與權限")
 
     body = {
         "origin": origin,
@@ -123,14 +156,14 @@ def query_commute(
         body["departureTime"] = _departure(departure_time)
     headers = {
         "Content-Type": "application/json",
-        "X-Goog-Api-Key": api_key,
+        **auth_headers,
         "X-Goog-FieldMask": "routes.duration,routes.distanceMeters",
     }
     try:
         data = _post_with_retry(ROUTES_URL, body, headers, timeout)
     except urllib.error.HTTPError as error:
         if error.code < 500:
-            return fail(f"HTTP {error.code}，請檢查 GOOGLE_MAPS_API_KEY 及 Routes API 是否啟用（重試無效）")
+            return fail(f"HTTP {error.code}，請檢查驗證憑證、專案權限、計費及 Routes API 是否啟用（重試無效）")
         return fail(f"HTTP {error.code}，Google 端暫時性錯誤，已自動重試一次，可稍後重試")
     except (urllib.error.URLError, TimeoutError) as error:
         return fail(f"連線失敗或逾時（{error}），已自動重試一次，可稍後重試")

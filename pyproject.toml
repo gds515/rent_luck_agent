@@ -5,6 +5,7 @@ description = "租事大吉：基於 Multi-Agent 的智慧租屋整合決策系�
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "google-auth>=2.62.0",
     "langchain-google-genai>=4.4.2",
     "langgraph>=1.2.16",
     "pandas>=3.0.6",

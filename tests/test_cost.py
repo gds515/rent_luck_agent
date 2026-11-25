@@ -112,6 +112,7 @@ def test_completed_route_uses_coordinates_and_rounds_up(mock_routes):
 
 def test_missing_api_key_is_not_queried(mock_routes, monkeypatch):
     monkeypatch.delenv("GOOGLE_MAPS_API_KEY", raising=False)
+    monkeypatch.setattr(routes_tool, "VERTEX_CREDENTIALS_PATH", Path("missing-test-vertex.json"))
     calls = mock_routes(AssertionError("不應呼叫 API"))
     result = routes_tool.query_commute("L1", address="臺北市文山區指南路二段64號", precision="exact")
     assert result.status == "not_queried"
@@ -241,3 +242,61 @@ def test_node_updates_state(mock_routes, monkeypatch):
     # 沒有需求資料時視為未指定交通方式：2 間 × 4 種
     assert [c.status for c in updates["commute_results"]] == ["failed"] * 8
     assert updates["errors"][0] == "既有錯誤" and len(updates["errors"]) == 1 + 8
+
+def test_routes_service_account_oauth(monkeypatch, tmp_path):
+    credential_path = tmp_path / 'vertex.json'
+    credential_path.write_text('{}', encoding='utf-8')
+    monkeypatch.setattr(routes_tool, 'VERTEX_CREDENTIALS_PATH', credential_path)
+    monkeypatch.delenv('GOOGLE_MAPS_API_KEY', raising=False)
+    class Credentials:
+        valid = False
+        token = None
+        project_id = 'test-project'
+        quota_project_id = None
+        def refresh(self, request):
+            self.token = 'fake-token'
+            self.valid = True
+    credentials = Credentials()
+    created = []
+    def load(path, scopes):
+        created.append((path, scopes))
+        return credentials
+    monkeypatch.setattr(routes_tool.service_account.Credentials, 'from_service_account_file', load)
+    headers = []
+    def post(url, body, request_headers, timeout):
+        headers.append(request_headers)
+        return ROUTE
+    monkeypatch.setattr(routes_tool, '_post', post)
+    for _ in range(2):
+        result = routes_tool.query_commute('L1', address='臺北市文山區', precision='street')
+        assert result.status == 'completed' and result.duration_minutes == 13
+    assert len(created) == 1 and created[0][1] == [routes_tool.OAUTH_SCOPE]
+    assert headers[0]['Authorization'] == 'Bearer fake-token'
+    assert headers[0]['X-Goog-User-Project'] == 'test-project'
+    assert 'X-Goog-Api-Key' not in headers[0]
+
+
+def test_routes_api_key_takes_precedence(monkeypatch, tmp_path):
+    path = tmp_path / 'vertex.json'
+    path.write_text('{}', encoding='utf-8')
+    monkeypatch.setattr(routes_tool, 'VERTEX_CREDENTIALS_PATH', path)
+    monkeypatch.setenv('GOOGLE_MAPS_API_KEY', 'fake-key')
+    monkeypatch.setattr(routes_tool, '_vertex_headers', lambda: pytest.fail('OAuth should not be used'))
+    headers = []
+    monkeypatch.setattr(routes_tool, '_post', lambda url, body, h, timeout: headers.append(h) or ROUTE)
+    assert routes_tool.query_commute('L1', address='臺北市', precision='street').status == 'completed'
+    assert headers[0]['X-Goog-Api-Key'] == 'fake-key'
+
+
+def test_routes_oauth_failure_does_not_expose_secrets(monkeypatch, tmp_path):
+    path = tmp_path / 'vertex.json'
+    path.write_text('{}', encoding='utf-8')
+    monkeypatch.setattr(routes_tool, 'VERTEX_CREDENTIALS_PATH', path)
+    monkeypatch.delenv('GOOGLE_MAPS_API_KEY', raising=False)
+    def fail():
+        raise ValueError('secret-must-not-be-reported')
+    monkeypatch.setattr(routes_tool, '_vertex_headers', fail)
+    errors = []
+    result = routes_tool.query_commute('L1', address='臺北市', precision='street', errors=errors)
+    assert result.status == 'failed' and result.duration_minutes is None
+    assert errors and 'secret-must-not-be-reported' not in errors[0]

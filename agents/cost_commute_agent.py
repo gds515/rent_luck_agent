@@ -23,6 +23,7 @@ def analyze_cost_commute(
     requirement_version: int,
     mode: TransportMode | None = None,
     api_key: str | None = None,
+    destination: str | None = None,
 ) -> AgentEnvelope:
     """
     逐筆分析房源；單一房源失敗不中斷其他房源。
@@ -35,6 +36,12 @@ def analyze_cost_commute(
     commute_results: list[CommuteResult] = []
     missing_fields: list[str] = []
     errors: list[str] = []
+    if mode and mode not in TRAVEL_MODES:
+        errors.append(f"不支援交通方式 {mode} 的路線查詢，請選擇其他方式。")
+        modes = []
+    if destination not in (None, "NCCU"):
+        errors.append("目前僅支援查詢至政治大學的通勤，其他目的地無法計算。")
+        modes = []
 
     for item in listings:
         try:

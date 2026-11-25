@@ -1,5 +1,15 @@
 # 租事大吉：基於 Multi-Agent 的智慧租屋整合決策系統
 
+## 啟動完整流程
+
+1. 安裝 Python 3.12 與依賴：`uv sync`。
+2. 複製 `.env.example` 為 `.env`，設定 `GOOGLE_API_KEY`；也可使用專案支援的 Vertex AI 憑證。自然語言需求解析需要可用的 Gemini 憑證。模型可透過 `GEMINI_MODEL` 指定。
+3. 通勤查詢可使用根目錄的 `vertex.json` 服務帳戶，或在 `.env` 設定 `GOOGLE_MAPS_API_KEY`（若兩者都有則優先使用 API Key）。Google Cloud 專案須啟用 Routes API 和計費，服務帳戶還須具備使用該專案的權限。憑證缺失或房源地址精度不足時，通勤顯示未知；目前只支援至政治大學的路線，機車模式不提供路線查詢。
+4. 建立本機樣本資料庫：`uv run python -m scripts.build_listings_db`。此命令會建立或替換本機 `data/listings/listings.db`，請先確認不需保留其中既有資料。資料是歷史樣本，並非即時空房。
+5. 執行 `uv run streamlit run app.py`，輸入需求並查看推薦、待確認、排除和比較結果。若系統要求補充需求，編輯原文字後重新送出。
+
+執行測試：`uv run pytest`。Windows 若預設編碼不是 UTF-8，可先設定環境變數 `PYTHONUTF8=1`。完整流程測試以固定需求抽取結果及隔離資料庫執行，不需要真實 API；實際 API 仍需有效憑證與網路。
+
 115-1 Agentic AI 在金融領域的應用｜第六組期末專案
 
 以 Supervisor + 五個專業 Agent（Requirement、Discovery、Cost & Commute、Risk、Comparison）協助政大學生搜尋、整理、分析與比較文山區租屋房源。

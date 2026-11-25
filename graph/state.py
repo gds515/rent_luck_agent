@@ -49,3 +49,10 @@ class RentalState(TypedDict, total=False):
 
     # E6 - Comparison Agent
     comparison_result: ComparisonResponse | None
+    agent_statuses: dict[str, str]
+    cost_status: dict[str, str]
+    risk_status: dict[str, str]
+    cost_errors: list[str]
+    risk_errors: list[str]
+    decision_report: dict
+    discovery_pending: dict[str, list[str]]
