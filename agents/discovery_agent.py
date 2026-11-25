@@ -21,7 +21,7 @@ EQUIPMENT = frozenset({
     "cable_tv", "natural_gas",
 })
 
-
+# 判斷租金、房型、寵物、設備與未知資訊
 def check_constraints(
     listing: Listing, requirement: Requirement, *, city: str, district: str,
 ) -> tuple[Literal["pass", "pending", "fail"], list[str]]:
@@ -74,7 +74,7 @@ def check_constraints(
         pending.append("commute")
     return ("pending" if pending else "pass"), pending
 
-
+# 排序、限制筆數、整理回傳與錯誤
 def discover_listings(
     requirement: Requirement | dict | None,
     *,

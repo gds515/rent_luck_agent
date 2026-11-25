@@ -14,6 +14,7 @@ uv run --frozen python -m scripts.build_listings_db \
 | 檔案 | 用途 |
 | --- | --- |
 | `build_listings_db.py` | 單一入口：版本核對、匯入、驗證、替換與報告 |
+| `build_market_reference.py` | 唯讀完整版本 DB，分組統計歷史行情並輸出 JSON |
 | `init_db.py` | 建立 SQLite 資料庫與資料表 |
 | `clean_listings.py` | 原始 CSV 篩選、轉換、去重並輸出標準 CSV |
 | `import_listings.py` | 標準 CSV 或 JSON 經驗證後，以交易 UPSERT 匯入 |
@@ -24,3 +25,14 @@ uv run --frozen python -m scripts.build_listings_db \
 | `convert_listing_samples.py` | 原始列轉換共用邏輯與十筆 JSON 樣本產生入口 |
 
 入口預設不帶 `--dataset` 時仍使用十筆開發樣本；團隊統一完整資料請使用上述指令。
+
+## 產生 E5 使用的坪數行情
+
+完整資料庫建好後執行：
+
+```bash
+uv run --frozen python -m scripts.build_market_reference \
+  --dataset wenshan_clean_202609 --db data/listings/listings.db
+```
+
+產出 `data/listings/market_reference.json`，與 Schema、統計程式一起提交 Git。行情程式預設核對完整版本，僅唯讀 SQLite。分組、門檻、E5 呼叫與更新方式見 [行情操作指南](../docs/market_reference_runbook.md)。

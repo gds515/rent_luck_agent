@@ -1,5 +1,7 @@
 # graph/｜LangGraph 工作流程（E1）
 
+2026-11-12 新增 `build_database_graph(db_path=...)`：接收結構化 Requirement，執行真正的 SQLite E3 搜尋與 E5 歷史價格檢查，包含需求不足、搜尋失敗、行情失敗與空結果分支。E4/E6 尚未完成，因此結果仍為 partial。原本 `build_graph()` 與以下最小 Mock 示範保留；完整範例見 [行情操作指南](../docs/market_reference_runbook.md)。
+
 決定六個 Agent 的執行順序，以及它們之間共用的資料。
 
 | 檔案 | 做什麼 |

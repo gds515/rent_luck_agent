@@ -41,3 +41,10 @@ class RiskResult(StrictModel):
     risk_score: int = Field(ge=0)  # 風險總分：high 3、medium 2、low 1 加總，越高風險越多；供 E6 換算資訊完整度
     findings: list[RiskFinding] = Field(default_factory=list)
     verification_questions: list[str] = Field(default_factory=list)
+
+
+class PriceAnomalyPolicy(StrictModel):
+    """可調整的初始啟發式門檻，並非已校準的市場標準。"""
+    min_sample_size: int = Field(default=20, ge=1)
+    low_ratio: float = Field(default=0.6, gt=0, lt=1, allow_inf_nan=False)
+    high_ratio: float = Field(default=1.6, gt=1, allow_inf_nan=False)

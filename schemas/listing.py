@@ -7,14 +7,30 @@ from .nested import *
 
 class MarketReferenceRecord(StrictModel):
     reference_id: str
+    city: str = "臺北市"
     district: str
     room_type: RoomType
+    # 舊資料未提供下限時視為未分組，E5 不用它判定價格異常。
+    size_min: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    size_max: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     sample_size: int = Field(ge=0)
-    median_rent: int | None = Field(ge=0)
-    median_rent_per_ping: float | None = Field(ge=0)
+    median_rent: float | None = Field(ge=0, allow_inf_nan=False)
+    median_rent_per_ping: float | None = Field(ge=0, allow_inf_nan=False)
     period: str
     source_id: str
     notes: str
+
+    @model_validator(mode="after")
+    def validate_size_range(self):
+        if self.size_max is not None and (
+            self.size_min is None or self.size_max <= self.size_min
+        ):
+            raise ValueError("坪數區間須提供下限，且上限必須大於下限")
+        if self.sample_size == 0 and (
+            self.median_rent is not None or self.median_rent_per_ping is not None
+        ):
+            raise ValueError("沒有樣本時不可填入租金中位數")
+        return self
 
 class SampleListingsRecord(StrictModel):
     listing_id: str
