@@ -4,11 +4,63 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+import os
 import uuid
+from dotenv import load_dotenv
 import graph.workflow as workflow
 from schemas.comparison import ScoringWeights
+from schemas.requirement import Requirement
 from tools.db_adapter import fetch_evaluated_listings_from_db
 from tools.nl_parser import parse_rental_chat_prompt
+
+load_dotenv()
+
+
+def _fallback_requirement_extractor(raw_text: str) -> Requirement:
+    """當未設定 GEMINI_API_KEY 時，使用本地規則引擎解析需求，確保 LangGraph 全流程可離線運作。"""
+    parsed = parse_rental_chat_prompt(raw_text, {})
+    room_map = {
+        "independent_suite": "independent_studio",
+        "shared_suite": "shared_suite",
+        "rooftop": "rooftop",
+        "whole_floor": "whole_floor",
+    }
+    raw_room = parsed.get("room_type")
+    mapped_room = room_map.get(raw_room, raw_room)
+    budget = parsed.get("budget_max")
+    commute = parsed.get("commute_mins")
+    missing = [] if budget is not None else ["rent_budget_max"]
+    questions = [] if budget is not None else ["請問您的每月租金預算上限是多少元？"]
+
+    return Requirement(
+        requirement_id=f"REQ_{uuid.uuid4().hex[:8]}",
+        raw_input=raw_text,
+        rent_budget_max=int(budget) if budget is not None else None,
+        total_monthly_budget_max=None,
+        room_type=mapped_room,
+        pet_requirement=None,
+        commute_max_minutes=int(commute) if commute is not None else 25,
+        commute_is_hard_constraint=bool(parsed.get("enable_commute", False)),
+        transport_mode="transit",
+        destination="NCCU",
+        preferred_areas=[],
+        must_have=[],
+        nice_to_have=[],
+        missing_required_fields=missing,
+        clarification_questions=questions,
+    )
+
+
+def _get_configured_graph():
+    """優先使用 Gemini；若未設定 API Key 則自動掛載本地規則備援解析器。"""
+    has_key = bool(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
+    if has_key:
+        return _get_configured_graph()
+    try:
+        return workflow.build_graph(extractor=_fallback_requirement_extractor)
+    except TypeError:
+        return _get_configured_graph()
+
 
 
 def _convert_workflow_state_to_cases(state: dict, weights: ScoringWeights | None = None) -> list[dict]:
@@ -567,7 +619,7 @@ with st.expander("💬 智慧租屋需求分析與多輪對話設定", expanded=
             st.session_state["active_data_source"] = "LangGraph 多代理人全流程 (E1~E6)"
             try:
                 with st.spinner("正在執行 LangGraph 多代理人分析流程 (E1~E6)..."):
-                    st.session_state["lg_result"] = workflow.build_graph().invoke({
+                    st.session_state["lg_result"] = _get_configured_graph().invoke({
                         "execution_id": uuid.uuid4().hex,
                         "requirement_version": version,
                         "raw_input": raw_workflow_input,
@@ -676,7 +728,7 @@ if data_source.startswith("LangGraph"):
     lg_state = st.session_state.get("lg_result")
     if not lg_state:
         auto_prompt = f"月租 {int(budget_max)} 元以下" + (f"，{selected_room_label}" if selected_room_type else "")
-        lg_state = workflow.build_graph().invoke({
+        lg_state = _get_configured_graph().invoke({
             "execution_id": uuid.uuid4().hex,
             "requirement_version": 1,
             "raw_input": auto_prompt,
