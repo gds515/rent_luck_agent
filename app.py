@@ -789,19 +789,9 @@ tab1, tab2, tab3, tab4 = st.tabs([
 
 def _dim_bar(label: str, val) -> str:
     if val is None:
-        return f"""
-        <div class="dim-box">
-            <div class="dim-head"><span>{label}</span><span>—</span></div>
-            <div class="dim-track"><div class="dim-fill" style="width:0%;"></div></div>
-        </div>
-        """
+        return f'<div class="dim-box"><div class="dim-head"><span>{label}</span><span>—</span></div><div class="dim-track"><div class="dim-fill" style="width:0%;"></div></div></div>'
     pct = max(0, min(100, float(val)))
-    return f"""
-    <div class="dim-box">
-        <div class="dim-head"><span>{label}</span><span>{pct:.0f} 分</span></div>
-        <div class="dim-track"><div class="dim-fill" style="width:{pct}%;"></div></div>
-    </div>
-    """
+    return f'<div class="dim-box"><div class="dim-head"><span>{label}</span><span>{pct:.0f} 分</span></div><div class="dim-track"><div class="dim-fill" style="width:{pct}%;"></div></div></div>' 
 
 
 with tab1:
@@ -821,34 +811,21 @@ with tab1:
             + _dim_bar("📋 完整度", scores.get("information_quality"))
         )
 
-        st.markdown(f"""
-        <div class="mag-card">
-            <div class="mag-top">
-                <span class="rank-pill">推薦順位 #{rank}</span>
-                <div class="score-orb"><span>MCDA 總分</span>{item.get('mcda_score', 0):.1f}</div>
-            </div>
-            <div class="mag-title">{item.get('title')}</div>
-            <div class="highlight-metrics">
-                <div>
-                    <span class="hm-item-label">每月租金</span>
-                    <span class="hm-item-val price">NT$ {rent_val:,}</span>
-                </div>
-                <div>
-                    <span class="hm-item-label">室內坪數</span>
-                    <span class="hm-item-val">{ping_val} 坪</span>
-                </div>
-                <div>
-                    <span class="hm-item-label">單坪性價比</span>
-                    <span class="hm-item-val">{unit_price}</span>
-                </div>
-            </div>
-            <div class="dim-grid">{bars_html}</div>
-            <div class="mag-footer">
-                <span>📍 {item.get('address', '臺北市文山區')}</span>
-                {url_btn}
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
+        card_html = (
+            f'<div class="mag-card">'
+            f'<div class="mag-top"><span class="rank-pill">推薦順位 #{rank}</span>'
+            f'<div class="score-orb"><span>MCDA 總分</span>{item.get("mcda_score", 0):.1f}</div></div>'
+            f'<div class="mag-title">{item.get("title")}</div>'
+            f'<div class="highlight-metrics">'
+            f'<div><span class="hm-item-label">每月租金</span><span class="hm-item-val price">NT$ {rent_val:,}</span></div>'
+            f'<div><span class="hm-item-label">室內坪數</span><span class="hm-item-val">{ping_val} 坪</span></div>'
+            f'<div><span class="hm-item-label">單坪性價比</span><span class="hm-item-val">{unit_price}</span></div>'
+            f'</div>'
+            f'<div class="dim-grid">{bars_html}</div>'
+            f'<div class="mag-footer"><span>📍 {item.get("address", "臺北市文山區")}</span>{url_btn}</div>'
+            f'</div>'
+        )
+        st.markdown(card_html, unsafe_allow_html=True)
     if len(rec_list) > display_limit:
         st.info(f"尚有 {len(rec_list) - display_limit} 筆推薦房源未展開（可於左側欄調整『單頁顯示筆數上限』）。")
 
