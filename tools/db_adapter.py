@@ -11,6 +11,7 @@ from schemas.comparison import (
     ComparisonItemResult,
 )
 from services.database import query_listings
+from services.location_hints import location_display
 from tools.scoring import (
     normalize_cost,
     normalize_commute,
@@ -145,23 +146,16 @@ def fetch_evaluated_listings_from_db(
             simulated_commute_min=simulated_commute_min,
         )
 
-        addr = ""
-        if item.location:
-            raw_addr = getattr(item.location, "raw_address", None)
-            if raw_addr:
-                addr = raw_addr
-            else:
-                c = item.location.city or ""
-                d = item.location.district or ""
-                addr = f"{c}{d}"
+        display = location_display(item)
 
         results.append({
             "id": item.listing_id,
-            "title": item.title or f"{item.room_type} - {addr}",
+            "title": item.title or f"{item.room_type} - {display['address']}",
             "rent": item.rent,
             "size_ping": float(item.size_ping) if item.size_ping is not None else None,
-            "address": addr,
+            **display,
             "url": item.source_url or "",
+            "source_date": item.source_date,
             "mcda_score": eval_result.total_score,
             "category": eval_result.category.value,
             "exclusion_reasons": eval_result.disadvantages,

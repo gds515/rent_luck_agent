@@ -89,11 +89,11 @@ def test_reference_file_rejects_ambiguous_groups(tmp_path, failure):
 
 def test_published_reference_rebuilds_from_tracked_csv(tmp_path):
     database = tmp_path / "complete.db"
-    import_listings(ROOT / "data/listings/processed/clean_listings_202609.csv", database)
+    import_listings(ROOT / "data/listings/processed/clean_listings_202609_202611.csv", database)
     before = file_sha256(database)
     output = tmp_path / "references.json"
     refs = build_market_reference(database, output)
-    assert sum(r.sample_size for r in refs) == 1290
+    assert sum(r.sample_size for r in refs) == 3435
     assert output.read_bytes() == (ROOT / "data/listings/market_reference.json").read_bytes()
     assert file_sha256(database) == before
     assert load_market_references(output) == refs

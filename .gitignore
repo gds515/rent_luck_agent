@@ -27,6 +27,7 @@ data/listings/rental_data.csv
 data/listings/raw/
 data/listings/processed/*.csv
 !data/listings/processed/clean_listings_202609.csv
+!data/listings/processed/clean_listings_202609_202611.csv
 
 vertex.json
 

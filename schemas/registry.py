@@ -2,7 +2,7 @@
 from schemas.common import AgentEnvelopeExampleConfig, E2eCasesRecord, EvaluationReportConfig, ExpectedResultsRecord, SharedStateExampleConfig
 from schemas.comparison import ComparisonCasesRecord, ComparisonGroundTruthRecord, ScoringConfigConfig, SampleComparisonItem
 from schemas.cost_commute import CostCasesRecord, CostGroundTruthRecord, CommuteCasesRecord, TestRoutesRecord
-from schemas.listing import MarketReferenceRecord, SampleListingsRecord, SourceMetadataRecord
+from schemas.listing import ListingLocationHint, MarketReferenceRecord, SampleListingsRecord, SourceMetadataRecord
 from schemas.requirement import RequirementCasesRecord, RequirementGroundTruthRecord
 from schemas.risk import RiskCasesRecord, RiskGroundTruthRecord, RiskRulesRecord
 
@@ -16,6 +16,7 @@ FIXTURE_MODELS = {
     'listings/processed/sample_listings_202609.json': SampleListingsRecord,
     'listings/synthetic_text_listings.json': SampleListingsRecord,
     'listings/synthetic_text_sources.json': SourceMetadataRecord,
+    'listings/location_hints.json': ListingLocationHint,
     'listings/source_metadata.json': SourceMetadataRecord,
     'costs/cost_cases.json': CostCasesRecord,
     'costs/cost_ground_truth.json': CostGroundTruthRecord,

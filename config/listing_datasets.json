@@ -7,9 +7,9 @@
       "input_file": "data/listings/processed/sample_listings_202609.json",
       "input_sha256": "ed65a5ef4a1d6219fd371f3b30342ea81c7fa6658f5170bb66d9f784529a19b7",
       "sources_file": "data/listings/source_metadata.json",
-      "sources_sha256": "287b4646ce6f976b46bac13650c00d2dad157d6490849e416430e78601875d27",
+      "sources_sha256": "951784e2f295f7b27129c68ac6a9164a9084cafd05ff914fb83913a7727912d2",
       "expected_count": 10,
-      "expected_content_sha256": "bc2319bd9c02961e621fc4067f453c90e92d539c5241d7885498fbff03144b7b",
+      "expected_content_sha256": "018ff0b49511f852d1fd5a2225fb940c8215a22242f481e29a86c4dbb54279d7",
       "discovery_checks": [
         {
           "name": "independent_studio_under_15000",
@@ -39,14 +39,14 @@
       ]
     },
     "wenshan_202609": {
-      "data_version": "2026-09-wenshan-v1",
+      "data_version": "2026-09-wenshan-v2",
       "input_format": "raw_csv",
       "input_file": "data/listings/raw/2026-09/tw-rental-data/202609-deduplicated.csv",
       "input_sha256": "c11deb644487fbeec37a1f939d6d69ab893a1745d972be3fa8252f395bd3bc9b",
       "sources_file": "data/listings/source_metadata.json",
-      "sources_sha256": "287b4646ce6f976b46bac13650c00d2dad157d6490849e416430e78601875d27",
-      "expected_count": 1290,
-      "expected_content_sha256": "61273241d959cc49eb83505f1e905390c9425a0fc27f4f0fe615edba307174c0",
+      "sources_sha256": "951784e2f295f7b27129c68ac6a9164a9084cafd05ff914fb83913a7727912d2",
+      "expected_count": 1282,
+      "expected_content_sha256": "5e661d652675e5fa8d75fbb55c8900e4737b75172c31bdb20658038495cabeb8",
       "discovery_checks": [
         {
           "name": "independent_studio_under_15000",
@@ -56,7 +56,7 @@
             "rent_budget_max": 15000,
             "room_type": "independent_studio"
           },
-          "expected_count": 271
+          "expected_count": 269
         },
         {
           "name": "no_match_under_1",
@@ -72,14 +72,14 @@
       ]
     },
     "wenshan_clean_202609": {
-      "data_version": "2026-09-wenshan-v1",
+      "data_version": "2026-09-wenshan-v2",
       "input_format": "clean_csv",
       "input_file": "data/listings/processed/clean_listings_202609.csv",
-      "input_sha256": "b6354841d9abc1ee6f1ad716cd4e08f502a96a14e06d63e066b556e6f954976c",
+      "input_sha256": "55277927dc99add5ae3888d305e3658f97626b1a30025039393e1a8ea7d10823",
       "sources_file": "data/listings/source_metadata.json",
-      "sources_sha256": "287b4646ce6f976b46bac13650c00d2dad157d6490849e416430e78601875d27",
-      "expected_count": 1290,
-      "expected_content_sha256": "61273241d959cc49eb83505f1e905390c9425a0fc27f4f0fe615edba307174c0",
+      "sources_sha256": "951784e2f295f7b27129c68ac6a9164a9084cafd05ff914fb83913a7727912d2",
+      "expected_count": 1282,
+      "expected_content_sha256": "5e661d652675e5fa8d75fbb55c8900e4737b75172c31bdb20658038495cabeb8",
       "discovery_checks": [
         {
           "name": "independent_studio_under_15000",
@@ -89,7 +89,40 @@
             "rent_budget_max": 15000,
             "room_type": "independent_studio"
           },
-          "expected_count": 271
+          "expected_count": 269
+        },
+        {
+          "name": "no_match_under_1",
+          "requirement": {
+            "requirement_id": "BUILD-QUERY-002",
+            "raw_input": "月租一元以下",
+            "rent_budget_max": 1,
+            "room_type": "independent_studio"
+          },
+          "expected_count": 0,
+          "expected_ids": []
+        }
+      ]
+    },
+    "wenshan_clean_202609_202611": {
+      "data_version": "2026-09-11-wenshan-v1",
+      "input_format": "clean_csv",
+      "input_file": "data/listings/processed/clean_listings_202609_202611.csv",
+      "input_sha256": "91bb1f3370178f24b8986e9733fe248437d1dd511327bfe3a4f7dbd9b2db18c3",
+      "sources_file": "data/listings/source_metadata.json",
+      "sources_sha256": "951784e2f295f7b27129c68ac6a9164a9084cafd05ff914fb83913a7727912d2",
+      "expected_count": 3435,
+      "expected_content_sha256": "f6f9909d69e5515008f6c08f1c2602d84018834a069b889a25323c4a28dce508",
+      "discovery_checks": [
+        {
+          "name": "independent_studio_under_15000",
+          "requirement": {
+            "requirement_id": "BUILD-QUERY-001",
+            "raw_input": "文山區獨立套房，月租一萬五以下",
+            "rent_budget_max": 15000,
+            "room_type": "independent_studio"
+          },
+          "expected_count": 527
         },
         {
           "name": "no_match_under_1",

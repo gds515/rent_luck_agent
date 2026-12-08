@@ -22,6 +22,6 @@
 
 ## E3 合成房源文字測試素材（2026-11）
 
-`listings/synthetic_text_listings.json` 有30筆可直接用既有Listing模型讀取的文字案例；來源在 `listings/synthetic_text_sources.json`。全部明確標示synthetic，與既有1290筆公開資料及行情分開，沒有回填真實房源的raw_text。這是人工設計、由AI協助撰寫的測試描述，不是實際刊登或E5人工審核的風險標準答案。案例索引、匯入方式與獨立驗收見 [E3 W5交付](../docs/e3_w5_handoff.md)。
+`listings/synthetic_text_listings.json` 有30筆可直接用既有Listing模型讀取的文字案例；來源在 `listings/synthetic_text_sources.json`。全部明確標示synthetic，與既有公開資料及行情分開，沒有回填真實房源的raw_text。這是人工設計、由AI協助撰寫的測試描述，不是實際刊登或E5人工審核的風險標準答案。案例索引、匯入方式與獨立驗收見 [E3 W5交付](../docs/e3_w5_handoff.md)。
 
 真實房源敘述仍待蒐集；未來另以可追溯的真實資料驗證後續Agent流程，合成測試通過不代表此項完成。
