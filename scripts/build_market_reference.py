@@ -67,7 +67,7 @@ def calculate_references(listings: list[Listing]) -> list[MarketReferenceRecord]
 
 def build_market_reference(
     db_path: Path | str = DEFAULT_DB_PATH, output_path: Path | str = DEFAULT_OUTPUT,
-    *, dataset: str = "wenshan_clean_202609", manifest_path: Path | str = DEFAULT_MANIFEST,
+    *, dataset: str = "wenshan_clean_202609_202611", manifest_path: Path | str = DEFAULT_MANIFEST,
 ) -> list[MarketReferenceRecord]:
     manifest = DatasetManifest.model_validate_json(Path(manifest_path).read_text(encoding="utf-8"))
     if dataset not in manifest.datasets:
@@ -126,7 +126,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--dataset", default="wenshan_clean_202609")
+    parser.add_argument("--dataset", default="wenshan_clean_202609_202611")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     args = parser.parse_args()
     try:

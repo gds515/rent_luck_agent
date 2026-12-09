@@ -91,3 +91,10 @@ class Listing(StrictModel):
     water_fee: int | None = Field(default=None, ge=0)
     raw_text: str | None = None
     missing_fields: list[str] = Field(default_factory=list)
+
+
+class ListingLocationHint(StrictModel):
+    """由約略座標推估的展示資訊；不回填 Listing.location.address。"""
+    listing_id: str
+    approximate_address: str | None
+    road_distance_m: int | None = Field(ge=0)

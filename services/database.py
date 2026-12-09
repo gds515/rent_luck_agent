@@ -140,8 +140,12 @@ def query_listings(
     rent_budget_max: int | None = None,
     room_type: str | None = None,
     errors: list[str] | None = None,
+    latest_only: bool = True,
 ) -> list[Listing]:
     """排除已知不符條件的房源，保留未知資訊供後續確認。
+
+    同一來源物件（來源名稱＋source_record_id）出現在多個月份時，latest_only 只取最新月份，
+    並在篩選前去重，避免以較舊月份的租金通過篩選。
 
     呼叫端若提供 errors 清單，可記錄個別房源的驗證錯誤並繼續處理其他房源。
     所有篩選值均透過 SQL 參數綁定傳入。
@@ -161,6 +165,15 @@ def query_listings(
         clauses.append("room_type IN (?, 'unknown')")
         params.append(room_type)
 
+    if latest_only:
+        clauses.append("""listing_id IN (
+            SELECT listing_id FROM (
+                SELECT listing_id, ROW_NUMBER() OVER (
+                    PARTITION BY CASE WHEN source_record_id IS NULL THEN listing_id
+                        ELSE json_extract(payload_json, '$.source_name') || char(31) || source_record_id END
+                    ORDER BY source_date DESC, listing_id DESC
+                ) AS rank FROM listings
+            ) WHERE rank = 1)""")
     with connect(db_path, readonly=True) as db:
         rows = db.execute(
             "SELECT listing_id, payload_json FROM listings WHERE "

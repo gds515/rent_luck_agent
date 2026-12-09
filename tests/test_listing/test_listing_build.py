@@ -218,26 +218,29 @@ def write_raw(path, rows):
 
 @pytest.mark.parametrize("input_format", ["raw_csv", "clean_csv"])
 def test_csv_build_filters_deduplicates_and_preserves_null_zero(tmp_path, configuration, input_format):
-    rows = [raw_row(), raw_row(), raw_row("TEST002", **{"物件類型": "3", "月租金": "6000"}), raw_row("OUTSIDE", **{"鄉鎮市區": "1701"})]
+    rows = [raw_row(), raw_row(), raw_row("TEST002", **{"物件類型": "3", "月租金": "6000"}), raw_row("OUTSIDE", **{"鄉鎮市區": "1701"}),
+            raw_row("NOCOORD", **{"常見約略地點_x": "-", "常見約略地點_y": "-"}),
+            raw_row("FAR", **{"常見約略地點_x": "25.0174177", "常見約略地點_y": "121.5314237"}),  # 公館，距界線約 860 公尺
+            raw_row("NEAR", **{"物件類型": "3", "常見約略地點_x": "25.0114815", "常見約略地點_y": "121.5377838"})]  # 界線外約 80 公尺，保留
     raw = tmp_path / "raw.csv"
     write_raw(raw, rows)
     clean = tmp_path / "clean.csv"
     clean_listings(raw, clean)
     input_path = raw if input_format == "raw_csv" else clean
-    listings = [Listing.model_validate(convert_row(row)).model_dump(mode="json") for row in (rows[0], rows[2])]
+    listings = [Listing.model_validate(convert_row(row)).model_dump(mode="json") for row in (rows[0], rows[2], rows[6])]
     sources = [SourceMetadataRecord.model_validate(x).model_dump(mode="json") for x in json.loads(SOURCES.read_text())]
     data = json.loads(configuration.read_text())
     checks = copy.deepcopy(data["datasets"]["sample_202609"]["discovery_checks"])
     checks[0].update(expected_count=1, expected_ids=["OPEN-202609-TEST001"])
     change_profile(
         configuration, input_format=input_format, input_file=str(input_path),
-        input_sha256=file_sha256(input_path), expected_count=2,
+        input_sha256=file_sha256(input_path), expected_count=3,
         expected_content_sha256=content_sha256(listings, sources), discovery_checks=checks,
     )
     report = build(tmp_path, configuration)
     assert report["status"] == "passed", report["errors"]
     if input_format == "raw_csv":
-        assert report["etl"] == {"input_rows": 4, "outside_district": 1, "duplicates": 1, "output_rows": 2}
+        assert report["etl"] == {"input_rows": 7, "outside_district": 1, "missing_coordinates": 1, "outside_boundary": 1, "duplicates": 1, "output_rows": 3}
     else:
         assert "etl" not in report
     assert report["verification"]["content_sha256"] == content_sha256(listings, sources)
@@ -324,9 +327,10 @@ def test_published_clean_csv_matches_manifest_and_full_dataset():
     assert path.read_bytes().startswith(b"\xef\xbb\xbf")
     listings = [Listing.model_validate(x).model_dump(mode="json") for x in read_clean_csv(path)]
     sources = [SourceMetadataRecord.model_validate(x).model_dump(mode="json") for x in json.loads(SOURCES.read_text())]
-    assert len(listings) == clean_profile.expected_count == 1290
-    assert len({item["listing_id"] for item in listings}) == 1290
+    assert len(listings) == clean_profile.expected_count == 1282
+    assert len({item["listing_id"] for item in listings}) == 1282
     assert all(item["location"]["district"] == "文山區" for item in listings)
+    assert all(item["location"]["latitude"] and item["location"]["longitude"] for item in listings)
     assert content_sha256(listings, sources) == clean_profile.expected_content_sha256 == raw_profile.expected_content_sha256
 
 

@@ -1,4 +1,5 @@
 """RentLuck 多代理人租屋系統 - E6 房源比價與推薦決策介面"""
+from html import escape
 import json
 from pathlib import Path
 import pandas as pd
@@ -10,6 +11,7 @@ from dotenv import load_dotenv
 import graph.workflow as workflow
 from schemas.comparison import ScoringWeights
 from schemas.requirement import Requirement
+from services.location_hints import location_display
 from tools.db_adapter import fetch_evaluated_listings_from_db
 from tools.nl_parser import parse_rental_chat_prompt
 
@@ -55,11 +57,11 @@ def _get_configured_graph():
     """優先使用 Gemini；若未設定 API Key 則自動掛載本地規則備援解析器。"""
     has_key = bool(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
     if has_key:
-        return _get_configured_graph()
+        return workflow.build_graph()
     try:
         return workflow.build_graph(extractor=_fallback_requirement_extractor)
     except TypeError:
-        return _get_configured_graph()
+        return workflow.build_graph()
 
 
 
@@ -116,10 +118,6 @@ def _convert_workflow_state_to_cases(state: dict, weights: ScoringWeights | None
                 1,
             )
 
-        district = getattr(listing, "district", "") or ""
-        road = getattr(listing, "address", "") or getattr(listing, "street", "") or ""
-        full_addr = f"臺北市{district} {road}".strip() if district else (road or "臺北市文山區")
-
         pending_list = list(item.unconfirmed_constraints or [])
         if risk and getattr(risk, "findings", None):
             for f in risk.findings:
@@ -130,7 +128,7 @@ def _convert_workflow_state_to_cases(state: dict, weights: ScoringWeights | None
         converted.append({
             "id": listing.listing_id,
             "title": listing.title,
-            "address": full_addr,
+            **location_display(listing),
             "room_type": getattr(listing, "room_type", None),
             "rent": listing.rent,
             "known_monthly_cost": cost.known_monthly_cost if cost else listing.rent,
@@ -151,6 +149,7 @@ def _convert_workflow_state_to_cases(state: dict, weights: ScoringWeights | None
             "exclude_reasons": item.disadvantages or ["未通過硬約束門檻"],
             "pending_checks": pending_list,
             "url": listing.source_url,
+            "source_date": listing.source_date,
         })
     return converted
 
@@ -337,6 +336,33 @@ st.markdown("""
         line-height: 1.35 !important;
     }
 
+    /* 座標位置街景（不一定是該房屋） */
+    .mag-street {
+        margin: 0 0 20px 0;
+    }
+    .mag-street iframe {
+        display: block;
+        width: 100%;
+        height: 260px;
+        border: 0;
+        border-radius: 16px;
+        background: #e2e8f0;
+    }
+    .mag-street-note {
+        font-size: 0.85rem;
+        color: #64748b !important;
+        margin-top: 6px;
+    }
+    .mag-street-note a {
+        color: #475569 !important;
+    }
+    .mag-street-empty {
+        padding: 18px;
+        border: 1px dashed #cbd5e1;
+        border-radius: 16px;
+        text-align: center;
+    }
+
     /* 大字級關鍵數據雙欄條 */
     .highlight-metrics {
         display: flex;
@@ -421,6 +447,16 @@ st.markdown("""
     }
     .mag-link:hover {
         background: #dbeafe;
+    }
+    .mag-source {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .mag-source-note {
+        font-size: 0.85rem;
+        color: #64748b !important;
     }
 
     /* 待核實與排除卡片徽章 */
@@ -683,7 +719,7 @@ st.sidebar.markdown("""
 </div>
 """, unsafe_allow_html=True)
 st.sidebar.markdown("### 🎛️ 篩選與偏好微調")
-source_options = ["SQLite 真實資料庫 (1290 筆)", "LangGraph 多代理人全流程 (E1~E6)", "第一週 10 筆標準樣本 (Mock)"]
+source_options = ["SQLite 真實資料庫 (2026-09～11，2684 筆)", "LangGraph 多代理人全流程 (E1~E6)", "第一週 10 筆標準樣本 (Mock)"]
 default_idx = 1 if st.session_state.get("active_data_source") == "LangGraph 多代理人全流程 (E1~E6)" else 0
 data_source = st.sidebar.radio("資料來源", source_options, index=default_idx)
 budget_max = float(
@@ -779,6 +815,11 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
+st.caption(
+    "歷史資料，非即時空房；同一物件出現在多個月份時只顯示最新月份，原刊登可能已下架。來源未提供門牌與房屋照片：「約略位置」由約略座標推估至路段"
+    "（道路資料 © OpenStreetMap contributors，ODbL）；街景為約略座標附近（200 公尺內）最近的 Google 街景，非房屋實照。"
+)
+
 tab1, tab2, tab3, tab4 = st.tabs([
     f"🟢 推薦清單 ({len(rec_list)})",
     "⚖️ 並排比價分析",
@@ -794,6 +835,36 @@ def _dim_bar(label: str, val) -> str:
     return f'<div class="dim-box"><div class="dim-head"><span>{label}</span><span>{pct:.0f} 分</span></div><div class="dim-track"><div class="dim-fill" style="width:{pct}%;"></div></div></div>' 
 
 
+def _source_link_html(item: dict) -> str:
+    """原刊登連結；歷史物件多半已下架，標示資料月份讓使用者自行判斷。"""
+    url = item.get("url")
+    if not url:
+        return ""
+    month = f"{escape(str(item['source_date']))} 資料，" if item.get("source_date") else ""
+    return (
+        f'<span class="mag-source"><a class="mag-link" href="{escape(url)}" target="_blank" rel="noopener">'
+        f'查看 591 原刊登 ↗</a><span class="mag-source-note">{month}物件可能已下架</span></span>'
+    )
+
+
+def _street_view_html(item: dict) -> str:
+    """座標位置街景：有 Embed key 時內嵌，否則顯示連結；沒有街景欄位（Mock 樣本）時不顯示。"""
+    if "street_view" not in item:
+        return ""
+    view = item["street_view"]
+    if not view:
+        return '<div class="mag-street mag-street-empty mag-street-note">此房源未提供座標，無法顯示街景</div>'
+    link = f'<a href="{escape(view["link_url"])}" target="_blank" rel="noopener">在 Google 地圖開啟街景</a>'
+    note = "座標附近最近的街景，非房屋實照"
+    if not view["embed_url"]:
+        return f'<div class="mag-street mag-street-empty mag-street-note">📍 {link}<br>{note}</div>'
+    return (
+        f'<div class="mag-street"><iframe src="{escape(view["embed_url"])}" title="座標位置街景" loading="lazy" '
+        f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+        f'<div class="mag-street-note">📍 {note}｜{link}</div></div>'
+    )
+
+
 with tab1:
     if not rec_list:
         st.info("目前無完全符合之推薦房源（請確認左側『模擬 E4 通勤模組計算結果』已開啟，或適度放寬預算與房型條件）。")
@@ -802,7 +873,7 @@ with tab1:
         rent_val = item.get("rent")
         ping_val = item.get("size_ping")
         unit_price = f"NT$ {int(rent_val / ping_val):,} / 坪" if (rent_val and ping_val and ping_val > 0) else "單坪未知"
-        url_btn = f'<a class="mag-link" href="{item["url"]}" target="_blank">前往原始物件 ↗</a>' if item.get("url") else ""
+        url_btn = _source_link_html(item)
 
         bars_html = (
             _dim_bar("💰 費用", scores.get("cost"))
@@ -816,6 +887,7 @@ with tab1:
             f'<div class="mag-top"><span class="rank-pill">推薦順位 #{rank}</span>'
             f'<div class="score-orb"><span>MCDA 總分</span>{item.get("mcda_score", 0):.1f}</div></div>'
             f'<div class="mag-title">{item.get("title")}</div>'
+            f'{_street_view_html(item)}'
             f'<div class="highlight-metrics">'
             f'<div><span class="hm-item-label">每月租金</span><span class="hm-item-val price">NT$ {rent_val:,}</span></div>'
             f'<div><span class="hm-item-label">室內坪數</span><span class="hm-item-val">{ping_val} 坪</span></div>'
@@ -903,7 +975,7 @@ with tab3:
                 <span class="pill-amber">⚠️ 資訊待核實 (Null Defense)</span>
                 <span style="font-size:0.95rem; color:#64748b; font-weight:600;">ID: {item.get('id')}</span>
             </div>
-            <div class="mag-title">{item.get('title')}</div>
+            <div class="mag-title">{item.get('title')}</div>{_street_view_html(item)}
             <div class="highlight-metrics">
                 <div>
                     <span class="hm-item-label">申報月租金</span>
@@ -918,6 +990,7 @@ with tab3:
                     <span class="hm-item-val" style="font-size:1.15rem;">{item.get('address') or '臺北市文山區'}</span>
                 </div>
             </div>
+            <div class="mag-footer"><span></span>{_source_link_html(item)}</div>
         </div>
         """, unsafe_allow_html=True)
         checks = item.get("pending_checks") or ["需致電房東確認詳細細節"]
@@ -938,17 +1011,22 @@ with tab4:
                 <span class="pill-red">⛔ 硬約束排除</span>
                 <span style="font-size:0.95rem; color:#64748b; font-weight:600;">ID: {item.get('id')}</span>
             </div>
-            <div class="mag-title">{item.get('title')}</div>
+            <div class="mag-title">{item.get('title')}</div>{_street_view_html(item)}
             <div class="highlight-metrics">
                 <div>
                     <span class="hm-item-label">申報月租金</span>
                     <span class="hm-item-val">{rent_str}</span>
                 </div>
                 <div>
+                    <span class="hm-item-label">所在位置</span>
+                    <span class="hm-item-val" style="font-size:1.15rem;">{item.get('address') or '臺北市文山區'}</span>
+                </div>
+                <div>
                     <span class="hm-item-label">排除原因</span>
                     <span class="hm-item-val" style="font-size:1.15rem; color:#b91c1c !important;">{', '.join(item.get('exclusion_reasons', ['未符條件']))}</span>
                 </div>
             </div>
+            <div class="mag-footer"><span></span>{_source_link_html(item)}</div>
         </div>
         """, unsafe_allow_html=True)
 

@@ -14,15 +14,15 @@ E3 依結構化需求從本機 SQLite 選出房源，E5 將每筆房源與同來
 
 ```bash
 uv run --frozen python -m scripts.build_listings_db \
-  --dataset wenshan_clean_202609 --db data/listings/listings.db
+  --dataset wenshan_clean_202609_202611 --db data/listings/listings.db
 
 uv run --frozen python -m scripts.build_market_reference \
-  --dataset wenshan_clean_202609 \
+  --dataset wenshan_clean_202609_202611 \
   --db data/listings/listings.db \
   --output data/listings/market_reference.json
 ```
 
-建庫命令會替換指定的本機資料庫，執行前請關閉使用它的程式；行情命令只唯讀 SQLite，驗證成功才原子替換輸出 JSON。預設行情命令使用完整版本 `wenshan_clean_202609`，不會誤將十筆開發資料當作完整行情。程式核對 manifest 的筆數、內容 SHA-256、資料完整性、來源與搜尋欄位，再核對實際統計快照。失敗時保留既有 JSON；缺少 DB 時不建立空 DB。
+建庫命令會替換指定的本機資料庫，執行前請關閉使用它的程式；行情命令只唯讀 SQLite，驗證成功才原子替換輸出 JSON。預設行情命令使用 9～11 月合併版本 `wenshan_clean_202609_202611`，不會誤將十筆開發資料當作完整行情。程式核對 manifest 的筆數、內容 SHA-256、資料完整性、來源與搜尋欄位，再核對實際統計快照。失敗時保留既有 JSON；缺少 DB 時不建立空 DB。
 
 新增資料版本時，先由資料維護者更新及驗證 `config/listing_datasets.json`，再用相同版本重建房源庫與行情。不要為通過檢查而直接更改既有版本的檢查碼。
 
@@ -61,14 +61,14 @@ uv run --frozen python -m scripts.build_market_reference \
 
 ## 已發布的 2026-09 文山區行情
 
-共 16 組、1,290 筆，來源為 `SRC-OPEN-202609-DEDUP`。以下金額均為新臺幣月租中位數。
+目前行情為 9～11 月各 16 組、共 48 組，納入 3,435 筆月份快照（`2026-09-11-wenshan-v1`）；每筆房源只與同月份的行情比較。下表為 2026-09（1,282 筆，來源 `SRC-OPEN-202609-DEDUP`）；10、11 月請見 `market_reference.json`。以下金額均為新臺幣月租中位數。
 
 | 房型 | 未滿 6 坪：筆數／租金 | 6～未滿 9 坪 | 9～未滿 13 坪 | 13 坪以上 |
 | --- | --- | --- | --- | --- |
-| 整層住家 `entire_home` | 1／9,000 | 5／16,500 | 23／16,000 | 508／32,000 |
-| 獨立套房 `independent_studio` | 117／9,999 | 165／12,499 | 61／17,000 | 35／18,000 |
+| 整層住家 `entire_home` | 1／9,000 | 4／16,500 | 23／16,000 | 506／32,000 |
+| 獨立套房 `independent_studio` | 116／9,999 | 165／12,499 | 60／17,000 | 35／18,000 |
 | 雅房 `private_room_shared_bathroom` | 126／7,500 | 50／8,000 | 5／10,000 | 5／10,990 |
-| 分租套房 `shared_suite` | 75／9,500 | 83／10,800 | 25／14,000 | 6／28,000 |
+| 分租套房 `shared_suite` | 73／9,500 | 82／10,900 | 25／14,000 | 6／28,000 |
 
 ## E5 使用與初始門檻
 

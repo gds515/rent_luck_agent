@@ -1,6 +1,7 @@
 import json
 from decimal import Decimal
 from pathlib import Path
+import re
 
 import pandas as pd
 
@@ -18,6 +19,8 @@ OUTPUT_FILE = PROCESSED_FOLDER / "sample_listings_202609.json"
 SOURCE_PERIOD = "2026-09"
 # 連結 source_metadata.json，與單筆刊登編號分開。
 SOURCE_ID = "SRC-OPEN-202609-DEDUP"
+# 原始資料的「最大物件編號」即 591 物件編號；只組出網址，不擷取刊登內容。
+PLATFORM_URLS = {"591 租屋網": "https://rent.591.com.tw/{}"}
 
 # 原始房型代碼 → 中文展示名稱、專案房型。
 # 雅房與分租套房分開，供需求解析與房源比較使用。
@@ -68,8 +71,11 @@ def parse_number(value, *, integer=False):
     return float(number)
 
 
-def convert_row(row):
-    """把一筆原始 CSV 資料轉成專案的標準房源格式。"""
+def convert_row(row, period=SOURCE_PERIOD):
+    """把一筆原始 CSV 資料轉成專案的標準房源格式；period 為資料月份（YYYY-MM）。"""
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", period):
+        raise ValueError(f"資料月份格式應為 YYYY-MM：{period}")
+    month = period.replace("-", "")
     source_record_id = row["最大物件編號"].strip()
 
     if source_record_id in {"", "-"}:
@@ -114,8 +120,8 @@ def convert_row(row):
 
     listing = {
         # 月份＋來源編號構成固定 ID，重跑不會重新編號。
-        "listing_id": f"OPEN-202609-{source_record_id}",
-        "source_id": SOURCE_ID,
+        "listing_id": f"OPEN-{month}-{source_record_id}",
+        "source_id": f"SRC-OPEN-{month}-DEDUP",
         "source_record_id": source_record_id,
 
         # 這是系統產生的展示名稱，不是房東原始標題。
@@ -123,8 +129,9 @@ def convert_row(row):
         "title_origin": "generated",
         "source_type": "open_dataset",
         "source_name": "開放台灣民間租屋資料",
-        "source_url": None,
-        "source_date": SOURCE_PERIOD,
+        # 原刊登網址；歷史物件多半已下架，畫面須提示可能失效。
+        "source_url": url.format(source_record_id) if (url := PLATFORM_URLS.get(row.get("租屋平台", "").strip())) else None,
+        "source_date": period,
 
         # 歷史刊登狀態不等於目前仍可租。
         "availability_status": "unknown",

@@ -64,6 +64,7 @@ def _provenance() -> dict:
         "scripts/build_listings_db.py", "scripts/clean_listings.py",
         "scripts/import_listings.py", "scripts/convert_listing_samples.py",
         "scripts/verify_listings.py", "scripts/listing_fingerprints.py",
+        "scripts/geo.py", "config/wenshan_boundary.json",
         "services/database.py", "agents/discovery_agent.py",
         "schemas/base.py", "schemas/listing.py", "schemas/nested.py",
         "schemas/requirement.py", "schemas/common.py", "schemas/dataset.py",

@@ -5,3 +5,4 @@ data/listings/processed/sample_listings_202609.json text eol=lf
 tests/test_discovery.py text eol=lf
 # 已發布的 CSV 保留 UTF-8 BOM 與原始換行，確保檔案檢查碼一致。
 data/listings/processed/clean_listings_202609.csv -text
+data/listings/processed/clean_listings_202609_202611.csv -text
