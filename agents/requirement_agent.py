@@ -110,16 +110,18 @@ class EmptyModelOutputError(ValueError):
 Extractor = Callable[[str], ExtractedRequirement]
 
 PROMPT = """你是租屋需求解析助手。把使用者的一句話轉成結構化欄位，依照下列規則，不要猜測。
+輸入可能包含依時間排列的多輪使用者訊息。後一輪是對前面需求的補充或修改；同一欄位有新值時採用最新值，其他條件繼續保留。只有最新需求本身互相矛盾時才追問。
 
 【基本】沒提到的欄位填 null（清單填 []）。金額轉成新臺幣整數：2w=20000、12k=12000、15,000=15000、1.2萬=12000、萬五=15000、
 一萬伍=15000、1萬8=18000、一萬二千五=12500。
 
 【預算】
-- 房租、租金、月租、預算 → rent_budget_max。沒特別說明的「預算」一律當房租。
+- 房租、租金、月租、預算的下限填 rent_budget_min，上限填 rent_budget_max；沒特別說明的「預算」一律當房租。只有下限時上限填 null；只有上限時下限填 null。
+- 「一萬到一萬五」「12000～18000」等區間的兩端分別填下限及上限；「至少」「以上」「不低於」是下限，「最多」「以下」「以內」「不超過」是上限。後一輪對單一界線的修改只替換該界線。
 - 全部加起來、含水電管理費、總支出、每個月總共 → total_monthly_budget_max。
 - 合租的「總租金」「兩人合計」→ rent_budget_max（整間的租金）。
 - 合租時說「每人」多少 → 乘上人數，記整間的租金（兩人每人一萬 → 20000）。
-- 「左右」「大概」直接取該數字；範圍「A 到 B」取上限 B。
+- 「左右」「大概」直接取該數字；房租範圍「A 到 B」分別保留 A 作下限、B 作上限。
 - 上下限矛盾（例：最多一萬但最低一萬二）→ 預算填 null，並在 clarification_questions 追問。
 
 【必要與偏好】must_have / nice_to_have 只能使用這些英文代號：
@@ -133,6 +135,8 @@ elevator 電梯、balcony 陽台、cooking_allowed 可開伙、cats_allowed 可�
 - 有沒有都沒差、都可以 → 兩邊都不放。
 - 上面清單以外的條件（例：停車位、不要頂樓加蓋、想住的區域）照中文原文放進 must_have 或 nice_to_have，
   不要硬換成清單裡的代號，程式會另外處理。
+- 對空間大小或坪數的要求，保留中文原文在 must_have 或 nice_to_have（例如「空間大」或「至少8坪」）。
+- 想住的路名或路段是地點需求，不要放入 must_have 或 nice_to_have；保留於 preferred_areas。
 
 【寵物】pet_requirement 只記需要哪一種：養貓 cats_allowed；養狗或其他寵物 pets_allowed；
 沒養、不需要 none（不放進 must_have / nice_to_have）；不確定、之後可能 unknown；沒提到 null。
@@ -256,6 +260,9 @@ def _resolve_areas(extracted: ExtractedRequirement) -> tuple[list[str], list[str
     """地名換成捷運站，回傳 (捷運站, 警告訊息)（標註規則 §9）。"""
     stations, warnings = [], []
     for area in extracted.preferred_areas:
+        from services.road_matching import requested_roads
+        if requested_roads(area):
+            continue  # 路段由 Discovery 依原始需求做約略排序。
         matched = AREA_STATIONS.get(area.strip().replace("捷運", "").removesuffix("站"))
         if matched:
             stations += matched
@@ -265,7 +272,7 @@ def _resolve_areas(extracted: ExtractedRequirement) -> tuple[list[str], list[str
 
 
 def _missing_required_fields(extracted: ExtractedRequirement) -> list[str]:
-    if extracted.rent_budget_max is None and extracted.total_monthly_budget_max is None:
+    if extracted.rent_budget_min is None and extracted.rent_budget_max is None and extracted.total_monthly_budget_max is None:
         return ["rent_budget_max"]
     return []
 
@@ -289,9 +296,13 @@ def build_requirement(
     areas, area_warnings = _resolve_areas(extracted)
     warnings += area_warnings
     missing = _missing_required_fields(extracted)
+    questions = list(extracted.clarification_questions)
+    if extracted.rent_budget_min is not None and extracted.rent_budget_max is not None and extracted.rent_budget_min > extracted.rent_budget_max:
+        questions.append("租金下限高於上限，請確認希望的租金區間。")
     requirement = Requirement(
         requirement_id=requirement_id,
         raw_input=raw_input,
+        rent_budget_min=extracted.rent_budget_min,
         rent_budget_max=extracted.rent_budget_max,
         total_monthly_budget_max=extracted.total_monthly_budget_max,
         room_type=extracted.room_type,
@@ -304,7 +315,7 @@ def build_requirement(
         must_have=must,
         nice_to_have=nice,
         missing_required_fields=missing,
-        clarification_questions=_clarification_questions(extracted.clarification_questions, missing),
+        clarification_questions=_clarification_questions(questions, missing),
     )
     unverifiable = [UNVERIFIABLE_TERMS[t] for t in must + nice if t in UNVERIFIABLE_TERMS]
     if unverifiable:
@@ -379,7 +390,7 @@ def compare_with_ground_truth(requirement: Requirement, expected: dict) -> list[
     actual = requirement.model_dump()
     wrong = []
     for field in COMPARED_FIELDS:
-        a, e = actual[field], expected[field]
+        a, e = actual[field], expected.get(field)
         if isinstance(e, list):
             a, e = sorted(a), sorted(e)
         if a != e:

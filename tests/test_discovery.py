@@ -22,6 +22,21 @@ from agents.discovery_agent import discover_listings
 from scripts.import_listings import import_listings
 
 
+def test_main_workflow_does_not_truncate_candidates_before_comparison(monkeypatch):
+    from graph.workflow import discovery_node
+    from schemas.listing import Listing
+    from schemas.requirement import Requirement
+
+    listings = [Listing(listing_id=f"L{i}", title=f"房源 {i}", source_type="open_dataset",
+                        source_name="test", rent=10000) for i in range(15)]
+    monkeypatch.setattr("agents.discovery_agent.query_listings", lambda *args, **kwargs: listings)
+    state = {"execution_id": "test", "requirement_version": 1,
+             "requirement": Requirement(requirement_id="R", raw_input="月租 15000 以下", rent_budget_max=15000),
+             "agent_statuses": {}, "errors": []}
+    result = discovery_node(state)
+    assert {listing.listing_id for listing in result["listings"]} == {listing.listing_id for listing in listings}
+
+
 @pytest.fixture
 def listing_db(tmp_path):
     """每次使用獨立測試資料庫，不影響正式資料庫。"""

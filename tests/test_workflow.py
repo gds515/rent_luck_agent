@@ -41,11 +41,73 @@ def test_full_workflow(db, extracted, initial, monkeypatch):
     assert all(x.total_score is None for x in result['comparison_result'].results)
     assert result['decision_report']['listing_count'] == len(ids)
 
+def test_workflow_filters_rent_range(db, extracted, initial, monkeypatch):
+    monkeypatch.setenv('RISK_AGENT_USE_LLM', '0')
+    monkeypatch.delenv('GOOGLE_MAPS_API_KEY', raising=False)
+    extracted.rent_budget_min = 8000
+    extracted.rent_budget_max = 10000
+    extracted.room_type = None
+    initial['raw_input'] = '月租 8000～10000 元，房型不限'
+    result = build_graph(db_path=db, extractor=lambda _: extracted).invoke(initial)
+    assert result['requirement'].rent_budget_min == 8000
+    assert result['requirement'].rent_budget_max == 10000
+    assert {listing.rent for listing in result['listings']} == {8900, 9000, 10000}
+
 def test_missing_budget_asks_before_search(db, extracted, initial):
     extracted.rent_budget_max = None
     result = build_graph(db_path=db, extractor=lambda _: extracted).invoke(initial)
     assert result['workflow_status'] == 'needs_input'
     assert result['clarification_questions'] and not result['listings']
+
+def test_asks_room_type_and_commute_before_search_and_accepts_unrestricted(db, extracted, initial, monkeypatch):
+    monkeypatch.setenv('RISK_AGENT_USE_LLM', '0')
+    monkeypatch.delenv('GOOGLE_MAPS_API_KEY', raising=False)
+    extracted.room_type = None
+    extracted.commute_max_minutes = None
+    extracted.transport_mode = None
+    initial['raw_input'] = '月租 15000 以內'
+    graph = build_graph(db_path=db, extractor=lambda _: extracted)
+    first = graph.invoke(initial)
+    assert first['workflow_status'] == 'needs_input' and not first['listings']
+    assert len(first['clarification_questions']) == 2
+    assert any('房型' in q for q in first['clarification_questions'])
+    assert any('通勤' in q for q in first['clarification_questions'])
+    initial['raw_input'] += '\n房型不限，通勤不限'
+    result = graph.invoke(initial)
+    assert result['workflow_status'] in ('completed', 'partial')
+    assert result['listings'] and not result['clarification_questions']
+
+def test_asks_only_for_missing_preference(db, extracted, initial):
+    extracted.commute_max_minutes = None
+    extracted.transport_mode = None
+    result = build_graph(db_path=db, extractor=lambda _: extracted).invoke(initial)
+    assert result['workflow_status'] == 'needs_input'
+    assert len(result['clarification_questions']) == 1 and '通勤' in result['clarification_questions'][0]
+
+def test_chat_clarifies_preferences_over_multiple_turns(db, extracted, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    import graph.workflow as workflow
+    monkeypatch.setenv('RISK_AGENT_USE_LLM', '0')
+    monkeypatch.delenv('GOOGLE_MAPS_API_KEY', raising=False)
+    original = workflow.build_graph
+    def extract(raw):
+        return extracted.model_copy(update={'room_type': 'independent_studio' if '獨立套房' in raw else None,
+                                            'commute_max_minutes': None, 'transport_mode': None})
+    monkeypatch.setattr(workflow, 'build_graph', lambda: original(db_path=db, extractor=extract))
+    app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30).run()
+    app.chat_input[0].set_value('月租 15000 以內').run()
+    assert app.session_state['lg_result']['workflow_status'] == 'needs_input'
+    assert len(app.session_state['lg_result']['clarification_questions']) == 2
+    assert sum('為了繼續分析，請幫我補充' in m.value for m in app.markdown) == 1
+    app.run()
+    assert sum('為了繼續分析，請幫我補充' in m.value for m in app.markdown) == 1
+    app.chat_input[0].set_value('獨立套房').run()
+    assert app.session_state['lg_result']['workflow_status'] == 'needs_input'
+    assert len(app.session_state['lg_result']['clarification_questions']) == 1
+    app.chat_input[0].set_value('不限').run()
+    assert not app.exception
+    assert app.session_state['lg_result']['workflow_status'] in ('completed', 'partial')
+    assert app.session_state['lg_result']['requirement'].room_type == 'independent_studio'
 
 def test_missing_database_reports_failure(tmp_path, extracted, initial):
     result = build_graph(db_path=tmp_path / 'missing.db', extractor=lambda _: extracted).invoke(initial)
@@ -79,16 +141,46 @@ def test_risk_failure_keeps_results_pending(db, extracted, initial, monkeypatch)
     assert result['errors'] and result['comparison_result']
     assert all(x.category.value != 'recommended' for x in result['comparison_result'].results)
 
+def test_risk_checks_all_listings_but_limits_gemini(monkeypatch):
+    from graph import workflow
+    from schemas.risk import RiskResult
+    seen = []
+    monkeypatch.setattr(workflow.risk_agent, 'load_rules', lambda: [])
+    monkeypatch.setattr(workflow.risk_agent, 'get_llm_or_none', lambda: object())
+    monkeypatch.setattr(workflow.risk_agent, 'load_market_references', lambda: None)
+    def analyze(listing, rules, requirement, llm):
+        seen.append(llm is not None)
+        return RiskResult(listing_id=listing['listing_id'], risk_level='low', risk_score=0)
+    monkeypatch.setattr(workflow.risk_agent, 'run_risk_agent', analyze)
+    listings = [Listing(listing_id=f'L{i}', title='房源', source_type='open_dataset', source_name='test') for i in range(5)]
+    result = workflow.risk_node({'listings': listings, 'requirement': None})
+    assert seen == [True, True, True, False, False]
+    assert len(result['risk_results']) == 5
+    assert result['risk_rules_only_count'] == 2
+
 def test_streamlit_submission_runs_workflow(db, extracted, monkeypatch):
     from streamlit.testing.v1 import AppTest
     import graph.workflow as workflow
+    import tools.db_adapter as db_adapter
     monkeypatch.setenv('RISK_AGENT_USE_LLM', '0')
     monkeypatch.delenv('GOOGLE_MAPS_API_KEY', raising=False)
     original = workflow.build_graph
+    monkeypatch.setattr(db_adapter, 'fetch_evaluated_listings_from_db', lambda **kwargs: [])
     monkeypatch.setattr(workflow, 'build_graph', lambda: original(db_path=db, extractor=lambda _: extracted))
     app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30).run()
-    app.text_area[0].input('月租 15000 以下獨立套房')
-    app.button[0].click().run()
+    assert len(app.chat_input) == 1 and len(app.text_area) == 0
+    assert not app.sidebar.radio and not app.sidebar.slider and not app.sidebar.checkbox
+    assert len(app.sidebar.number_input) == 4
+    assert [widget.label for widget in app.sidebar.selectbox] == ['單頁顯示筆數上限']
+    app.chat_input[0].set_value('月租 15000 以下獨立套房').run()
     assert not app.exception
-    assert len(app.tabs) == 4
-    assert any('分析狀態' in heading.value for heading in app.subheader)
+    assert len(app.tabs) == 2
+    assert app.session_state['lg_result']['workflow_status'] in ('completed', 'partial')
+    app.chat_input[0].set_value('改成月租 18000 以下').run()
+    assert not app.exception
+    assert '月租 15000 以下獨立套房\n改成月租 18000 以下' == app.session_state['lg_result']['raw_input']
+    assert [message['role'] for message in app.session_state['chat_messages']] == [
+        'assistant', 'user', 'user']
+    chat_area = app.expander[0]
+    assert len(chat_area.children[0].children) == 4
+    assert chat_area.children[1].type == 'chat_input'

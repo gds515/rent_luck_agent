@@ -11,6 +11,7 @@ from schemas.common import AgentEnvelope
 from schemas.listing import Listing
 from schemas.requirement import Requirement
 from services.database import DEFAULT_DB_PATH, query_listings
+from services.road_matching import requested_roads, match_road
 
 if TYPE_CHECKING:
     from graph.state import RentalState
@@ -41,10 +42,11 @@ def check_constraints(
             return "fail", []
     if listing.availability_status == "confirmed_unavailable":
         return "fail", []
-    if requirement.rent_budget_max is not None:
+    if requirement.rent_budget_min is not None or requirement.rent_budget_max is not None:
         if listing.rent is None:
             pending.append("rent")
-        elif listing.rent > requirement.rent_budget_max:
+        elif ((requirement.rent_budget_min is not None and listing.rent < requirement.rent_budget_min)
+              or (requirement.rent_budget_max is not None and listing.rent > requirement.rent_budget_max)):
             return "fail", []
     if requirement.room_type not in (None, "unknown"):
         if listing.room_type == "unknown":
@@ -85,7 +87,7 @@ def discover_listings(
     db_path: Path | str = DEFAULT_DB_PATH,
     city: str = "臺北市",
     district: str = "文山區",
-    limit: int = 10,
+    limit: int | None = 10,
 ) -> AgentEnvelope:
     result = {
         "listings": [],
@@ -121,7 +123,7 @@ def discover_listings(
             result["clarification_questions"] = requirement.clarification_questions
             result["message"] = "需求尚有必填資訊待補，請先完成澄清。"
             return envelope
-        if limit <= 0:
+        if limit is not None and limit <= 0:
             raise ValueError("limit 必須大於 0")
         errors: list[str] = []
         candidates = query_listings(
@@ -129,6 +131,7 @@ def discover_listings(
             rent_budget_max=requirement.rent_budget_max,
             room_type=requirement.room_type, errors=errors,
         )
+        roads = requested_roads(requirement.raw_input)
         matches = []
         for listing in candidates:
             status, pending = check_constraints(listing, requirement, city=city, district=district)
@@ -136,15 +139,19 @@ def discover_listings(
                 result["excluded_after_query"] += 1
                 continue
             matches.append((listing, status, pending))
-        # 完成全部硬性篩選後才限制筆數，並優先保留已確認通過的房源。
+        # 路段只做約略排序，不以推估位置排除房源。
         matches.sort(key=lambda match: (
+            (0 if match_road(match[0], roads) == "match" else 1) if roads else 0,
             match[1] != "pass", match[0].rent is None,
             match[0].rent if match[0].rent is not None else 0,
             match[0].listing_id,
         ))
-        selected = matches[:limit]
+        selected = matches if limit is None else matches[:limit]
         result["matched_count"] = len(matches)
         result["returned_count"] = len(selected)
+        result["requested_roads"] = roads
+        result["road_matches"] = {listing.listing_id: match_road(listing, roads)
+                                  for listing, _, _ in selected} if roads else {}
         result["listings"] = [listing.model_dump(mode="json") for listing, _, _ in selected]
         result["constraint_status_by_listing"] = {
             listing.listing_id: status for listing, status, _ in selected
