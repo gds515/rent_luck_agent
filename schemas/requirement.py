@@ -17,6 +17,7 @@ class RequirementGroundTruthRecord(StrictModel):
 class Requirement(StrictModel):
     requirement_id: str
     raw_input: str
+    rent_budget_min: int | None = Field(default=None, ge=0)
     rent_budget_max: int | None = Field(default=None, ge=0)
     total_monthly_budget_max: int | None = Field(default=None, ge=0)
     room_type: RoomType | None = None

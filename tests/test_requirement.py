@@ -430,7 +430,7 @@ def test_areas_are_deduped():
 def test_unknown_area_is_dropped_with_warning():
     requirement, warnings = build_requirement("測試句子", "REQ_TEST", extracted(preferred_areas=["興隆路", "木柵"]))
     assert requirement.preferred_areas == ["木柵站"]
-    assert warnings == ["偏好地區目前以捷運站為主，「興隆路」無法比對，已略過"]
+    assert warnings == []  # 路段交由 Discovery 以約略位置優先排序。
 
 
 def test_evaluate_counts_unavailable_separately():

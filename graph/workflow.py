@@ -12,7 +12,10 @@ from graph.state import RentalState
 from schemas.common import AgentInput
 from schemas.cost_commute import CostResult, CommuteResult
 from services.database import DEFAULT_DB_PATH
+from services.requirement_clarification import unanswered_preferences
 
+MAX_ROUTE_LISTINGS = 30
+MAX_RISK_LLM_LISTINGS = 3
 
 def start(state):
     if not state.get("raw_input", "").strip():
@@ -22,14 +25,19 @@ def start(state):
             "agent_statuses": {}, "cost_errors": [], "risk_errors": [],
             "cost_status": {}, "risk_status": {}, "listings": [],
             "cost_results": [], "commute_results": [], "risk_results": [],
-            "comparison_result": None, "clarification_questions": [], "discovery_pending": {}}
+            "comparison_result": None, "clarification_questions": [], "discovery_pending": {},
+            "requested_roads": [], "road_matches": {}}
 
 
 def requirement_node(state, extractor=None):
     envelope = requirement_agent.run(AgentInput(execution_id=state["execution_id"],
         requirement_version=state["requirement_version"], payload={"raw_input": state["raw_input"]}), extractor=extractor)
     updates = requirement_agent.to_state_update(envelope)
-    status = "needs_input" if envelope.status == "completed" and updates["clarification_questions"] else envelope.status
+    requirement = updates.get("requirement")
+    if requirement is not None and envelope.status in ("completed", "needs_input"):
+        questions = unanswered_preferences(state["raw_input"], requirement)
+        updates["clarification_questions"] = list(dict.fromkeys([*updates["clarification_questions"], *questions]))
+    status = "needs_input" if envelope.status in ("completed", "needs_input") and updates["clarification_questions"] else envelope.status
     return {**updates, "current_agent": "requirement",
             "agent_statuses": {"requirement": status}, "errors": envelope.errors,
             "workflow_status": status if status in ("needs_input", "failed") else "running"}
@@ -37,10 +45,11 @@ def requirement_node(state, extractor=None):
 
 def discovery_node(state, db_path=DEFAULT_DB_PATH):
     envelope = discovery_agent.discover_listings(state.get("requirement"), execution_id=state["execution_id"],
-        requirement_version=state["requirement_version"], db_path=db_path)
+        requirement_version=state["requirement_version"], db_path=db_path, limit=None)
     from schemas.listing import Listing
     result = envelope.result or {}
     return {"current_agent": "discovery", "listings": [Listing.model_validate(x) for x in result.get("listings", [])],
+            "requested_roads": result.get("requested_roads", []), "road_matches": result.get("road_matches", {}),
             "discovery_pending": result.get("pending_fields_by_listing", {}),
             "agent_statuses": {**state["agent_statuses"], "discovery": envelope.status},
             "errors": [*state.get("errors", []), *envelope.errors],
@@ -51,13 +60,16 @@ def discovery_node(state, db_path=DEFAULT_DB_PATH):
 def cost_node(state):
     try:
         requirement = state["requirement"]
+        requested_mode = requirement.transport_mode
         envelope = cost_commute_agent.analyze_cost_commute(state["listings"], execution_id=state["execution_id"],
-            requirement_version=state["requirement_version"], mode=requirement.transport_mode,
-            destination=requirement.destination)
+            requirement_version=state["requirement_version"],
+            mode=None if requested_mode in (None, "walk", "bicycle", "scooter", "drive", "transit") else requested_mode,
+            destination=requirement.destination, max_route_listings=MAX_ROUTE_LISTINGS)
         result = envelope.result or {}
         return {"cost_results": [CostResult.model_validate(c) for c in result.get("cost_results", [])],
                 "commute_results": [CommuteResult.model_validate(c) for c in result.get("commute_results", [])],
-                "cost_errors": envelope.errors, "cost_status": {"cost_commute": envelope.status}}
+                "cost_errors": envelope.errors, "cost_status": {"cost_commute": envelope.status},
+                "route_deferred_count": max(0, len(state["listings"]) - MAX_ROUTE_LISTINGS)}
     except Exception as exc:
         return {"cost_results": [], "commute_results": [], "cost_errors": [f"成本與通勤分析失敗：{exc}"],
                 "cost_status": {"cost_commute": "failed"}}
@@ -73,9 +85,10 @@ def risk_node(state):
         except (OSError, ValueError) as exc:
             references = None
             errors.append(f"歷史行情載入失敗：{exc}")
-        for listing in state["listings"]:
+        for index, listing in enumerate(state["listings"]):
             try:
-                result = risk_agent.run_risk_agent(listing.model_dump(mode="json"), rules, state["requirement"], llm)
+                result = risk_agent.run_risk_agent(listing.model_dump(mode="json"), rules, state["requirement"],
+                                                   llm if index < MAX_RISK_LLM_LISTINGS else None)
                 if references is not None:
                     price = risk_agent.assess_price(listing, references)
                     result.findings.extend(price.findings)
@@ -86,7 +99,8 @@ def risk_node(state):
             except Exception as exc:
                 errors.append(f"{listing.listing_id} 風險分析失敗：{exc}")
         return {"risk_results": results, "risk_errors": errors,
-                "risk_status": {"risk": "partial" if errors else "completed"}}
+                "risk_status": {"risk": "partial" if errors else "completed"},
+                "risk_rules_only_count": max(0, len(state["listings"]) - MAX_RISK_LLM_LISTINGS) if llm else len(state["listings"])}
     except Exception as exc:
         return {"risk_results": [], "risk_errors": [f"風險分析失敗：{exc}"], "risk_status": {"risk": "failed"}}
 

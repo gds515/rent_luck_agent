@@ -35,6 +35,30 @@ COMMUTE_CASES = load("commute/commute_cases.json")
 ROUTE = {"routes": [{"duration": "754s", "distanceMeters": 3200}]}
 
 
+def test_limited_route_analysis_keeps_all_listings_and_reuses_same_location(monkeypatch):
+    """Only the chosen listings use Routes; identical origins share one request."""
+    from agents import cost_commute_agent
+
+    calls = []
+    def fake_query(listing_id, **kwargs):
+        calls.append(kwargs["mode"])
+        return CommuteResult(listing_id=listing_id, status="completed", mode=kwargs["mode"], duration_minutes=12)
+
+    monkeypatch.setattr(cost_commute_agent, "query_commute", fake_query)
+    location = {"city": "臺北市", "district": "文山區", "address": None, "latitude": 24.99,
+                "longitude": 121.56, "location_precision": "approximate"}
+    listings = [{"listing_id": f"L{i}", "title": "房源", "source_type": "open_dataset",
+                 "source_name": "test", "rent": 10000, "location": location} for i in range(3)]
+    result = analyze_cost_commute(listings, execution_id="test", requirement_version=1,
+                                  mode="walk", max_route_listings=2)
+    assert calls == ["walk"]
+    assert len(result.result["cost_results"]) == 3
+    routes = result.result["commute_results"]
+    assert [(r["listing_id"], r["status"]) for r in routes] == [
+        ("L0", "completed"), ("L1", "completed"), ("L2", "not_queried")]
+    assert "L2.commute" in result.missing_fields
+
+
 @pytest.fixture
 def mock_routes(monkeypatch):
     """以假的 Routes API 回應取代網路呼叫，並記錄呼叫次數。
@@ -212,9 +236,9 @@ def test_agent_outputs_valid_results_and_skips_bad_listing(mock_routes):
     for cost in envelope.result["cost_results"]:
         CostResult.model_validate(cost)
     commutes = [CommuteResult.model_validate(c) for c in envelope.result["commute_results"]]
-    # 未指定交通方式：每間房源四種交通方式各一筆
-    assert len(commutes) == 3 * 4
-    assert {c.mode for c in commutes} == {"transit", "walk", "drive", "bicycle"}
+    # 未指定交通方式：每間房源五種交通方式各一筆
+    assert len(commutes) == 3 * 5
+    assert {c.mode for c in commutes} == {"transit", "walk", "drive", "bicycle", "scooter"}
     assert all(c.status == "completed" for c in commutes)
     assert not any(field.endswith(".commute") for field in envelope.missing_fields)
 
@@ -239,9 +263,9 @@ def test_node_updates_state(mock_routes, monkeypatch):
     })
     assert updates["current_agent"] == "cost_commute"
     assert all(isinstance(c, CostResult) for c in updates["cost_results"])
-    # 沒有需求資料時視為未指定交通方式：2 間 × 4 種
-    assert [c.status for c in updates["commute_results"]] == ["failed"] * 8
-    assert updates["errors"][0] == "既有錯誤" and len(updates["errors"]) == 1 + 8
+    # 沒有需求資料時視為未指定交通方式：2 間 × 5 種
+    assert [c.status for c in updates["commute_results"]] == ["failed"] * 10
+    assert updates["errors"][0] == "既有錯誤" and len(updates["errors"]) == 1 + 10
 
 def test_routes_service_account_oauth(monkeypatch, tmp_path):
     credential_path = tmp_path / 'vertex.json'

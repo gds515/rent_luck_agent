@@ -28,6 +28,7 @@ class ComparisonItemResult(BaseModel):
     category: ListingCategory
     advantages: List[str] = Field(default_factory=list)
     disadvantages: List[str] = Field(default_factory=list)
+    exclusion_reasons: List[str] = Field(default_factory=list)
     recommendation_reason: str
 
 class ScoringWeights(BaseModel):

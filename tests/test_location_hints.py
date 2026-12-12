@@ -94,8 +94,9 @@ def test_street_view_embeds_only_with_its_own_key(monkeypatch):
 
 
 @pytest.mark.parametrize("embed_key", ["", "browser-key"])
-def test_langgraph_cards_show_address_and_street_view_with_gemini_key(tmp_path, monkeypatch, embed_key):
-    """有 Gemini key 時須能建立流程（曾無限遞迴），且卡片顯示推估路段與街景。"""
+@pytest.mark.parametrize("credential_mode", ["api_key", "vertex"])
+def test_langgraph_cards_show_address_and_street_view_with_gemini_key(tmp_path, monkeypatch, embed_key, credential_mode):
+    """Gemini key 或 Vertex 憑證都應使用 Gemini 流程，卡片顯示推估路段與街景。"""
     from streamlit.testing.v1 import AppTest
     import graph.workflow as workflow
     from schemas.nested import Requirementgroundtruthrecordexpected
@@ -111,7 +112,12 @@ def test_langgraph_cards_show_address_and_street_view_with_gemini_key(tmp_path, 
                     pet_requirement=None, must_have=[], nice_to_have=[], clarification_questions=[])
     requirement = Requirementgroundtruthrecordexpected.model_validate(expected)
     original = workflow.build_graph
-    monkeypatch.setenv("GEMINI_API_KEY", "test-only")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
+    if credential_mode == "api_key":
+        monkeypatch.setenv("GEMINI_API_KEY", "test-only")
+    else:
+        monkeypatch.setenv("GOOGLE_APPLICATION_CREDENTIALS", str(tmp_path / "vertex.json"))
     monkeypatch.setenv("RISK_AGENT_USE_LLM", "0")
     monkeypatch.setenv("GOOGLE_MAPS_EMBED_API_KEY", embed_key)
     monkeypatch.delenv("GOOGLE_MAPS_API_KEY", raising=False)
@@ -119,8 +125,8 @@ def test_langgraph_cards_show_address_and_street_view_with_gemini_key(tmp_path, 
     monkeypatch.setattr(workflow, "build_graph", lambda: original(db_path=db, extractor=lambda _: requirement))
 
     app = AppTest.from_file(str(PROJECT_ROOT / "app.py"), default_timeout=30)
-    app.session_state["active_data_source"] = "LangGraph 多代理人全流程 (E1~E6)"
     app.run()
+    app.chat_input[0].set_value("月租 15000 以下獨立套房").run()
     assert not app.exception
     cards = [m.value for m in app.markdown if 'class="mag-card"' in m.value]
     assert len(cards) == 2

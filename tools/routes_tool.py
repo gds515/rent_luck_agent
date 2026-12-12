@@ -24,7 +24,7 @@ load_dotenv()
 ROUTES_URL = "https://routes.googleapis.com/directions/v2:computeRoutes"
 NCCU_ADDRESS = "臺北市文山區指南路二段64號"  # 國立政治大學
 PROVIDER = "google_routes"
-TRAVEL_MODES = {"transit": "TRANSIT", "walk": "WALK", "drive": "DRIVE", "bicycle": "BICYCLE"}
+TRAVEL_MODES = {"transit": "TRANSIT", "walk": "WALK", "drive": "DRIVE", "bicycle": "BICYCLE", "scooter": "TWO_WHEELER"}
 # 可查詢的定位精度 → 結果是否為近似值；district／unknown 不足以查詢。
 QUERYABLE_PRECISION = {"exact": False, "approximate": True, "street": True}
 TAIPEI = timezone(timedelta(hours=8))

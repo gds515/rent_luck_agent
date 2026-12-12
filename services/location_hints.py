@@ -1,4 +1,4 @@
-"""E3 房源位置與街景的展示資訊；只供前端顯示，不參與篩選、通勤或評分。"""
+"""E3 房源位置與街景；約略路段供顯示及優先排序，不作精確地址或排除依據。"""
 from __future__ import annotations
 
 from functools import lru_cache

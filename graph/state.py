@@ -39,13 +39,17 @@ class RentalState(TypedDict, total=False):
 
     # E3 - Discovery Agent
     listings: list[Listing]
+    requested_roads: list[str]
+    road_matches: dict[str, str]
 
     # E4 - Cost & Commute Agent
     cost_results: list[CostResult]
     commute_results: list[CommuteResult]
+    route_deferred_count: int
 
     # E5 - Risk Agent
     risk_results: list[RiskResult]
+    risk_rules_only_count: int
 
     # E6 - Comparison Agent
     comparison_result: ComparisonResponse | None

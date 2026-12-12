@@ -20,6 +20,8 @@ from tools.scoring import (
     calculate_mcda_score,
     normalize_commute,
     normalize_cost,
+    score_information_completeness,
+    score_preferences,
 )
 
 ROOM_TYPE_LABELS = {
@@ -45,6 +47,7 @@ def _evaluate_single_item(
     unconfirmed: List[str] = []
     advantages: List[str] = []
     disadvantages: List[str] = []
+    exclusion_reasons: List[str] = []
 
     # 1. 解析預算與成本 (優先採用 E4 CostResult，否則降級使用 Listing.rent)
     budget: Optional[float] = None
@@ -63,6 +66,15 @@ def _evaluate_single_item(
 
     constraint_cost = (known_cost if requirement and requirement.total_monthly_budget_max is not None
                        else listing.rent)
+    if requirement and requirement.rent_budget_min is not None:
+        if listing.rent is None:
+            status = HardConstraintStatus.PENDING
+            unconfirmed.append("租金未提供，無法確認是否符合租金下限")
+        elif listing.rent < requirement.rent_budget_min:
+            status = HardConstraintStatus.FAIL
+            reason = f"月租 NT${listing.rent:,} 低於租金下限 NT${requirement.rent_budget_min:,}"
+            disadvantages.append(reason)
+            exclusion_reasons.append(reason)
     if requirement and requirement.total_monthly_budget_max is not None and cost_res and cost_res.unknown_cost_items:
         if status != HardConstraintStatus.FAIL:
             status = HardConstraintStatus.PENDING
@@ -74,7 +86,9 @@ def _evaluate_single_item(
             unconfirmed.append("月租金/總月支出未提供，需向房東確認")
         elif constraint_cost > budget:
             status = HardConstraintStatus.FAIL
-            disadvantages.append(f"費用 NT${int(constraint_cost):,} 超出預算上限 NT${int(budget):,}")
+            reason = f"費用 NT${int(constraint_cost):,} 超出預算上限 NT${int(budget):,}"
+            disadvantages.append(reason)
+            exclusion_reasons.append(reason)
         else:
             advantages.append(f"費用 NT${int(constraint_cost):,} 符合預算上限")
 
@@ -98,9 +112,9 @@ def _evaluate_single_item(
             and duration_min > requirement.commute_max_minutes
         ):
             status = HardConstraintStatus.FAIL
-            disadvantages.append(
-                f"通勤 {duration_min} 分鐘超過硬上限 {requirement.commute_max_minutes} 分鐘"
-            )
+            reason = f"通勤 {duration_min} 分鐘超過硬上限 {requirement.commute_max_minutes} 分鐘"
+            disadvantages.append(reason)
+            exclusion_reasons.append(reason)
     else:
         if status != HardConstraintStatus.FAIL:
             status = HardConstraintStatus.PENDING
@@ -118,7 +132,9 @@ def _evaluate_single_item(
         elif listing.room_type != requirement.room_type:
             status = HardConstraintStatus.FAIL
             cur_rt_label = ROOM_TYPE_LABELS.get(listing.room_type, listing.room_type)
-            disadvantages.append(f"房型不符（需求：{req_rt_label}，房源：{cur_rt_label}）")
+            reason = f"房型不符（需求：{req_rt_label}，房源：{cur_rt_label}）"
+            disadvantages.append(reason)
+            exclusion_reasons.append(reason)
         else:
             advantages.append(f"房型符合需求（{req_rt_label}）")
 
@@ -128,6 +144,7 @@ def _evaluate_single_item(
         if pet_policy == "not_allowed":
             status = HardConstraintStatus.FAIL
             disadvantages.append("房源明確禁止養寵物")
+            exclusion_reasons.append("房源明確禁止養寵物")
         elif pet_policy in ("unknown", "negotiable", None):
             if status != HardConstraintStatus.FAIL:
                 status = HardConstraintStatus.PENDING
@@ -135,28 +152,21 @@ def _evaluate_single_item(
         else:
             advantages.append("可養寵物")
 
-    # 4. 偏好符合度分數 (坪數)
-    pref_score: Optional[float] = None
-    if listing.size_ping is not None:
-        pref_score = min(100.0, max(30.0, float(listing.size_ping) * 10.0))
-        if listing.size_ping >= 8.0:
-            advantages.append(f"室內空間充裕（{listing.size_ping} 坪）")
-    else:
-        unconfirmed.append("實際坪數未填寫，建議現場確認空間大小")
+    # 4. 個人條件等權評分；未知資料不能假設為不符合。
+    pref_score, pref_matched, pref_unmatched, pref_unknown = score_preferences(listing, requirement)
+    advantages.extend(pref_matched)
+    disadvantages.extend(pref_unmatched)
+    unconfirmed.extend(pref_unknown)
 
     # 5. 資訊完整度與風險檢查 (E5 RiskResult)
-    info_score = 100.0
     if listing.missing_fields:
-        info_score -= len(listing.missing_fields) * 12.0
         unconfirmed.extend([f"缺漏欄位: {f}" for f in listing.missing_fields[:3]])
 
     if risk_res is not None:
         for finding in risk_res.findings:
             if finding.severity == "high":
-                info_score -= 20.0
                 disadvantages.append(f"高風險警示：{finding.message}")
             else:
-                info_score -= 8.0
                 unconfirmed.append(f"風險提醒：{finding.message}")
         for q in risk_res.verification_questions:
             if q not in unconfirmed:
@@ -166,7 +176,7 @@ def _evaluate_single_item(
         if status != HardConstraintStatus.FAIL:
             status = HardConstraintStatus.PENDING
 
-    info_score = round(max(10.0, min(100.0, info_score)), 2) if risk_res is not None else None
+    info_score = score_information_completeness(listing) if risk_res is not None else None
 
     scores = DimensionScores(
         cost=cost_score,
@@ -197,6 +207,7 @@ def _evaluate_single_item(
         category=category,
         advantages=advantages,
         disadvantages=disadvantages,
+        exclusion_reasons=exclusion_reasons,
         recommendation_reason=reason,
     )
 
@@ -213,6 +224,8 @@ def run_comparison(
     cost_map: Dict[str, CostResult] = {c.listing_id: c for c in (cost_results or [])}
     commute_map: Dict[str, CommuteResult] = {}
     for commute in commute_results or []:
+        if requirement and requirement.transport_mode and commute.mode not in (None, requirement.transport_mode):
+            continue
         previous = commute_map.get(commute.listing_id)
         if previous is None or (commute.duration_minutes is not None and
                 (previous.duration_minutes is None or commute.duration_minutes < previous.duration_minutes)):

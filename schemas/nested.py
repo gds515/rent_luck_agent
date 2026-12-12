@@ -7,6 +7,7 @@ from .base import (
 )
 
 class Requirementgroundtruthrecordexpected(StrictModel):
+    rent_budget_min: int | None = Field(default=None, ge=0)
     rent_budget_max: int | None = Field(ge=0)
     total_monthly_budget_max: int | None = Field(ge=0)
     room_type: RoomType | None

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from concurrent.futures import ThreadPoolExecutor
 
 from pydantic import ValidationError
 
@@ -24,6 +25,7 @@ def analyze_cost_commute(
     mode: TransportMode | None = None,
     api_key: str | None = None,
     destination: str | None = None,
+    max_route_listings: int | None = None,
 ) -> AgentEnvelope:
     """
     逐筆分析房源；單一房源失敗不中斷其他房源。
@@ -36,6 +38,7 @@ def analyze_cost_commute(
     commute_results: list[CommuteResult] = []
     missing_fields: list[str] = []
     errors: list[str] = []
+    route_jobs = []
     if mode and mode not in TRAVEL_MODES:
         errors.append(f"不支援交通方式 {mode} 的路線查詢，請選擇其他方式。")
         modes = []
@@ -43,7 +46,7 @@ def analyze_cost_commute(
         errors.append("目前僅支援查詢至政治大學的通勤，其他目的地無法計算。")
         modes = []
 
-    for item in listings:
+    for index, item in enumerate(listings):
         try:
             listing = Listing.model_validate(item)
         except ValidationError as error:
@@ -62,7 +65,11 @@ def analyze_cost_commute(
             water_fee=listing.water_fee,
         )
         location = listing.location
-        commutes = [
+        if max_route_listings is not None:
+            route_jobs.append((listing_id, location, index < max_route_listings))
+            commutes = []
+        else:
+            commutes = [
             query_commute(
                 listing_id,
                 address=location.address if location else None,
@@ -74,13 +81,49 @@ def analyze_cost_commute(
                 errors=errors,
             )
             for travel_mode in modes
-        ]
+            ]
         cost_results.append(cost)
         commute_results += commutes
         missing_fields += [f"{listing_id}.{name}" for name in cost.unknown_cost_items]
         # 至少一種交通方式查到時間，才算有通勤資料。
-        if not any(commute.status == "completed" for commute in commutes):
+        if max_route_listings is None and not any(commute.status == "completed" for commute in commutes):
             missing_fields.append(f"{listing_id}.commute")
+
+    if max_route_listings is not None:
+        # 在單次分析中，同座標、精度和交通方式共用查詢；不同房源保留各自 ID。
+        def fetch(location, travel_mode):
+            route_errors = []
+            result = query_commute("route", address=location.address if location else None,
+                latitude=location.latitude if location else None, longitude=location.longitude if location else None,
+                precision=location.location_precision if location else "unknown", mode=travel_mode,
+                api_key=api_key, errors=route_errors)
+            return result, route_errors
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futures = {}
+            pending = []
+            for listing_id, location, enabled in route_jobs:
+                for travel_mode in modes:
+                    if not enabled:
+                        pending.append((listing_id, travel_mode, None))
+                        continue
+                    key = (location.address, location.latitude, location.longitude, location.location_precision, travel_mode) if location else (None, None, None, "unknown", travel_mode)
+                    if key not in futures:
+                        futures[key] = pool.submit(fetch, location, travel_mode)
+                    pending.append((listing_id, travel_mode, futures[key]))
+            by_listing = {listing_id: [] for listing_id, _, _ in route_jobs}
+            for listing_id, travel_mode, future in pending:
+                if future is None:
+                    commute = CommuteResult(listing_id=listing_id, status="not_queried", mode=travel_mode)
+                else:
+                    result, route_errors = future.result()
+                    commute = result.model_copy(update={"listing_id": listing_id})
+                    errors.extend(message.replace("route 通勤", f"{listing_id} 通勤") for message in route_errors)
+                commute_results.append(commute)
+                by_listing[listing_id].append(commute)
+            for listing_id, commutes in by_listing.items():
+                if not any(commute.status == "completed" for commute in commutes):
+                    missing_fields.append(f"{listing_id}.commute")
 
     if errors and not cost_results:
         status = "failed"
