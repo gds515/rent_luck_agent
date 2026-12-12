@@ -26,6 +26,7 @@ def analyze_cost_commute(
     api_key: str | None = None,
     destination: str | None = None,
     max_route_listings: int | None = None,
+    route_query=None,
 ) -> AgentEnvelope:
     """
     逐筆分析房源；單一房源失敗不中斷其他房源。
@@ -33,6 +34,7 @@ def analyze_cost_commute(
     mode 為 None（使用者未指定交通方式）時，每間房源查詢所有交通方式，
     commute_results 同一個 listing_id 會有多筆，以 mode 區分。
     """
+    route_query = route_query or query_commute
     modes = [mode] if mode else list(TRAVEL_MODES)
     cost_results: list[CostResult] = []
     commute_results: list[CommuteResult] = []
@@ -70,7 +72,7 @@ def analyze_cost_commute(
             commutes = []
         else:
             commutes = [
-            query_commute(
+            route_query(
                 listing_id,
                 address=location.address if location else None,
                 latitude=location.latitude if location else None,
@@ -93,7 +95,7 @@ def analyze_cost_commute(
         # 在單次分析中，同座標、精度和交通方式共用查詢；不同房源保留各自 ID。
         def fetch(location, travel_mode):
             route_errors = []
-            result = query_commute("route", address=location.address if location else None,
+            result = route_query("route", address=location.address if location else None,
                 latitude=location.latitude if location else None, longitude=location.longitude if location else None,
                 precision=location.location_precision if location else "unknown", mode=travel_mode,
                 api_key=api_key, errors=route_errors)

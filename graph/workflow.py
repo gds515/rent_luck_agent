@@ -57,14 +57,14 @@ def discovery_node(state, db_path=DEFAULT_DB_PATH):
             "workflow_status": envelope.status if envelope.status in ("needs_input", "failed") else "running"}
 
 
-def cost_node(state):
+def cost_node(state, route_query=None):
     try:
         requirement = state["requirement"]
         requested_mode = requirement.transport_mode
         envelope = cost_commute_agent.analyze_cost_commute(state["listings"], execution_id=state["execution_id"],
             requirement_version=state["requirement_version"],
             mode=None if requested_mode in (None, "walk", "bicycle", "scooter", "drive", "transit") else requested_mode,
-            destination=requirement.destination, max_route_listings=MAX_ROUTE_LISTINGS)
+            destination=requirement.destination, max_route_listings=MAX_ROUTE_LISTINGS, route_query=route_query)
         result = envelope.result or {}
         return {"cost_results": [CostResult.model_validate(c) for c in result.get("cost_results", [])],
                 "commute_results": [CommuteResult.model_validate(c) for c in result.get("commute_results", [])],
@@ -141,13 +141,16 @@ def route_discovery(state):
 
 
 def build_graph(*, db_path=DEFAULT_DB_PATH, extractor=None):
+    from protocols.a2a import SupervisorProtocol
+
+    supervisor = SupervisorProtocol(db_path=db_path, extractor=extractor)
     builder = StateGraph(RentalState)
     builder.add_node("start", start)
-    builder.add_node("requirement", partial(requirement_node, extractor=extractor))
-    builder.add_node("discovery", partial(discovery_node, db_path=db_path))
-    builder.add_node("cost_commute", cost_node)
-    builder.add_node("risk", risk_node)
-    builder.add_node("comparison", comparison_node)
+    builder.add_node("requirement", partial(supervisor.delegate, "requirement"))
+    builder.add_node("discovery", partial(supervisor.delegate, "discovery"))
+    builder.add_node("cost_commute", partial(supervisor.delegate, "cost_commute"))
+    builder.add_node("risk", partial(supervisor.delegate, "risk"))
+    builder.add_node("comparison", partial(supervisor.delegate, "comparison"))
     builder.add_node("finish", finish)
     builder.add_edge(START, "start")
     builder.add_edge("start", "requirement")
